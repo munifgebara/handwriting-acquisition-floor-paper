@@ -62,36 +62,30 @@ we would have chosen for their resemblance to Parkinsonian handwriting.
 
 Twenty-seven candidate corpora were screened against \cref{def:contract}: an initial survey of the
 handwriting-and-disease literature, two further independent searches, and a confirmatory pass
-immediately before this draft. Nineteen fail the contract, for six distinct reasons, and we record
-the reason for each because the reasons are themselves a finding about the state of this field:
+immediately before this draft. Nineteen fail the contract, for five distinct reasons, and we record
+the reason against each candidate by name, in a committed ledger from which \cref{tab:funnel} is
+generated, because the reasons are themselves a finding about the state of this field.
 
-\begin{itemize}
-\itemsep0em
-\item \textbf{Extracted attributes published instead of trajectories} (one corpus). The public
-release gives per-task features, from which no image can be rendered.
-\item \textbf{Static images of the product} (one). The release holds scans of the finished
-handwriting, with no time axis at all.
-\item \textbf{Supporting material that is not the signal} (three). The deposits hold acquisition
-templates, analysis code, or aggregate measures; one Parkinson study's supporting information
-consists of three figures and a methods document.
-\item \textbf{Access conditional on an author request or on ethics approval} (seven). Several state
-the intention to release and have not; one states explicitly that ethical and legal restrictions
-prevent public sharing.
-\item \textbf{Published address no longer serving the data} (one). The address given in the paper
-redirects to a login screen.
-\item \textbf{No public file of the raw series could be located} (six). The papers describe
-per-sample acquisition; no corresponding download exists that we could find.
-\end{itemize}
+Three of the five reasons are a deposit that exists and does not hold the signal, and they account
+for five corpora: one publishes per-task features from which no image can be rendered, one holds
+scans of the finished handwriting with no time axis at all, and three hold acquisition templates,
+analysis code or aggregate measures --- one Parkinson study's supporting information is three
+figures and a methods document. The other two reasons are a deposit that cannot be reached, and
+they account for the remaining fourteen: seven where access runs through an author request or an
+ethics approval, several of which state an intention to release and have not while one states that
+ethical and legal restrictions prevent public sharing, and seven where the paper describes
+per-sample acquisition and no corresponding download exists that we could find.
+
+\input{tables/funnel}
 
 We stress what this list is not. It is not a judgement of those studies, and the request-to-author
 route is legitimate; it is simply incompatible with a study whose point is that the test set was
-not negotiated. Eight corpora were obtained, each as a published archive whose SHA-256 we recorded
-on download, and the checksums are in the reproducibility package. Of the eight, seven satisfy
-\cref{def:contract}; one does not, and we say so in \cref{sec:newhandpd} rather than quietly
-dropping it. Of the seven, six carry a participant-level diagnostic or identity endpoint and enter
-the task-level analysis; the seventh is a signature corpus whose label lives inside the writer and
-is used, as \cref{sec:svc} explains, to verify that seven channels are read and nine encodings are
-rendered correctly.
+not negotiated. Each obtained corpus came as a published archive whose SHA-256 we recorded on
+download, and the checksums are in the reproducibility package. One of them does not satisfy
+\cref{def:contract}, and we say so in \cref{sec:newhandpd} rather than quietly dropping it. One
+more satisfies it without carrying a participant-level endpoint: it is a signature corpus whose
+label lives inside the writer, and it is used, as \cref{sec:svc} explains, to verify that seven
+channels are read and nine encodings are rendered correctly.
 
 \subsubsection{The unit of analysis: thirty tasks}
 \label{sec:tasks}
@@ -113,36 +107,7 @@ of the second. Character Trajectories prescribes which character to write, but t
 \emph{is} the label, so all three of its slots are shape informative --- the extreme of that side,
 and the reason the corpus is in the study.
 
-% TODO(generator): emit this from scripts/x3_paper_tables.py. Counts verified on 28 Nov 2026
-% against the task_id column of runs/<cohort>/f1_within_descriptor/task_predictions.csv.gz.
-\begin{table}[htbp]
-\caption{The thirty task-level units. \emph{Imposed} counts slots in which every participant
-produces the same prescribed shape; \emph{informative} counts slots in which the produced shape
-varies with the content. The assignment rule is fixed in \cref{sec:tasks} and applied before any
-task-level metric. ParkinsonHW is listed on the sub-cohort its acquisition artefact leaves usable
-(\cref{sec:floor}); its third acquisition block is excluded for the reason given in
-\cref{sec:parkinsonhw}. Drot\'ar--Dobe\v{s} contributes a single slot because its released
-recordings carry no task boundaries (\cref{sec:drotar}).}
-\label{tab:tasks}
-\begin{center}
-\begin{small}
-\begin{tabular}{llrrr}
-\toprule
-corpus & battery & slots & imposed & informative \\
-\midrule
-PaHaW & spiral, letters, words, sentence & 8 & 1 & 7 \\
-ParkinsonHW & static and dynamic spiral & 2 & 2 & 0 \\
-Zhu et al. & spiral, wave & 2 & 2 & 0 \\
-DiaGraMo & 10 graphomotor, 4 writing/drawing & 14 & 10 & 4 \\
-Drot\'ar--Dobe\v{s} & one unsegmented recording & 1 & 0 & 1 \\
-Character Trajectories & three character pairs & 3 & 0 & 3 \\
-\midrule
-total & & \textbf{30} & \textbf{15} & \textbf{15} \\
-\bottomrule
-\end{tabular}
-\end{small}
-\end{center}
-\end{table}
+\input{tables/tasks}
 
 \input{tables/cohorts}
 
