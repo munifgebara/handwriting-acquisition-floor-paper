@@ -8,26 +8,26 @@ Este repositorio e **privado** e esta sincronizado com o Overleaf, que e onde a 
 varias maos. O estudo que produz os numeros vive noutro lugar: `PDM2`, o repositorio de pesquisa
 (codigo, protocolos por base, rodadas). Aqui so entra o que o LaTeX precisa.
 
-## Tres documentos, e qual deles e o destino
+## Um documento
 
-| arquivo | destino | formato |
-|---|---|---|
-| `main-transfer.tex` | **Applied Sciences** (MDPI), SI *Statistics in Data Science* --- **e este que vai** | formato livre, coluna unica, 26 paginas |
-| `main-mdpi.tex` | a mesma SI, enquadramento anterior (o piso de aquisicao como manchete) | formato livre, coluna unica, 16 paginas |
-| `main.tex` | ICML (conferencia), dormente | folha do ICML, corpo em 8 paginas, duas colunas |
-
-No Overleaf, **defina `main-transfer.tex` como documento principal.** Ele traz o bloco de autores
-dentro, de modo que o PDF que todos veem ja mostra os nomes; o `main-authors.tex`, que existia para
-isso, serve so ao documento do ICML.
+`main-transfer.tex` e o unico documento. No Overleaf, **defina-o como documento principal**; ele
+traz o bloco de autores dentro, de modo que o PDF que todos veem ja mostra os nomes.
 
 ```powershell
 pdflatex main-transfer; bibtex main-transfer; pdflatex main-transfer; pdflatex main-transfer
 ```
 
-## O documento novo, e por que ele existe
+Em 30/11/2026 saiu daqui tudo o que nao entra nesse build: `main.tex` e `main-authors.tex` (os dois
+builds do ICML, cego e identificado), `main-mdpi.tex` (o enquadramento anterior, que abria pelo piso
+de aquisicao) e os cinco arquivos da folha do ICML (`icml2026.sty`, `icml2026.bst`, `algorithm.sty`,
+`algorithmic.sty`, `fancyhdr.sty`). **Nada disso esta perdido**: o historico do git guarda tudo, e
+`git show 9fa292c:main-mdpi.tex` ou `git checkout 9fa292c -- main.tex` traz de volta o que se
+quiser. O que mudou e que a pasta deixou de oferecer quatro documentos a quem abre o Overleaf.
 
-Desde 28/11/2026 o destino de verdade e o `main-transfer.tex`. O `main-mdpi.tex` abre pelo piso de
-aquisicao; este abre pela **pergunta de transferencia** e mantem o piso como instrumento. O eixo:
+Tudo o que restou e usado pelo build: as dez secoes `sec-*.tex`, as treze tabelas de `tables/`,
+`main.bib` e `figures/examples.png`. O documento nao depende de nenhum `.sty` local.
+
+## O eixo do artigo
 
 | peca | conteudo |
 |---|---|
@@ -36,17 +36,15 @@ aquisicao; este abre pela **pergunta de transferencia** e mantem o piso como ins
 | hipotese | carregam onde a tarefa fixa a figura, e sao **equivalentes** ao traco nu onde a forma carrega o rotulo |
 | metodo | a estatistica que separa transferencia, equivalencia e falta de potencia, com a **tarefa** como unidade: 30 fatias em 6 coortes |
 
-As duas hipoteses registradas dessa camada **falharam** (adendo I do protocolo, commitado antes de
-qualquer numero), e o artigo e escrito em torno disso. O corpo esta em arquivos de secao proprios
-(`sec-introduction`, `sec-corpora`, `sec-experiments`, `sec-results`, `sec-statistics`,
-`sec-discussion`, `sec-conclusions`); `sec-encoding`, `sec-protocol` e `sec-backmatter` foram
-reaproveitados sem reescrita da revisao celula a celula de 21-22/11.
+As duas hipoteses registradas da ultima camada **falharam** (adendo I do protocolo, commitado antes
+de qualquer numero), e o artigo e escrito em torno disso.
 
 Uma escolha de estrutura que nao e descuido: **"Statistical analysis" e secao propria, entre
 Results e Discussion**, e os Resultados sao deliberadamente descritivos, sem nenhuma inferencia.
 Para esta SI o plano e o rastro que o datam sao a contribuicao, e nao um preliminar dela.
 
-Nada do enquadramento antigo foi apagado: `main-mdpi.tex` e `main.tex` continuam compilando.
+O short paper do VISAPP 2027 e citado em terceira pessoa, com a autoria real. A Applied Sciences
+tem revisao simples-cega, de modo que isso nao impoe nada.
 
 ## O que a revista ja recebeu: nada
 
@@ -56,68 +54,18 @@ pacote atual (titulo, resumo de 225 palavras, palavras-chave, e a carta para o e
 escrever a editora de secao) sai do `scripts/x7_editor_package.py` no repositorio de pesquisa, que
 se recusa a rodar se qualquer um dos tres divergir do `main-transfer.tex`.
 
-## O que difere entre os tres
-
-Os tres compartilham `tables/`, `figures/` e `main.bib`, e **nenhum numero difere entre eles**. Ha
-duas diferencas de conteudo, as duas deliberadas.
-
-A camada **entre coortes** (adendo H --- agregacao por efeitos aleatorios com intervalo de
-Hartung-Knapp, heterogeneidade, o moderador, a familia de Holm das seis coortes, a potencia por
-coorte e as componentes de variancia) esta no `main-transfer.tex` e no `main-mdpi.tex`, com as
-tabelas `across.tex` e `pooled.tex`, e **nao** esta no `main.tex`: o corpo do ICML fecha em oito
-paginas sem folga nenhuma e nao cabe la sem um corte equivalente. O `main.tex` recebeu apenas o
-numero que mudou --- o Holm do Zhu passou de 0,018 para 0,031, corrigido na familia das seis.
-
-A camada **por tarefa** (adendo I --- as trinta fatias, a equivalencia contra margem declarada, a
-permutacao restrita dentro de coorte e as componentes de variancia em dois niveis) esta so no
-`main-transfer.tex`, com as tabelas `tasklevel.tex` e `taskpooled.tex`.
-
-Se o destino do ICML voltar a valer, a cirurgia de pagina e o primeiro trabalho. O que muda entre
-conferencia e revista e a estrutura, que a revista fixa (Introduction, Materials and Methods,
-Results, Discussion, Conclusions), o resumo, que a revista limita a cerca de 200 palavras contra o
-resumo longo da versao do ICML, e o back matter obrigatorio.
-
-A versao MDPI **nao usa o template da revista**, de proposito: a licenca do template diz que ele
-"cannot be used for posting online on preprint servers or other websites", e este fonte vive num
-repositorio sincronizado com um servico online. A revista aceita *free format submission* -- "We do
-not have strict formatting requirements, but all manuscripts must contain the required sections" --
-e todas as secoes exigidas estao la, na ordem dela. Na revisao, quando pedirem o template, troca-se.
-
-## As duas compilacoes do documento do ICML
-
-Isto vale so para o `main.tex`, que esta dormente. `main.tex` e o unico fonte.
-`main-authors.tex` define `\PDMIDENTIFIED` e o le, o que troca `\usepackage{icml2026}` por
-`\usepackage[preprint]{icml2026}`: o bloco de autores aparece, o agradecimento entra e o rodape diz
-`Draft of <data> -- not submitted`, sem afirmar nada sobre aceite. Sem essa opcao a propria folha do
-ICML substitui os nomes por "Anonymous Authors" e as filiacoes por "Anonymous Institution" --
-nenhum nome e composto no PDF anonimo, de modo que nao ha duas versoes do texto para manter em
-sincronia.
-
-| arquivo | o que e | quando se usa |
-|---|---|---|
-| `main.tex` | build **cego**, sem autores | e este que se submeteria ao ICML |
-| `main-authors.tex` | build identificado | para ler e revisar entre nos |
-
-```powershell
-pdflatex main-authors; bibtex main-authors; pdflatex main-authors; pdflatex main-authors
-```
-
 ## As tabelas e a figura sao geradas -- nao editar a mao
 
-As onze tabelas em `tables/` e `figures/examples.png` saem de `runs/` no repositorio de pesquisa,
-pelos scripts `x3_paper_tables.py` e `x6_paper_figure.py`. Nada aqui calcula metrica, e e assim de
-proposito: nenhum numero do texto pode divergir da rodada que o produziu.
+As treze tabelas de `tables/` e `figures/examples.png` saem do repositorio de pesquisa, pelos
+scripts `x3_paper_tables.py` e `x6_paper_figure.py`. Nada aqui calcula metrica, e e assim de
+proposito: nenhum numero do texto pode divergir da rodada que o produziu. Doze tabelas vem de
+`runs/`; o funil de triagem vem de `protocols/screening.csv`, que e uma linha por base candidata com
+o motivo ao lado, porque ali nao ha rodada a fazer --- a entrada e a leitura dos depositos alheios.
 
 Cada tabela abre com um aviso de quatro linhas dizendo isso. Vale repetir aqui porque no Overleaf o
 aviso e facil de ignorar: **um numero ajeitado a mao numa tabela e perdido na proxima
 regeneracao**, e ate la deixa de corresponder a rodada. Para mudar um numero, muda-se a rodada ou o
 gerador.
-
-**Uma excecao, e ela e uma pendencia:** a tabela `tab:tasks` esta escrita a mao dentro do
-`sec-corpora.tex`, com um `TODO(generator)` ao lado. As contagens foram conferidas em 28/11/2026,
-mas tanto ela quanto o funil de triagem (27 candidatas, 19 recusadas, 8 obtidas, 7 do formato, 6
-com desenlace por participante) deviam sair do `x3_paper_tables.py` como as outras onze. Enquanto
-nao sairem, sao os unicos numeros do artigo que nao vem direto de `runs/`.
 
 A prosa das secoes e a bibliografia, essas sim, editam-se livremente aqui e no Overleaf.
 
@@ -159,25 +107,17 @@ acesso de cada coorte. Ha ainda uma nota junto ao financiamento: agencias espanh
 exigir formula propria de agradecimento, que pode incluir o identificador
 `MICIU/AEI/10.13039/501100011033` --- vale conferir com a AEI.
 
-## Como o artigo anterior e citado
-
-O short paper do VISAPP 2027 entra em terceira pessoa, com a autoria real. A Applied Sciences tem
-revisao **simples-cega**, de modo que isso nao impoe nada; a forma de terceira pessoa ficou porque
-ja estava escrita assim para o duplo-cego do ICML, que a permite para trabalho anterior.
+O build fecha em 26 paginas, sem referencia indefinida, com tres caixas de margem estouradas
+(26, 13 e 9 pt).
 
 ## Antes de tornar publico
 
-`figures/examples.png` **esta versionado aqui**, ao contrario do que acontecia quando o artigo
-morava dentro do repositorio de pesquisa: sem ele o documento nao compila no Overleaf. Mas a figura
-traz tracos de gravacoes das bases, que nao sao nossas para redistribuir, e por isso este
+`figures/examples.png` **esta versionado aqui**: sem ele o documento nao compila no Overleaf. Mas a
+figura traz tracos de gravacoes das bases, que nao sao nossas para redistribuir, e por isso este
 repositorio fica privado.
 
-E nao basta apaga-la num commit novo: ela entrou em `a25682b` e esta nos **ultimos 9 dos 26
-commits**, de modo que num repositorio publico o blob continuaria acessivel pelo SHA. Abrir *este*
-repositorio exigiria reescrever o historico e dar force-push --- e aqui o historico e o registro
-datado que sustenta o pre-registro dos adendos. O caminho sem perda e um espelho publico separado,
-sem a figura, deixando este privado e sincronizado com o Overleaf.
-
-Enquanto o artigo nao estiver submetido, um repositorio publico com este titulo tambem identifica
-os autores. Para a Applied Sciences isso nao pesa, por ser simples-cega; pesaria se o destino do
-ICML voltar a valer.
+E nao basta apaga-la num commit novo: ela entrou em `a25682b` e esta no historico desde entao, de
+modo que num repositorio publico o blob continuaria acessivel pelo SHA. Abrir *este* repositorio
+exigiria reescrever o historico e dar force-push --- e aqui o historico e o registro datado que
+sustenta o pre-registro dos adendos. O caminho sem perda e um espelho publico separado, sem a
+figura, deixando este privado e sincronizado com o Overleaf.

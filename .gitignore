@@ -1,4 +1,4 @@
-# Subprodutos do LaTeX: recompilaveis a partir de main.tex, e o Overleaf gera os seus.
+# Subprodutos do LaTeX: recompilaveis a partir de main-transfer.tex, e o Overleaf gera os seus.
 *.aux
 *.bbl
 *.blg
@@ -7,11 +7,9 @@
 *.fls
 *.fdb_latexmk
 *.synctex.gz
-main.pdf
-main-authors.pdf
-main-mdpi.pdf
-main-transfer.pdf
+*.pdf
 
 # Nao ignorar figures/: a figura precisa estar aqui para o documento compilar no Overleaf.
 # Ela traz tracos de gravacoes que nao sao nossas para redistribuir, entao este repositorio
 # fica PRIVADO. Ao abrir uma copia publica, a figura sai junto com qualquer material de editora.
+!figures/*
