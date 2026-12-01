@@ -50,6 +50,12 @@
 \usepackage{hyperref}
 \usepackage[capitalize,noabbrev]{cleveref}
 
+% Whether this build includes the acquisition-floor experiment. The section files are shared with
+% main-restricted.tex, which sets \floorfalse; everything that belongs only to the floor paper is
+% inside \iffloor ... \fi there, so the two documents can never disagree about a number.
+\newif\iffloor
+\floortrue
+
 \newtheorem{definition}{Definition}
 \setlength{\parskip}{0.4em}
 \renewcommand{\arraystretch}{1.1}

@@ -87,6 +87,7 @@ internally, are not bounded that way. They are also not independent, since thirt
 measured on six groups of people, which is what the hierarchical model of \cref{sec:protocol} is
 for.
 
+\iffloor
 \paragraph{What could make all of this meaningless.} Clinical handwriting corpora are assembled
 over months, with patients and controls often recruited through different routes and recorded in
 different sessions. Any quantity that drifts with the session --- the sampling interval, the moment
@@ -98,6 +99,7 @@ corpus with that floor beside it, and read each margin against it rather than ag
 claim is not that published models read the clock --- our renderers never see an absolute timestamp
 --- but that a macro F1 of $0.93$ on a benchmark whose floor is $0.93$ is consistent with having
 measured nothing about handwriting at all, and that the reader currently has no way to tell.
+\fi
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -127,7 +129,7 @@ good part a change of descriptor and not of encoding: across twenty fresh partit
 transferring corpora gain $+0.072$ and $+0.070$ under the texture descriptor, while under a frozen
 ImageNet backbone the same two gain $+0.011$ and $-0.004$ (\cref{sec:results}). That near-zero under
 the backbone is a per-corpus quantity rather than a constant: on two corpora whose arms all sit
-below their acquisition floor it leaves the $\pm 0.03$ band, in opposite directions.
+\iffloor below their acquisition floor\else below the explicit kinematic baseline\fi{} it leaves the $\pm 0.03$ band, in opposite directions.
 
 \item \textbf{Mechanism controls that locate the effect, including one that is new.} Shifting the
 painted signal along each stroke and permuting it within each stroke destroy only \emph{where} the
@@ -135,12 +137,15 @@ signal sits; painting a channel that carries nothing about the writer --- acquis
 smoothness-matched AR(1), white noise --- destroys only \emph{what} the channel says. The first
 returns the gain to its baseline; the second does not reproduce it (\cref{sec:results}).
 
+\iffloor
 \item \textbf{The acquisition floor, as an instrument rather than a headline.} We define it, give
 the procedure, and report every result in the paper as a margin over it (\cref{sec:floor}).
+\fi
 
 \item \textbf{Failures reported as failures.} A within-corpus test of the hypothesis, registered
 with its direction before its splits were drawn, was not confirmed; it is reported as such, and
-what it can and cannot mean is bounded by the floor (\cref{sec:stats-moderator}).
+what it can and cannot mean is
+\iffloor bounded by the floor\else reported with it\fi{} (\cref{sec:stats-moderator}).
 \end{itemize}
 
 \subsection{Related work}
@@ -171,5 +176,5 @@ them has at this sample size.
 \paragraph{Shortcut learning and benchmark validity.} That models latch onto acquisition artefacts
 rather than the phenomenon is well documented \citep{geirhos2020shortcut}, and in medical imaging
 in particular, where scanner and site identity leak into diagnostic labels
-\citep{degrave2021shortcut}. Our contribution is not the observation but the instrument: a floor
-cheap enough to report with every result, and which we show is not a corner case in this domain.
+\citep{degrave2021shortcut}.\iffloor{} Our contribution is not the observation but the instrument: a floor
+cheap enough to report with every result, and which we show is not a corner case in this domain.\fi

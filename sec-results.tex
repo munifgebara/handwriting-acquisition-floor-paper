@@ -26,7 +26,7 @@ it is how the reader can see which quantities were produced by the runs and whic
 \label{sec:results-headline}
 
 \Cref{tab:headline} gives the four pipelines on the confirmation splits with the participant as the
-unit, together with each corpus's acquisition floor. Read as a margin of the best minimap arm over
+unit\iffloor, together with each corpus's acquisition floor\fi. Read as a margin of the best minimap arm over
 the bare trace, the corpora fall into a wide range: $+0.334$ on the full ParkinsonHW release,
 $+0.252$ on Zhu, $+0.168$ on the clean ParkinsonHW sub-cohort, $+0.050$ on DiaGraMo, $+0.015$ on
 Character Trajectories, $+0.010$ on Drot\'ar--Dobe\v{s} and $+0.002$ on PaHaW.
@@ -53,8 +53,8 @@ nevertheless above their own seed mean, and Zhu's $+0.109$ is above its own 95th
 interval is the quantity we report from here on and the central values are $+0.072$ and $+0.070$.
 Drot\'ar--Dobe\v{s}, which the single draw placed among the nulls at $+0.010$, has a seed mean of
 $+0.032$; by the rule fixed before those seeds were read, this weakens every per-corpus margin in
-this subsection rather than establishing a gain on that corpus, whose every arm is in any case
-below its acquisition floor of $0.929$.
+this subsection rather than establishing a gain on that corpus\iffloor, whose every arm is in any case
+below its acquisition floor of $0.929$\fi.
 
 Under the backbone the margin stays inside $\pm 0.03$ on the two corpora the decomposition is about
 --- $+0.011$ on the clean ParkinsonHW sub-cohort and $-0.004$ on Zhu --- so the claim that the
@@ -64,13 +64,15 @@ $[+0.002, +0.081]$, positive under all twenty partitions where the single draw r
 Drot\'ar--Dobe\v{s} it is $-0.042$ $[-0.071, -0.020]$, negative under all twenty. The within-backbone
 margin is therefore not a constant zero but a per-corpus quantity that happens to be zero on the two
 corpora carrying the headline gains; on both corpora where it leaves the band, every arm reported
-sits at or below that corpus's acquisition floor, so neither excursion is a statement about
+\iffloor sits at or below that corpus's acquisition floor\else falls below the explicit
+kinematic baseline of \cref{tab:headline}\fi, so neither excursion is a statement about
 impairment.
 
-\input{tables/headline}
+\iffloor\input{tables/headline}\else\input{tables/headline-restricted}\fi
 \input{tables/within}
 \input{tables/withinseeds}
 
+\iffloor
 \subsection{The acquisition floor}
 \label{sec:results-floor}
 
@@ -80,6 +82,7 @@ On PaHaW it reaches $0.642$. On the clean ParkinsonHW sub-cohort it is $0.666$; 
 DiaGraMo $0.453$ and on Character Trajectories $0.501$. In the last three both probe features are
 constant in the release, so the probe is at chance by construction. On Drot\'ar--Dobe\v{s} the
 median sampling interval is constant and the score is the session clock alone.
+\fi
 
 \subsection{The mechanism controls}
 \label{sec:results-controls}
@@ -114,7 +117,7 @@ Twenty fresh master seeds per corpus give half-widths of the margin from $0.0021
 tracking the size of the smaller class rather than the corpus (\cref{tab:splitnoise}). Picking the
 arm on the split it is scored on is worth up to $+0.028$ on one corpus and nothing on five.
 
-\input{tables/splitnoise}
+\iffloor\input{tables/splitnoise}\else\input{tables/splitnoise-restricted}\fi
 
 \subsection{The corpus as the unit}
 \label{sec:results-corpus-layer}
@@ -122,8 +125,8 @@ arm on the split it is scored on is worth up to $+0.028$ on one corpus and nothi
 Treated as six estimates with their own variances (\cref{tab:across,tab:pooled}), the within-descriptor
 margins pool to $+0.017$ under LPQ with a $95\,\%$ interval of $[-0.029, +0.063]$,
 $\hat\tau = 0.031$, $I^2 = 65\,\%$ and a prediction interval of $[-0.078, +0.113]$. Under the frozen
-backbone they pool to $-0.008$ with $\hat\tau = 0.014$ and $I^2 = 48\,\%$; restricted to the four
-corpora above their floor, the backbone pools to $+0.001$ with $\hat\tau = 0$ and $I^2 = 0\,\%$.
+backbone they pool to $-0.008$ with $\hat\tau = 0.014$ and $I^2 = 48\,\%$\iffloor; restricted to the four
+corpora above their floor, the backbone pools to $+0.001$ with $\hat\tau = 0$ and $I^2 = 0\,\%$\fi.
 
 The binary corpus property --- whether the task fixes the figure --- carries a coefficient of
 $+0.098$ and leaves $0.009$ of the $0.031$ heterogeneity. Its observed assignment is the most
@@ -138,7 +141,7 @@ between corpora, $0.0179$ between master seeds within a corpus and $0.0369$ betw
 a seed.
 
 \input{tables/across}
-\input{tables/pooled}
+\iffloor\input{tables/pooled}\else\input{tables/pooled-restricted}\fi
 
 \subsection{The task as the unit}
 \label{sec:results-task-layer}
@@ -164,8 +167,8 @@ of $[-0.008, +0.009]$, $\hat\tau = 0.0118$ and $I^2 = 53\,\%$. Split by the task
 fifteen figure-imposed slots pool to $-0.001$ with $\hat\tau = 0.0212$ and $I^2 = 65\,\%$, and the
 fifteen shape-informative slots to $+0.005$ with $\hat\tau = 0.0055$ and $I^2 = 17\,\%$. Under the
 frozen backbone the thirty slots pool to $+0.000$ with $\hat\tau = 0$ and $I^2 = 0\,\%$. Dropping
-PaHaW leaves $-0.000$ over twenty-two slots; dropping the corpus whose floor exceeds its best real
-arm leaves $+0.000$ over twenty-nine.
+PaHaW leaves $-0.000$ over twenty-two slots; dropping \iffloor the corpus whose floor exceeds its best real
+arm\else \textsc{Drot\'ar--Dobe\v{s}}\fi{} leaves $+0.000$ over twenty-nine.
 
 Estimated with corpus fixed effects, the task property carries a coefficient of $-0.0090$. Of the
 $8{,}008$ assignments the restricted enumeration admits, $3{,}128$ are at least as extreme as the
@@ -187,7 +190,7 @@ slots have an MDE$_{80}$ above $0.03$.
 \label{sec:results-svc}
 
 All nine encodings render on SVC2004, whose seven-field specification is published and unambiguous
-(\cref{tab:signature}). That corpus has no participant endpoint and no acquisition floor and
+(\cref{tab:signature}). That corpus has no participant endpoint\iffloor{} and no acquisition floor\fi{} and
 contributes to no estimate in this paper.
 
 \input{tables/signature}

@@ -30,13 +30,17 @@ those two corpora, and on both of them the encoding adds nothing the backbone re
 $-0.004$ over twenty partitions, inside the band we declared. We state that for those two corpora
 and not for the study, because it is not a constant: on PaHaW the same margin is $+0.035$, positive
 under all twenty partitions, and on Drot\'ar--Dobe\v{s} it is $-0.042$, negative under all twenty.
-Both are corpora whose every arm sits at or below its own acquisition floor, so neither excursion is
+Both are corpora whose every arm
+\iffloor sits at or below its own acquisition floor\else falls below the explicit kinematic
+baseline\fi, so neither excursion is
 a claim about impairment --- but a reader is owed the per-corpus quantity rather than a maximum that
 holds only on the partition we first drew.
 Neither of the two superior slots survives Holm correction over the thirty-slot family, while the
-one contrast that does survive is $+0.020$ --- inside the margin we declared as noise. And the
+one contrast that does survive is $+0.020$ --- inside the margin we declared as noise. \iffloor And the
 corpus that carries the largest raw margin of all, the full ParkinsonHW release at $+0.334$, is the
-one whose capture metadata alone reaches $0.97$.
+one whose capture metadata alone reaches $0.97$.\else And the
+corpus that carries the largest raw margin of all, the full ParkinsonHW release at $+0.334$, is
+the one this study restricts to a clean sub-cohort before measuring anything (\cref{sec:parkinsonhw}).\fi
 
 \subsection{The rule we registered does not hold at the task level}
 \label{sec:discussion-rule}
@@ -98,10 +102,10 @@ those was a statement about our precision rather than about the representation.
 \subsection{What a reader should take to the next cohort}
 \label{sec:discussion-practice}
 
-Five things, none of them expensive, and all of them things this study got wrong before it got them
-right. Report the corpus's acquisition floor, so a score has a reference point; two of the corpora
+\iffloor Five\else Four\fi{} things, none of them expensive, and all of them things this study got wrong before it got them
+right.\iffloor{} Report the corpus's acquisition floor, so a score has a reference point; two of the corpora
 here are partly or wholly separable from capture metadata, and one of them is the corpus the
-original result came from. Give each descriptor its own bare-trace baseline, so a margin is about
+original result came from.\fi{} Give each descriptor its own bare-trace baseline, so a margin is about
 the channel and not about the features. Report what effect the unit could have detected, so that a
 null can be read at all. Measure the split noise instead of inheriting a band. And break the
 endpoint down by task, because a corpus-level margin can be one task's margin diluted by seven
@@ -115,8 +119,8 @@ Thirty slots are not thirty independent units: fourteen come from one corpus and
 another, so the within-corpus component of the variance decomposition is estimated mainly inside
 DiaGraMo, and the restricted permutation draws its variation from only two corpora. The
 Drot\'ar--Dobe\v{s} recordings carry no task boundaries, so the second dysgraphia cohort contributes
-one slot and cannot inform the within-corpus contrast at all. The acquisition floor is carried as a
-corpus attribute rather than re-estimated per slot, which is a measurement this layer does not have.
+one slot and cannot inform the within-corpus contrast at all.\iffloor{} The acquisition floor is carried as a
+corpus attribute rather than re-estimated per slot, which is a measurement this layer does not have.\fi
 Character Trajectories has a single writer, so its three slots support no participant-level claim
 and enter as recording-level units. PaHaW's task subset was chosen in earlier work, so its eight
 slots are not blind; the primary and the PaHaW-free analyses agree, which is why the verdicts stand.
@@ -151,11 +155,13 @@ content --- would test the task property with the confound held fixed by constru
 a fixed effect, and it is the one experiment that could overturn the verdict of
 \cref{sec:stats-moderator}.
 
+\iffloor
 \paragraph{A floor per task.} The acquisition floor is currently a corpus attribute. Computing it
 per slot would show whether the capture artefacts that make two of these corpora partly separable
 are spread across their battery or concentrated in particular tasks, which would change how a
 contaminated corpus is salvaged: a corpus with a clean subset of tasks is more useful than a corpus
 discarded whole.
+\fi
 
 \paragraph{Task boundaries in the unsegmented corpus.} Locating the elicited tasks inside the
 Drot\'ar--Dobe\v{s} recordings would turn one slot into five and would be the first independent test

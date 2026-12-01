@@ -31,9 +31,13 @@ ResNet18. This is the comparison the prior paper reported on one corpus.
 (20261219) that no screening step ever touched. Every number this paper reports as a result comes
 from this stage; E1--E3 exist to choose arms, not to support claims.
 
+\iffloor
+% A rodada D1 nao existe na versao restrita.
 \paragraph{D1, the acquisition floor.} The two-feature probe of \cref{sec:floor}, run under the
 identical protocol in every corpus with a participant endpoint, including the corpora where our own
 arms are positive.
+\fi
+
 
 \paragraph{C1 and C2, the mechanism controls.} The circular shift along each stroke and the joint
 permutation within each stroke, rendered and described identically to the real arm, under both
@@ -67,7 +71,7 @@ variance between corpora. This is the experiment the present framing turns on, a
 \cref{sec:statistics} gives its registered plan in full.
 
 \paragraph{What was deliberately not run.} No per-slot selection of the encoding, because selecting
-inside a slot would widen the family and change the estimand; no per-slot acquisition floor, which
-is possible and is left to future work (\cref{sec:future}); no re-tuning of any hyperparameter grid
+inside a slot would widen the family and change the estimand;\iffloor{} no per-slot acquisition floor, which
+is possible and is left to future work (\cref{sec:future});\fi no re-tuning of any hyperparameter grid
 per corpus; and no segmentation of the one corpus whose recordings carry no task boundaries, since
 a segmentation tuned after seeing a score would compromise every other number here.

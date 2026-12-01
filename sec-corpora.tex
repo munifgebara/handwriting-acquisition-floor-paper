@@ -107,9 +107,9 @@ of the second. Character Trajectories prescribes which character to write, but t
 \emph{is} the label, so all three of its slots are shape informative --- the extreme of that side,
 and the reason the corpus is in the study.
 
-\input{tables/tasks}
+\iffloor\input{tables/tasks}\else\input{tables/tasks-restricted}\fi
 
-\input{tables/cohorts}
+\iffloor\input{tables/cohorts}\else\input{tables/cohorts-restricted}\fi
 
 \subsubsection{PaHaW: the corpus the hypothesis comes from}
 \label{sec:pahaw}
@@ -148,9 +148,12 @@ pen pressing on a surface, and the readme describes it as circling a point rathe
 
 This corpus also carries the study's clearest acquisition artefact, and the analysis is reported on
 the sub-cohort that artefact leaves usable --- the thirty-six patients of the second release plus
-the fifteen controls, fifty-one participants and ninety-eight recordings. \Cref{sec:floor} gives
+the fifteen controls, fifty-one participants and ninety-eight recordings. \iffloor\Cref{sec:floor} gives
 the measurement that forces the restriction; the point here is that the restriction was derived
-from capture metadata alone, never from a classification score.
+from capture metadata alone, never from a classification score.\else The two releases differ in
+sampling interval --- nine milliseconds for the patients of the first release against seven for
+everyone else --- so that one column of capture metadata identifies most of that patient group on
+its own. The restriction was derived from that column alone, never from a classification score.\fi
 
 \subsubsection{Zhu et al.: a finger on a phone}
 \label{sec:zhu}
@@ -228,9 +231,9 @@ What the release contains is also unusual, and it inverts the contract: the stor
 velocity, already differentiated, Gaussian-smoothed and normalised by the authors, with the
 trajectory recovered by integration at our end. This is the one corpus in the study whose trace is
 a reconstruction and whose dynamics are the primary record. Its timestamps are likewise
-reconstructed at a fixed rate and it has no clock origin, which makes its acquisition floor chance
+reconstructed at a fixed rate and it has no clock origin\iffloor, which makes its acquisition floor chance
 by construction --- and therefore makes it the verification of the floor procedure itself
-(\cref{sec:floor}).
+(\cref{sec:floor})\fi.
 
 \subsubsection{SVC2004: the rendering and reading check}
 \label{sec:svc}
@@ -240,7 +243,7 @@ One thousand six hundred signatures from forty writers, with the same seven fiel
 channels are read in the wrong order, in the wrong units or with the wrong angle convention, this
 is where it shows, because the file specification is published and unambiguous. Its label, genuine
 against skilled forgery, lives inside the writer rather than identifying one, so it has no
-participant endpoint and no acquisition floor, and it is excluded from the task-level analysis by
+participant endpoint\iffloor{} and no acquisition floor\fi, and it is excluded from the task-level analysis by
 construction. It is also a conceptually interesting positive control --- a skilled forger copies
 the shape deliberately, so only the dynamics remain --- and we report it as such
 (\cref{sec:results-svc}) without letting it into the estimand.
