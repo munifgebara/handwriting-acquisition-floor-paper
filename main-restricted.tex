@@ -58,12 +58,11 @@
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{4}
 
-% Working title. Two alternatives, kept here so the choice is visible rather than silent:
-%   Transfer and Equivalence of a Pen-Dynamics Image Encoding Across Six Handwriting Corpora
-%   Thirty Tasks, Six Corpora, One Pipeline: Where Does an Image Encoding of Pen Dynamics Transfer?
-\title{\bfseries Transfer, Equivalence, or Neither?\\
-       A Task-Level Replication of a Pen-Dynamics Image Encoding\\
-       Across Six Handwriting Corpora}
+% Title agreed with the coauthors on 1 December 2026, together with the keywords below. The
+% earlier working titles are in the git history; do not reinstate one without saying so here.
+\title{\bfseries Do Pen-Dynamics Image Encodings Transfer\\
+       Across Handwriting Corpora?\\
+       A Replication Study Using Diverse Handwriting Datasets}
 
 % [AUTHOR VERIFICATION REQUIRED]: carried forward from the VISAPP 2027 camera-ready. Confirm
 % authorship and order before anything is sent.
@@ -91,25 +90,23 @@
 \noindent
 A recurring recipe turns a sampled pen trajectory into an image: the path is drawn as ink and a
 per-sample signal---speed, pressure, tilt---is painted along it as colour. A published
-single-corpus result reported a gain for this encoding in Parkinsonian handwriting. We test whether
-it transfers to corpora of the same data format, and where. Twenty-seven candidate corpora were
-screened against one criterion---per-sample coordinates with a clock, obtainable by
-download---and the seven that qualify were run through one frozen pipeline, with every decision
-registered before any metric. Taking the task rather than the corpus as the unit of analysis gives
-thirty task slots over six corpora. Two are superior to the bare trace against a margin of $0.03$
-declared in advance, both of them prescribed spirals, at $+0.152$ and $+0.119$; neither survives
-Holm correction over the thirty, and the only contrast that does is $+0.020$. Pooled over the
-thirty slots the encoding is worth $+0.000$ ($I^2 = 53\,\%$). The registered task property---whether
-the task fixes the figure---does not account for the margins within a corpus ($-0.009$, exact
-$p = 0.391$ of $8{,}008$ enumerated assignments), and task-to-task variation inside a corpus
-($\hat\tau = 0.0098$) exceeds corpus-to-corpus variation ($\hat\tau = 0.0067$). Equivalence could
-not be claimed: twenty-six of thirty slots cannot resolve $0.03$, and doing so on a clinical task
-would take a median of $480$ participants.
+single-corpus result reported a gain for this encoding in Parkinsonian handwriting; we ask whether
+it transfers to corpora of the same data format, and where. Twenty-seven corpora were screened
+against one criterion---per-sample coordinates with a clock, obtainable by download---and the seven
+that qualify run through one frozen pipeline, every decision registered before any metric. The unit
+of analysis is the task, not the corpus: thirty slots over six corpora. Two are superior to the
+bare trace against a margin of $0.03$, both prescribed spirals, at $+0.152$ and $+0.119$; neither
+survives Holm correction over the thirty, and the only contrast that does is $+0.020$. Pooled, it
+is worth $+0.000$ ($I^2 = 53\,\%$). The registered task property---whether the task fixes the
+figure---does not account for the margins within a corpus (exact $p = 0.391$), where task-to-task
+variation exceeds corpus-to-corpus variation. Equivalence could not be claimed: twenty-six of
+thirty slots cannot resolve $0.03$. Resolving it on a clinical task would take a median of $480$
+participants.
 \end{abstract}
 
-\noindent\textbf{Keywords:} handwriting; time series to image; transfer; replication; equivalence
-testing; two one-sided tests; preregistration; nested cross-validation; heterogeneity; statistical
-power; benchmark validity; Parkinson's disease
+\noindent\textbf{Keywords:} Parkinson's disease; heterogeneous handwriting corpora;
+equivalence and significance statistical testing; nested cross-validation; explainable machine
+learning
 
 \vspace{1em}
 
