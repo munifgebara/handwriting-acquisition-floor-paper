@@ -10,7 +10,11 @@
 %%   0.97 / 0.93 / 0.64 ....... runs/*/d1_capture_floor (ParkinsonHW hw_dataset, Drotar, PaHaW)
 %%   1/15 ..................... protocols/PROTOCOL-common.md, addendum H, declared before M1 ran
 %%   0.03 ..................... runs/*/g1_split_noise, addendum G; the project's measured band
-%%   +0.014 / +0.086 / +0.109 . runs/across_cohorts/per_cohort.csv, addendum F
+%%   +0.014 / +0.086 / +0.109 . runs/across_cohorts/per_cohort.csv, addendum F (single draw)
+%%   +0.072 / +0.070 .......... runs/addendum_m_table.csv, addendum M; 20-seed means of the same
+%%                              two margins, and the values the prose now quotes
+%%   +0.011 / -0.004 .......... runs/addendum_m_table.csv, addendum M; the backbone margin on the
+%%                              same two corpora over the same twenty seeds
 %%   27 / 19 / 8 / 7 / 6 / 30 . reference/LEVANTAMENTO_DATASETS.md and sec-corpora.tex
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -119,9 +123,11 @@ for every unit (\cref{sec:protocol}).
 
 \item \textbf{A descriptor-matched baseline, which removes most of the reported margin.} Giving
 each descriptor its own bare-trace baseline shows that the headline margins of this recipe are in
-good part a change of descriptor and not of encoding: under a frozen ImageNet backbone no corpus
-here gains more than $+0.014$, while under the texture descriptor the two transferring corpora gain
-$+0.086$ and $+0.109$ (\cref{sec:results}).
+good part a change of descriptor and not of encoding: across twenty fresh partitions the two
+transferring corpora gain $+0.072$ and $+0.070$ under the texture descriptor, while under a frozen
+ImageNet backbone the same two gain $+0.011$ and $-0.004$ (\cref{sec:results}). That near-zero under
+the backbone is a per-corpus quantity rather than a constant: on two corpora whose arms all sit
+below their acquisition floor it leaves the $\pm 0.03$ band, in opposite directions.
 
 \item \textbf{Mechanism controls that locate the effect, including one that is new.} Shifting the
 painted signal along each stroke and permuting it within each stroke destroy only \emph{where} the

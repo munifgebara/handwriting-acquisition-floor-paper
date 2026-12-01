@@ -37,13 +37,39 @@ four of those margins change the descriptor at the same time as the encoding.
 Under LPQ the margins are $+0.086$ (ParkinsonHW, clean), $+0.109$ (Zhu), $+0.010$
 (Drot\'ar--Dobe\v{s}), $+0.008$ (Character Trajectories), $+0.002$ (PaHaW) and $-0.021$ (DiaGraMo).
 Under the frozen backbone they are $+0.014$, $-0.014$, $-0.063$, $+0.001$, $+0.011$ and $-0.011$.
-The largest positive margin under the backbone in any corpus of this study is $+0.014$.
+On this single draw of the partition, the largest positive margin under the backbone in any corpus
+of this study is $+0.014$.
 
 The descriptor swap on the identical bare trace is worth $+0.154$ on the clean ParkinsonHW
 sub-cohort and $+0.265$ on Zhu, and $-0.015$ on PaHaW.
 
+Each of those margins is one draw of the confirmation partition, and the split noise of
+\cref{tab:splitnoise} is of the same order as several of them, so both quantities were re-read
+across the twenty fresh master seeds of \cref{tab:withinseeds}. Under LPQ the two transferring
+corpora keep a margin above the declared $0.03$ --- $+0.072$ $[+0.028, +0.119]$ on the clean
+ParkinsonHW sub-cohort and $+0.070$ $[+0.052, +0.092]$ on Zhu --- so the encoding effect under the
+texture descriptor is a property of those corpora and not of one partition. Both single draws are
+nevertheless above their own seed mean, and Zhu's $+0.109$ is above its own 95th percentile, so the
+interval is the quantity we report from here on and the central values are $+0.072$ and $+0.070$.
+Drot\'ar--Dobe\v{s}, which the single draw placed among the nulls at $+0.010$, has a seed mean of
+$+0.032$; by the rule fixed before those seeds were read, this weakens every per-corpus margin in
+this subsection rather than establishing a gain on that corpus, whose every arm is in any case
+below its acquisition floor of $0.929$.
+
+Under the backbone the margin stays inside $\pm 0.03$ on the two corpora the decomposition is about
+--- $+0.011$ on the clean ParkinsonHW sub-cohort and $-0.004$ on Zhu --- so the claim that the
+headline margin is mostly a change of descriptor holds across twenty partitions on the corpora where
+it was made. It does not hold everywhere. On PaHaW the backbone margin is $+0.035$
+$[+0.002, +0.081]$, positive under all twenty partitions where the single draw read $+0.011$, and on
+Drot\'ar--Dobe\v{s} it is $-0.042$ $[-0.071, -0.020]$, negative under all twenty. The within-backbone
+margin is therefore not a constant zero but a per-corpus quantity that happens to be zero on the two
+corpora carrying the headline gains; on both corpora where it leaves the band, every arm reported
+sits at or below that corpus's acquisition floor, so neither excursion is a statement about
+impairment.
+
 \input{tables/headline}
 \input{tables/within}
+\input{tables/withinseeds}
 
 \subsection{The acquisition floor}
 \label{sec:results-floor}
