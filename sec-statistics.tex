@@ -36,26 +36,25 @@ and declare in their own first lines that nothing found in them is evidence for 
 are registered so that a result found by searching could not afterwards be presented as one that had
 been predicted.
 
-Two of those addenda were corrected before their runs rather than after, and the corrections are part
-of the record. Addendum~J had written that images are resampled bicubically, which describes the
-backbone's model card and not this pipeline; it was corrected towards the pipeline --- both arms
-must receive the identical image for a comparison between descriptors to be clean --- and the
-alternative was then not run at all, so that it could not be chosen later. The same addendum
-declared H18 as the share of folds in which the selection prefers a minimap \emph{to the bare
-trace}, and writing the script showed that this share is one by construction, since the bare trace
-is not a candidate in that arm. A hypothesis that cannot fail is not one, so two arms were added in
-which it is a candidate, and H18 is measured on those; the published arms were left untouched, so no
-number already reported moved.
+Addendum~J was corrected twice before it ran rather than after, and both corrections are part of the
+record. It had written that images are resampled bicubically, which describes the backbone's model
+card and not this pipeline; it was corrected towards the pipeline, since both arms must receive the
+identical image for a comparison between descriptors to be clean, and the alternative was then not
+run at all, so that it could not be chosen later. It also declared H18 as the share of folds in
+which the selection prefers a minimap \emph{to the bare trace}, and writing the script showed that
+this share is one by construction, since the bare trace is not a candidate in that arm. A hypothesis
+that cannot fail is not one, so two arms were added in which it is a candidate, and H18 is measured
+on those; the published arms were left untouched, so no number already reported moved.
 
 Three disclosures are part of the registration rather than of the discussion, because they bound
 what the verdicts below can mean, and all three were written into addendum~I before it ran. First,
 the direction of the task property is \emph{not} a blind prediction: it is this study's own
 corpus-level ordering, restated as a model so that it could fail. Second, the two task sets of
 DiaGraMo had already been compared under addendum~B and that comparison had already failed, so
-addendum~I recorded in advance that H15 --- the null --- was the outcome it expected. Third, PaHaW's
-tasks are not blind, since the prior single-corpus paper reported its endpoint over a subset of
-slots; PaHaW is therefore carried in the primary analysis and removed again in a declared
-sensitivity analysis.
+addendum~I recorded in advance that H15, the null, was the outcome it expected. Third, PaHaW's tasks
+are not blind, since the prior single-corpus paper reported its endpoint over a subset of slots;
+PaHaW is therefore carried in the primary analysis and removed again in a declared sensitivity
+analysis.
 
 \subsection{Within a corpus}
 \label{sec:stats-within}
@@ -63,10 +62,10 @@ sensitivity analysis.
 Intervals are $10{,}000$ label-stratified participant bootstrap resamples; paired contrasts use
 participant-wise swap randomisation; all repeats of a participant move together, so no resample
 splits a participant across arms. These are the same estimators, with the same seeds, as the prior
-single-corpus study, and the task-level layer reuses them unchanged --- which is what makes its
+single-corpus study, and the task-level layer reuses them unchanged, which is what makes its
 regression control meaningful: the participant-level margin re-derived from the task-level
-prediction files reproduces the archived value in all twelve corpus-by-descriptor cells to within
-$5 \times 10^{-5}$.
+prediction files reproduces the archived value in all twelve corpus-by-descriptor cells to within $5
+\times 10^{-5}$.
 
 \subsection{Equivalence, instead of a null result}
 \label{sec:stats-equivalence}
@@ -86,14 +85,13 @@ justify it. One value is used for all thirty slots, because a margin taken from 
 noise would make the threshold depend on the data it judges.
 
 \paragraph{Applied.} Of the thirty slots, two are superior, six are equivalent, twenty-two are
-inconclusive and none is inferior. \textbf{H16} required at least $8$ of the $15$
-shape-informative slots to be declared equivalent; $4$ are, so \textbf{H17 holds}. The claim that
-the encoding is demonstrably as good as the bare trace where the shape carries the label is
-\emph{not} supported at this margin --- not because the margins there are large, but because eleven
-of those fifteen slots cannot resolve $0.03$: twenty-six of the thirty slots have an
-MDE$_{80}$ above the margin itself. The four slots that do support it are the three character
-pairs, whose standard errors are an order of magnitude smaller than any clinical slot's, and the
-copy slot of DiaGraMo.
+inconclusive and none is inferior. H16 required at least $8$ of the $15$ shape-informative slots to
+be declared equivalent; $4$ are, so H17 holds. The claim that the encoding is demonstrably as good
+as the bare trace where the shape carries the label is \emph{not} supported at this margin, not
+because the margins there are large but because eleven of those fifteen slots cannot resolve $0.03$:
+twenty-six of the thirty slots have an MDE$_{80}$ above the margin itself. The four slots that do
+support it are the three character pairs, whose standard errors are an order of magnitude smaller
+than any clinical slot's, and the copy slot of DiaGraMo.
 
 This is the first place in this study where an equivalence claim was available to be made, and the
 answer is that the data do not carry it. Every ``inside the $\pm 0.03$ band'' sentence in the
@@ -108,8 +106,8 @@ the method-of-moments estimator is biased downward at this number of studies
 \citep{viechtbauer2005}. We report $\hat\tau$, $I^2$ \citep{higgins2002} and a prediction interval
 beside every pooled point, because a pooled point summarises an effect only if there is one effect.
 Thirty slots measured on six groups of people are not thirty independent units, so heterogeneity is
-decomposed: the same estimator with an intercept gives the total, and with corpus fixed effects ---
-which absorb every between-corpus difference --- gives what remains between slots of one corpus.
+decomposed: the same estimator with an intercept gives the total, and with corpus fixed effects,
+which absorb every between-corpus difference, gives what remains between slots of one corpus.
 
 \paragraph{Applied.} Over the thirty slots the pooled margin is $+0.000$, interval
 $[-0.008, +0.009]$, with $\hat\tau = 0.0118$ and $I^2 = 53\,\%$. Neither sensitivity analysis moves
@@ -117,12 +115,11 @@ it: $-0.000$ without PaHaW, $+0.000$ without \iffloor the corpus whose floor exc
 Under the frozen backbone the thirty slots are one effect of $+0.000$ with $\hat\tau = 0$.
 
 The decomposition is the result of this subsection, and it was measured rather than tested, as
-addendum~I declared. Between slots of one corpus $\hat\tau = 0.0098$; between corpora
-$\hat\tau = 0.0067$. \textbf{Task-to-task variation inside a corpus is larger than
-corpus-to-corpus variation}, and both are smaller than the median sampling standard deviation of a
-single slot, $0.0164$. The heterogeneity that the corpus-level layer attributed to differences
-between corpora ($\hat\tau = 0.031$, $I^2 = 65\,\%$) does not survive being asked at which level it
-lives.
+addendum~I declared. Between slots of one corpus $\hat\tau = 0.0098$; between corpora $\hat\tau =
+0.0067$. Task-to-task variation inside a corpus is larger than corpus-to-corpus variation, and both
+are smaller than the median sampling standard deviation of a single slot, $0.0164$. The
+heterogeneity that the corpus-level layer attributed to differences between corpora ($\hat\tau =
+0.031$, $I^2 = 65\,\%$) does not survive being asked at which level it lives.
 
 One consequence of the change of unit must be stated and was not registered, so we flag it as an
 unregistered observation: pooling slots weights a corpus by how many tasks it administered, so
@@ -144,19 +141,19 @@ corpora and two on one side, the exact permutation cannot return a $p$ below $1/
 addendum~H stated in advance and never called significance. The task-level test is not bounded that
 way. The property is entered in a meta-regression \emph{with corpus fixed effects}, so the
 coefficient is a within-corpus contrast and no between-corpus difference can reach it, and it is
-tested by a \textbf{restricted permutation} that holds each corpus's number of figure-imposed slots
+tested by a \emph{restricted permutation} that holds each corpus's number of figure-imposed slots
 fixed and re-labels only inside corpora. Only PaHaW, one of eight, and DiaGraMo, ten of fourteen,
 vary under it, giving $\binom{8}{1}\binom{14}{10} = 8{,}008$ assignments, enumerated exactly, with
 an attainable minimum $p$ of $0.00012$. The weights are held at the fitted model's, which is the
 standard permutation of a meta-regression coefficient and is recorded as an implementation choice.
-\textbf{H14} required both a coefficient $\ge +0.05$ and $p \le 0.05$.
+H14 required both a coefficient $\ge +0.05$ and $p \le 0.05$.
 
 \paragraph{Applied.} The coefficient is $-0.0090$ and $3{,}128$ of the $8{,}008$ assignments are at
-least as extreme as the observed one, exact $p = 0.391$. \textbf{H15 holds}, in both of its
-conditions and with the sign reversed from the prediction. Once the corpus is held fixed, whether
-the task imposes the figure does not account for the slot-level margins. The unrestricted
-permutation, which mixes the between-corpus differences back in, gives $-0.0103$ and $p = 0.158$;
-it is reported for contrast and was declared as such.
+least as extreme as the observed one, exact $p = 0.391$. H15 holds, in both of its conditions and
+with the sign reversed from the prediction. Once the corpus is held fixed, whether the task imposes
+the figure does not account for the slot-level margins. The unrestricted permutation, which mixes
+the between-corpus differences back in, gives $-0.0103$ and $p = 0.158$; it is reported for contrast
+and was declared as such.
 
 The two sides of the property differ, but not in the way the hypothesis named: the fifteen
 figure-imposed slots are \emph{heterogeneous} around zero ($-0.001$, $\hat\tau = 0.0212$,
@@ -170,30 +167,29 @@ one.
 \subsection{Multiplicity}
 \label{sec:stats-multiplicity}
 
-\paragraph{The plan.} Holm correction \citep{holm1979} within families declared in the protocol.
-The thirty slot contrasts are one such family, declared in addendum~I, and are corrected as one ---
-the family this study actually ran, rather than one family per corpus.
+\paragraph{The plan.} Holm correction \citep{holm1979} within families declared in the protocol. The
+thirty slot contrasts are one such family, declared in addendum~I, and are corrected as one: the
+family this study actually ran, rather than one family per corpus.
 
-\paragraph{Applied.} Five of the thirty randomisation $p$ values are below $0.05$ uncorrected.
-\textbf{After Holm over the thirty, exactly one survives, and it is the smallest margin of the
-five}: the \textit{m}/\textit{n} character pair, $+0.020$, adjusted $p = 0.003$ --- a contrast whose
-magnitude is inside the equivalence margin. The two slots the equivalence procedure calls superior
-do not survive: the static spiral of ParkinsonHW, $+0.152$, has an adjusted $p$ of $0.123$, and the
-Zhu spiral, $+0.119$, of $0.549$.
+\paragraph{Applied.} Five of the thirty randomisation $p$ values are below $0.05$ uncorrected. After
+Holm over the thirty, exactly one survives, and it is the smallest margin of the five: the
+\textit{m}/\textit{n} character pair, $+0.020$, adjusted $p = 0.003$, a contrast whose magnitude is
+inside the equivalence margin. The two slots the equivalence procedure calls superior do not
+survive: the static spiral of ParkinsonHW, $+0.152$, has an adjusted $p$ of $0.123$, and the Zhu
+spiral, $+0.119$, of $0.549$.
 
-The pairing is worth naming, because it is the whole argument of this section in two rows of a
-table. The largest effects in the study are the least certain, and the only certain one is too small
-to matter. The superiority verdicts in \cref{tab:tasklevel} are uncorrected by construction --- the
-equivalence procedure reads an interval, not a corrected $p$ --- and a reader who wants a
-multiplicity-controlled claim about those two spirals does not have one here.
+The pairing matters: the largest effects in the study are the least certain, and the only certain
+one is too small to matter. The superiority verdicts in \cref{tab:tasklevel} are uncorrected by
+construction, since the equivalence procedure reads an interval rather than a corrected $p$, so a
+multiplicity-controlled claim about those two spirals is not available here.
 
 \subsection{Power, reported with every null}
 \label{sec:stats-power}
 
 \paragraph{The plan.} For every unit we report MDE$_{80}$, the margin it could have detected at
-$80\,\%$ power and two-sided $5\,\%$ given its own standard error. A null above a unit's
-MDE$_{80}$ is an absence of evidence; a null below it is evidence of absence. Without the column a
-reader cannot tell which one they are looking at, and this study has published both kinds.
+$80\,\%$ power and two-sided $5\,\%$ given its own standard error. A null above a unit's MDE$_{80}$
+is an absence of evidence; a null below it is evidence of absence. Without that column the two
+cannot be told apart, and this study has published both kinds.
 
 \paragraph{Applied.} At corpus level, five of the six corpora could not have detected the pooled
 margin of $+0.017$; only Character Trajectories, with $853$ recordings of one writer, could. At slot
@@ -206,23 +202,23 @@ are released in, are not instruments that can resolve effects of the size this r
 \label{sec:stats-backbone}
 
 \paragraph{The plan.} The preceding subsection says these corpora cannot resolve the margin, and a
-reviewer is entitled to ask whether the limit is the corpora or our descriptors --- the newer of
+reviewer is entitled to ask whether the limit is the corpora or our descriptors, the newer of
 which is an ImageNet network from 2015. Addendum~J answers that with one backbone named in advance
 and \iffloor four\else three\fi{} hypotheses applicable here, each with a declared direction.
-\textbf{H18}: once the bare trace is a
+H18: once the bare trace is a
 candidate, the inner selection prefers a minimap \emph{less} often under the stronger descriptor, in
-at least five of six corpora. \textbf{H19}: the stronger descriptor raises the bare trace itself,
-exceeding LPQ in at least five of six.\iffloor{} \textbf{H20}, the floor guard: it lifts no corpus
-off its acquisition floor --- Drot\'ar--Dobe\v{s} stays below its own, and PaHaW's margin over its
-own stays inside $\pm 0.03$. It is registered in the direction we expect rather than the one we would
+at least five of six corpora. H19: the stronger descriptor raises the bare trace itself,
+exceeding LPQ in at least five of six.\iffloor{} H20, the floor guard: it lifts no corpus
+off its acquisition floor, so that Drot\'ar--Dobe\v{s} stays below its own and PaHaW's margin over
+its own stays inside $\pm 0.03$. It is registered in the direction we expect rather than the one we would
 prefer, so a corpus clearing its floor here would be good news reported as a failed
 hypothesis.\else{} A fourth, the guard on the acquisition-floor measurement this document does not
 carry, is registered in the same addendum and is reported with that measurement.\fi{}
-\textbf{H21}: the pooled margin over the thirty slots is equivalent to zero at
+H21: the pooled margin over the thirty slots is equivalent to zero at
 $\delta = 0.03$. The stop rule allowed one backbone, one embedding pass and one run: no second
 model, no layer sweep, no resolution sweep, no fine-tuning, no re-rendering and no new partition.
 
-\paragraph{Applied.} \textbf{All of them hold.} The open-candidate selection share falls in five of
+\paragraph{Applied.} All of them hold. The open-candidate selection share falls in five of
 six corpora (H18); the bare trace is read better than by LPQ in all six (H19);\iffloor{} no corpus
 crosses its floor, Drot\'ar--Dobe\v{s} remaining short of its own by $0.122$ and PaHaW's margin over
 its own unchanged at $0.008$ (H20);\fi{} and the thirty slots pool to $+0.001$ with a
@@ -234,11 +230,10 @@ before the run rather than afterwards: the
 over the thirty slots was already zero to four decimal places\iffloor, and Drot\'ar--Dobe\v{s} was
 already below its floor with PaHaW already at it\fi. \iffloor H19, H20 and H21\else H19 and H21\fi{}
 are therefore registrations that an expected outcome could not be rewritten afterwards, not
-discoveries, and a reader should weigh them as such. Only H18 --- the selection share --- had never
-been computed under any descriptor, and it is the one that carries information: a representation
-strong enough to raise every bare trace in the study also makes the painted channel redundant more
-often, which is what a reviewer who suspects our descriptors of being the limit would predict, and
-what the pooled margin of $+0.001$ then shows does not rescue any corpus.
+discoveries, and they should be weighed as such. Only H18, the selection share, had never been
+computed under any descriptor, and it is the one that carries information: a representation strong
+enough to raise every bare trace in the study also makes the painted channel redundant more often,
+and the pooled margin of $+0.001$ shows that it does not rescue any corpus.
 
 \subsection{Screening and confirmation as a two-stage design}
 \label{sec:stats-twostage}
@@ -246,23 +241,23 @@ what the pooled margin of $+0.001$ then shows does not rescue any corpus.
 \paragraph{The plan.} The two master seeds form a two-stage design whose interim rule was fixed
 before either stage ran: a representation reaches confirmation only if it leads at screening, and no
 margin is reported as a gain unless it reappears on the confirmation seed inside the declared band.
-We claim \emph{no} propagation of $\alpha$ between the stages --- they are separate families and the
+We claim \emph{no} propagation of $\alpha$ between the stages: they are separate families, and the
 confirmation intervals are not widened for having passed a screen.
 
 \paragraph{Applied.} What the screen can buy is measured instead of argued: picking the arm on the
 split it is scored on is worth up to $+0.028$ on one corpus and nothing on five. Every number in
 \cref{sec:results} is from the confirmation stage, and the task-level layer draws no new split at
-all --- it re-slices the confirmation predictions, so it inherits that stage's separation rather
-than creating a third one.
+all: it re-slices the confirmation predictions, so it inherits that stage's separation rather than
+creating a third one.
 
 \subsection{What the registrations predicted, and what happened}
 \label{sec:stats-ledger}
 
 \iffloor Fifteen\else Fourteen\fi{} hypotheses bearing on what this document reports were registered
 with a direction and a threshold, across addenda~B, C, E, F, H, I,
-J and M. \textbf{\iffloor Eight\else Seven\fi{} held.} H6, the null-channel probe: the gain on Zhu is the channel's content
+J and M. \iffloor Eight\else Seven\fi{} held. H6, the null-channel probe: the gain on Zhu is the channel's content
 and not the mere presence of a varying channel. H10, heterogeneity between corpora under LPQ. H12,
-the corpus-level moderator --- at a $p$ equal to its attainable minimum, which is why it is reported
+the corpus-level moderator, at a $p$ equal to its attainable minimum, which is why it is reported
 as an extremity and not as significance. \iffloor H18 to H21, the four\else H18, H19 and H21, the
 three\fi{} of \cref{sec:stats-backbone}, of which
 \iffloor three\else two\fi{} were declared in advance to be the expected outcome and only H18 was
@@ -270,24 +265,22 @@ open. And H22, the
 within-descriptor margin under twenty fresh partitions, which is the one registration in this study
 whose holding is a positive claim about the encoding.
 
-\textbf{Seven failed.} H1 and H2, the within-corpus task contrast on DiaGraMo, with the sign
-reversed. H4, the spatial controls under the frozen backbone, where the test dissolved its own target
-because the backbone had no margin left for a control to destroy. H8, that at least half of a
-reported margin survives a descriptor-matched baseline --- refused on all three corpora that had a
-margin to decompose. H14, the task property within corpora. H16, equivalence on the
-shape-informative slots. H24, that the within-backbone margin stays inside $\pm 0.03$ in every
-corpus: over twenty partitions two corpora leave the band in opposite directions, which is H25, the
-alternative addendum~M registered with equal standing because one of its directions favours the
-method.
+Seven failed. H1 and H2, the within-corpus task contrast on DiaGraMo, with the sign reversed. H4,
+the spatial controls under the frozen backbone, where the test dissolved its own target because the
+backbone had no margin left for a control to destroy. H8, that at least half of a reported margin
+survives a descriptor-matched baseline, refused on all three corpora that had a margin to decompose.
+H14, the task property within corpora. H16, equivalence on the shape-informative slots. H24, that
+the within-backbone margin stays inside $\pm 0.03$ in every corpus: over twenty partitions two
+corpora leave the band in opposite directions, which is H25, the alternative addendum~M registered
+with equal standing because one of its directions favours the method.
 
 Beside the ledger sit the two exploratory layers, which carry no hypothesis and instead carry a bar
-fixed before their first fit --- an improvement of $+0.05$ participant macro F1 over their own
-baseline, in at least two corpora, reproduced on fresh seeds. \textbf{The bar was met in none}, in
-either layer, so neither contributes a row above and neither may be read as evidence here. They are
-reported because the alternative was a paragraph of reassurance, and a reader can tell the
-difference.
+fixed before their first fit: an improvement of $+0.05$ participant macro F1 over their own
+baseline, in at least two corpora, reproduced on fresh seeds. The bar was met in none, in either
+layer, so neither contributes a row above and neither may be read as evidence here. They are
+reported because the alternative was a paragraph of reassurance in their place.
 
 We report the ledger rather than only its favourable rows because the ledger is the result. Seven of
 the \iffloor fifteen\else fourteen\fi{} registrations failed, and this paper's conclusions rest on
-those seven far more than on the \iffloor eight\else seven\fi{} that held ---
-\iffloor three\else two\fi{} of which were declared in advance to be the outcome we expected.
+those seven far more than on the \iffloor eight\else seven\fi{} that held, of which
+\iffloor three\else two\fi{} were declared in advance to be the outcome we expected.
