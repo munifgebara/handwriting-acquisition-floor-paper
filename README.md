@@ -1,17 +1,25 @@
-# Transfer, Equivalence, or Neither?
+# Do Pen-Dynamics Image Encodings Transfer Across Handwriting Corpora?
 
-Fonte LaTeX do artigo *"Transfer, Equivalence, or Neither? A Task-Level Replication of a
-Pen-Dynamics Image Encoding Across Six Handwriting Corpora"*, a caminho da **Applied Sciences**
+Fonte LaTeX do artigo *"Do Pen-Dynamics Image Encodings Transfer Across Handwriting Corpora? A
+Replication Study Using Diverse Handwriting Datasets"* --- titulo acertado com os coautores em
+01/12/2026 ---, a caminho da **Applied Sciences**
 (MDPI), Special Issue *Statistics in Data Science: Latest Methods and Applications*.
 
 Este repositorio e **privado** e esta sincronizado com o Overleaf, que e onde a prosa se edita a
 varias maos. O estudo que produz os numeros vive noutro lugar: `PDM2`, o repositorio de pesquisa
 (codigo, protocolos por base, rodadas). Aqui so entra o que o LaTeX precisa.
 
-## Um documento
+## Dois documentos sobre as mesmas secoes
 
-`main-transfer.tex` e o unico documento. No Overleaf, **defina-o como documento principal**; ele
+`main-transfer.tex` e o documento principal. No Overleaf, **defina-o como documento principal**; ele
 traz o bloco de autores dentro, de modo que o PDF que todos veem ja mostra os nomes.
+
+`main-restricted.tex` (desde 01/12/2026) e o mesmo estudo lido como replicacao simples, **sem o piso
+de aquisicao**. As secoes nao foram copiadas: o que difere esta marcado `\iffloor ... \else ... \fi`
+e existe uma vez so, porque duas copias seriam dois lugares para manter em dia com o `runs/`, que e
+justamente o que as regras deste projeto proibem. O `main-transfer.tex` faz `\floortrue`; o restrito
+faz `\floorfalse`, e a expressao "acquisition floor" nao aparece em nenhum lugar dele. **Qual dos
+dois vai para a revista ainda nao esta decidido.**
 
 ```powershell
 pdflatex main-transfer; bibtex main-transfer; pdflatex main-transfer; pdflatex main-transfer
@@ -24,8 +32,9 @@ de aquisicao) e os cinco arquivos da folha do ICML (`icml2026.sty`, `icml2026.bs
 `git show 9fa292c:main-mdpi.tex` ou `git checkout 9fa292c -- main.tex` traz de volta o que se
 quiser. O que mudou e que a pasta deixou de oferecer quatro documentos a quem abre o Overleaf.
 
-Tudo o que restou e usado pelo build: as dez secoes `sec-*.tex`, as treze tabelas de `tables/`,
-`main.bib` e `figures/examples.png`. O documento nao depende de nenhum `.sty` local.
+Tudo o que restou e usado pelo build: as dez secoes `sec-*.tex`, as dezenove tabelas de `tables/`
+(treze do documento com piso e seis variantes do restrito), `main.bib` e `figures/examples.png`. O
+documento nao depende de nenhum `.sty` local.
 
 ## O eixo do artigo
 
@@ -46,19 +55,29 @@ Para esta SI o plano e o rastro que o datam sao a contribuicao, e nao um prelimi
 O short paper do VISAPP 2027 e citado em terceira pessoa, com a autoria real. A Applied Sciences
 tem revisao simples-cega, de modo que isso nao impoe nada.
 
-## O que a revista ja recebeu: nada
+## O que a revista ja recebeu: um resumo provisorio
 
-O titulo e o resumo nunca sairam. O pacote de 25/11 trazia os do enquadramento anterior e ficou na
-caixa de saida, de modo que **nao houve nada a retratar** --- foi substituido, nao corrigido. O
-pacote atual (titulo, resumo de 225 palavras, palavras-chave, e a carta para o editor convidado
-escrever a editora de secao) sai do `scripts/x7_editor_package.py` no repositorio de pesquisa, que
-se recusa a rodar se qualquer um dos tres divergir do `main-transfer.tex`.
+Em **30/11/2026** saiu um e-mail ao Angel pedindo que encaminhasse ao editor convidado o titulo e um
+**resumo provisorio** --- o que descreve a pergunta, as bases, o criterio de triagem e a unidade de
+analise, **sem uma unica magnitude**. O texto exato do que saiu esta em `docs/outbox/email-angel.txt`
+no repositorio de pesquisa. O pacote de 25/11, do enquadramento anterior, nunca saiu: foi
+substituido, nao corrigido, e nao houve o que retratar.
+
+O resumo **final**, com os numeros, vai com o manuscrito --- foi assim que o provisorio se anunciou.
+O que o editor leu nao pode mudar de sentido: a pergunta, as seis bases, as trinta fatias e o piso
+de aquisicao ja estao declarados a terceiros.
+
+O pacote (titulo, resumo, palavras-chave e a carta para o editor convidado escrever a editora de
+secao) sai do `scripts/x10_editor_package.py` no repositorio de pesquisa, que se recusa a rodar se
+qualquer um dos tres divergir do `main-transfer.tex`. **Hoje ele se recusa**, de proposito: o resumo
+do manuscrito foi reescrito em 01/12 para 202 palavras com os resultados dentro, e o pacote ainda
+carrega o provisorio de 225 que foi enviado. Atualizar o pacote e decisao de quem for reenviar.
 
 ## As tabelas e a figura sao geradas -- nao editar a mao
 
-As treze tabelas de `tables/` e `figures/examples.png` saem do repositorio de pesquisa, pelos
+As dezenove tabelas de `tables/` e `figures/examples.png` saem do repositorio de pesquisa, pelos
 scripts `x3_paper_tables.py` e `x6_paper_figure.py`. Nada aqui calcula metrica, e e assim de
-proposito: nenhum numero do texto pode divergir da rodada que o produziu. Doze tabelas vem de
+proposito: nenhum numero do texto pode divergir da rodada que o produziu. Dezoito tabelas vem de
 `runs/`; o funil de triagem vem de `protocols/screening.csv`, que e uma linha por base candidata com
 o motivo ao lado, porque ali nao ha rodada a fazer --- a entrada e a leitura dos depositos alheios.
 
@@ -107,8 +126,13 @@ acesso de cada coorte. Ha ainda uma nota junto ao financiamento: agencias espanh
 exigir formula propria de agradecimento, que pode incluir o identificador
 `MICIU/AEI/10.13039/501100011033` --- vale conferir com a AEI.
 
-O build fecha em 26 paginas, sem referencia indefinida, com tres caixas de margem estouradas
-(26, 13 e 9 pt).
+Os builds fecham sem erro e sem referencia indefinida: `main-transfer.tex` em **27 paginas**, com
+tres caixas de margem estouradas (26, 13 e 9 pt), e `main-restricted.tex` em **26**, com duas (a de
+26 pt e da tabela que so o documento com piso tem). Conferido em 15/12/2026.
+
+Falta ainda, e e a maior pendencia do texto: a palavra-chave *explainable machine learning* esta
+fixada com os coautores, e **nao ha nada de explicabilidade nos onze `.tex`**. Ou a secao se escreve,
+ou a palavra-chave sai --- e ela e decisao tomada, entao a secao se escreve.
 
 ## Antes de tornar publico
 
