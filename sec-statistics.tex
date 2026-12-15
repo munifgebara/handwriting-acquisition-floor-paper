@@ -26,9 +26,26 @@ study's own results forced a question the protocol had not anticipated, the answ
 addendum committed \emph{before} the run it governs, never a rewrite: addendum~B declared the
 within-corpus task contrast of \cref{sec:results-diagramo}; C the control arms under the backbone;
 E the null-channel probe; F the per-descriptor baseline; G the split-noise measurement; H the
-corpus-level layer; and I the task-level layer of this section, committed as \texttt{4c3eb0e} at a
+corpus-level layer; I the task-level layer of this section, committed as \texttt{4c3eb0e} at a
 point when no per-slot quantity on the confirmation splits had been computed and the script that
-computes them did not exist.
+computes them did not exist; J the modern frozen descriptor of \cref{sec:results-backbone},
+committed before any image had been embedded under any backbone but the one already published; and
+M the re-reading of the two margins this paper leans on across twenty partitions instead of one.
+Addenda K and L, the exploratory phase of \cref{sec:results-training}, were registered the same way
+and declare in their own first lines that nothing found in them is evidence for any claim here; they
+are registered so that a result found by searching could not afterwards be presented as one that had
+been predicted.
+
+Two of those addenda were corrected before their runs rather than after, and the corrections are part
+of the record. Addendum~J had written that images are resampled bicubically, which describes the
+backbone's model card and not this pipeline; it was corrected towards the pipeline --- both arms
+must receive the identical image for a comparison between descriptors to be clean --- and the
+alternative was then not run at all, so that it could not be chosen later. The same addendum
+declared H18 as the share of folds in which the selection prefers a minimap \emph{to the bare
+trace}, and writing the script showed that this share is one by construction, since the bare trace
+is not a candidate in that arm. A hypothesis that cannot fail is not one, so two arms were added in
+which it is a candidate, and H18 is measured on those; the published arms were left untouched, so no
+number already reported moved.
 
 Three disclosures are part of the registration rather than of the discussion, because they bound
 what the verdicts below can mean, and all three were written into addendum~I before it ran. First,
@@ -185,6 +202,44 @@ eight PaHaW slots need between $0.055$ and $0.108$; the two ParkinsonHW slots $0
 the two Zhu slots $0.136$ and $0.096$. The clinical corpora in this literature, at the sizes they
 are released in, are not instruments that can resolve effects of the size this recipe produces.
 
+\subsection{Whether the descriptor is the binding constraint}
+\label{sec:stats-backbone}
+
+\paragraph{The plan.} The preceding subsection says these corpora cannot resolve the margin, and a
+reviewer is entitled to ask whether the limit is the corpora or our descriptors --- the newer of
+which is an ImageNet network from 2015. Addendum~J answers that with one backbone named in advance
+and \iffloor four\else three\fi{} hypotheses applicable here, each with a declared direction.
+\textbf{H18}: once the bare trace is a
+candidate, the inner selection prefers a minimap \emph{less} often under the stronger descriptor, in
+at least five of six corpora. \textbf{H19}: the stronger descriptor raises the bare trace itself,
+exceeding LPQ in at least five of six.\iffloor{} \textbf{H20}, the floor guard: it lifts no corpus
+off its acquisition floor --- Drot\'ar--Dobe\v{s} stays below its own, and PaHaW's margin over its
+own stays inside $\pm 0.03$. It is registered in the direction we expect rather than the one we would
+prefer, so a corpus clearing its floor here would be good news reported as a failed
+hypothesis.\else{} A fourth, the guard on the acquisition-floor measurement this document does not
+carry, is registered in the same addendum and is reported with that measurement.\fi{}
+\textbf{H21}: the pooled margin over the thirty slots is equivalent to zero at
+$\delta = 0.03$. The stop rule allowed one backbone, one embedding pass and one run: no second
+model, no layer sweep, no resolution sweep, no fine-tuning, no re-rendering and no new partition.
+
+\paragraph{Applied.} \textbf{All of them hold.} The open-candidate selection share falls in five of
+six corpora (H18); the bare trace is read better than by LPQ in all six (H19);\iffloor{} no corpus
+crosses its floor, Drot\'ar--Dobe\v{s} remaining short of its own by $0.122$ and PaHaW's margin over
+its own unchanged at $0.008$ (H20);\fi{} and the thirty slots pool to $+0.001$ with a
+$90\,\%$ interval of $[-0.005, +0.007]$, inside the margin (H21).
+
+\iffloor Three of those four\else Two of those three\fi{} were expected, and addendum~J said so
+before the run rather than afterwards: the
+2015 backbone already read the bare trace better than LPQ in five of six corpora, its pooled margin
+over the thirty slots was already zero to four decimal places\iffloor, and Drot\'ar--Dobe\v{s} was
+already below its floor with PaHaW already at it\fi. \iffloor H19, H20 and H21\else H19 and H21\fi{}
+are therefore registrations that an expected outcome could not be rewritten afterwards, not
+discoveries, and a reader should weigh them as such. Only H18 --- the selection share --- had never
+been computed under any descriptor, and it is the one that carries information: a representation
+strong enough to raise every bare trace in the study also makes the painted channel redundant more
+often, which is what a reviewer who suspects our descriptors of being the limit would predict, and
+what the pooled margin of $+0.001$ then shows does not rescue any corpus.
+
 \subsection{Screening and confirmation as a two-stage design}
 \label{sec:stats-twostage}
 
@@ -203,18 +258,36 @@ than creating a third one.
 \subsection{What the registrations predicted, and what happened}
 \label{sec:stats-ledger}
 
-Nine hypotheses were registered with a direction and a threshold, across addenda~B, C, E, F, H and
-I. \textbf{Three held.} H6, the null-channel probe: the gain on Zhu is the channel's content and not
-the mere presence of a varying channel. H10, heterogeneity between corpora under LPQ. H12, the
-corpus-level moderator --- at a $p$ equal to its attainable minimum, which is why it is reported as
-an extremity and not as significance.
+\iffloor Fifteen\else Fourteen\fi{} hypotheses bearing on what this document reports were registered
+with a direction and a threshold, across addenda~B, C, E, F, H, I,
+J and M. \textbf{\iffloor Eight\else Seven\fi{} held.} H6, the null-channel probe: the gain on Zhu is the channel's content
+and not the mere presence of a varying channel. H10, heterogeneity between corpora under LPQ. H12,
+the corpus-level moderator --- at a $p$ equal to its attainable minimum, which is why it is reported
+as an extremity and not as significance. \iffloor H18 to H21, the four\else H18, H19 and H21, the
+three\fi{} of \cref{sec:stats-backbone}, of which
+\iffloor three\else two\fi{} were declared in advance to be the expected outcome and only H18 was
+open. And H22, the
+within-descriptor margin under twenty fresh partitions, which is the one registration in this study
+whose holding is a positive claim about the encoding.
 
-\textbf{Six failed.} H1 and H2, the within-corpus task contrast on DiaGraMo, with the sign reversed.
-H4, the spatial controls under the frozen backbone, where the test dissolved its own target because
-the backbone had no margin left for a control to destroy. H8, that at least half of a reported
-margin survives a descriptor-matched baseline --- refused on all three corpora that had a margin to
-decompose. H14, the task property within corpora. H16, equivalence on the shape-informative slots.
+\textbf{Seven failed.} H1 and H2, the within-corpus task contrast on DiaGraMo, with the sign
+reversed. H4, the spatial controls under the frozen backbone, where the test dissolved its own target
+because the backbone had no margin left for a control to destroy. H8, that at least half of a
+reported margin survives a descriptor-matched baseline --- refused on all three corpora that had a
+margin to decompose. H14, the task property within corpora. H16, equivalence on the
+shape-informative slots. H24, that the within-backbone margin stays inside $\pm 0.03$ in every
+corpus: over twenty partitions two corpora leave the band in opposite directions, which is H25, the
+alternative addendum~M registered with equal standing because one of its directions favours the
+method.
 
-We report the ledger rather than only its favourable rows because the ledger is the result. A study
-of this shape earns its conclusions from the registrations that failed, and this one has more of
-those than of the other kind.
+Beside the ledger sit the two exploratory layers, which carry no hypothesis and instead carry a bar
+fixed before their first fit --- an improvement of $+0.05$ participant macro F1 over their own
+baseline, in at least two corpora, reproduced on fresh seeds. \textbf{The bar was met in none}, in
+either layer, so neither contributes a row above and neither may be read as evidence here. They are
+reported because the alternative was a paragraph of reassurance, and a reader can tell the
+difference.
+
+We report the ledger rather than only its favourable rows because the ledger is the result. Seven of
+the \iffloor fifteen\else fourteen\fi{} registrations failed, and this paper's conclusions rest on
+those seven far more than on the \iffloor eight\else seven\fi{} that held ---
+\iffloor three\else two\fi{} of which were declared in advance to be the outcome we expected.

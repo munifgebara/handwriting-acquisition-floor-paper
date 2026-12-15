@@ -8,11 +8,14 @@
 \subsection{The experiments}
 \label{sec:experiments}
 
-Nine experiments, run in the order below, each fixed in a protocol document before it ran. Four are
-the per-corpus chain the prior study defined; five were added as the study's own results forced
-questions it could not answer, and each of those five carries a dated addendum that declares its
-hypotheses with their direction before the run. The two layers that aggregate --- M1 and M2 ---
-fit nothing: they re-analyse prediction files the earlier experiments archived.
+The experiments run in the order below, each fixed in a protocol document before it ran. Four are
+the per-corpus chain the prior study defined; the rest were added as the study's own results forced
+questions it could not answer, and each of those carries a dated addendum that declares its
+hypotheses with their direction before the run. Two of the aggregating layers --- M1 and M2 ---
+fit nothing: they re-analyse prediction files the earlier experiments archived. The last two, K and
+L, are different in kind and are marked as such: they are declared \emph{exploratory}, they ran on
+the screening partition alone, and no number from them enters any estimate, test or ledger in this
+paper.
 
 \paragraph{E1, the encoding sweep.} Every encoding the corpus admits, under both geometries, on the
 screening splits. Its purpose is to establish that the renderers read the corpus correctly and to
@@ -69,6 +72,25 @@ slots, the equivalence outcome of each against the fixed margin, the task proper
 \emph{within} corpora, and the variance of the margin between slots of one corpus against its
 variance between corpora. This is the experiment the present framing turns on, and
 \cref{sec:statistics} gives its registered plan in full.
+
+\paragraph{M3, a 2024 descriptor in place of a 2015 one.} The same images and the same confirmation
+splits re-described by a self-supervised DINOv2 ViT-B/14 \citep{oquab2024dinov2}, with its own
+bare-trace baseline as in F1. The backbone, the token, the resampler and the head were named in the
+addendum before any image was embedded, and no layer, resolution or model search is permitted
+afterwards. This experiment asks whether the limits the layers above report are limits of the
+descriptor.
+
+\paragraph{K, the fine-tuning phase (exploratory).} An ImageNet ResNet18 fine-tuned end to end on
+the rendered images in one fixed recipe, and a variant that replaces the three-channel colour
+encoding by one ink plane plus one plane per available signal. Declared exploratory, run on the
+screening splits, with the improvement that would have earned a confirmation run fixed in advance
+at $+0.05$ participant macro F1 in at least two corpora.
+
+\paragraph{L, the pooled-corpus phase (exploratory).} The five corpora with an impairment endpoint
+pooled into one pretraining set, held out one at a time: applied to the held-out corpus with no
+fine-tuning, used as the initialisation for the K recipe, and a variant of the channel stack with
+the signal masked to the ink support rather than multiplied by its density. Same partition rule and
+same bar as K.
 
 \paragraph{What was deliberately not run.} No per-slot selection of the encoding, because selecting
 inside a slot would widen the family and change the estimand;\iffloor{} no per-slot acquisition floor, which

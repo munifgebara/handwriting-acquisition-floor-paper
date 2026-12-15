@@ -32,8 +32,9 @@ de aquisicao) e os cinco arquivos da folha do ICML (`icml2026.sty`, `icml2026.bs
 `git show 9fa292c:main-mdpi.tex` ou `git checkout 9fa292c -- main.tex` traz de volta o que se
 quiser. O que mudou e que a pasta deixou de oferecer quatro documentos a quem abre o Overleaf.
 
-Tudo o que restou e usado pelo build: as dez secoes `sec-*.tex`, as dezenove tabelas de `tables/`
-(treze do documento com piso e seis variantes do restrito), `main.bib` e `figures/examples.png`. O
+Tudo o que restou e usado pelo build: as dez secoes `sec-*.tex`, as vinte e uma tabelas de
+`tables/` (dezesseis do documento com piso e cinco variantes do restrito), `main.bib` e
+`figures/examples.png`. O
 documento nao depende de nenhum `.sty` local.
 
 ## O eixo do artigo
@@ -75,9 +76,9 @@ carrega o provisorio de 225 que foi enviado. Atualizar o pacote e decisao de que
 
 ## As tabelas e a figura sao geradas -- nao editar a mao
 
-As dezenove tabelas de `tables/` e `figures/examples.png` saem do repositorio de pesquisa, pelos
+As vinte e uma tabelas de `tables/` e `figures/examples.png` saem do repositorio de pesquisa, pelos
 scripts `x3_paper_tables.py` e `x6_paper_figure.py`. Nada aqui calcula metrica, e e assim de
-proposito: nenhum numero do texto pode divergir da rodada que o produziu. Dezoito tabelas vem de
+proposito: nenhum numero do texto pode divergir da rodada que o produziu. Vinte tabelas vem de
 `runs/`; o funil de triagem vem de `protocols/screening.csv`, que e uma linha por base candidata com
 o motivo ao lado, porque ali nao ha rodada a fazer --- a entrada e a leitura dos depositos alheios.
 
@@ -126,9 +127,13 @@ acesso de cada coorte. Ha ainda uma nota junto ao financiamento: agencias espanh
 exigir formula propria de agradecimento, que pode incluir o identificador
 `MICIU/AEI/10.13039/501100011033` --- vale conferir com a AEI.
 
-Os builds fecham sem erro e sem referencia indefinida: `main-transfer.tex` em **27 paginas**, com
-tres caixas de margem estouradas (26, 13 e 9 pt), e `main-restricted.tex` em **26**, com duas (a de
-26 pt e da tabela que so o documento com piso tem). Conferido em 15/12/2026.
+Os builds fecham sem erro e sem referencia indefinida: `main-transfer.tex` em **32 paginas**, com
+tres caixas de margem estouradas (26, 13 e 9 pt), e `main-restricted.tex` em **30**, com duas (a de
+26 pt e da tabela que so o documento com piso tem). As cinco paginas a mais em relacao a 15/12 sao
+os adendos J, K e L, que entraram no texto em 15/12/2026: a tabela do descritor DINOv2
+(`tab:backbone`), a tabela da fase exploratoria (`tab:training`), a subsecao de resultados de cada
+uma, a subsecao estatistica que aplica H18--H21 e a subsecao da discussao que responde as tres
+objecoes. As duas tabelas novas foram conferidas contra o log e nao estouram margem.
 
 Falta ainda, e e a maior pendencia do texto: a palavra-chave *explainable machine learning* esta
 fixada com os coautores, e **nao ha nada de explicabilidade nos onze `.tex`**. Ou a secao se escreve,

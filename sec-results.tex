@@ -11,6 +11,12 @@
 %%   null channel ........................ runs/zhu/n1_null_confirmation
 %%   task level .......................... runs/task_level/{per_slot,pooled}.csv
 %%   variance components ................. runs/across_cohorts/variance_components.csv
+%%   DINOv2 descriptor (addendum J) ...... runs/addendum_j_report.json
+%%                                         runs/task_level_backbone/{per_slot,pooled,floor}.csv
+%%                                         runs/task_level_backbone/manifest.json
+%%   exploratory phase (addenda K, L) .... runs/addendum_k_report.json, runs/addendum_l_report.json
+%%     Screening splits throughout, by both addenda's partition rule. Not comparable cell by cell
+%%     with anything above: different partition, one network per fold over pooled tasks.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Results}
@@ -185,6 +191,71 @@ slots have an MDE$_{80}$ above $0.03$.
 
 \input{tables/tasklevel}
 \input{tables/taskpooled}
+
+\subsection{A descriptor from 2024 in place of one from 2015}
+\label{sec:results-backbone}
+
+\Cref{tab:backbone} re-describes the same images on the same confirmation splits with a
+self-supervised DINOv2 ViT-B/14 \citep{oquab2024dinov2}, beside the two descriptors used above. The
+bare trace is read better by it than by LPQ in all six corpora and better than by the ImageNet
+ResNet18 in five; the exception is Drot\'ar--Dobe\v{s}, at $0.776$ against $0.825$. Given its own
+bare-trace baseline, the minimap margin under this descriptor is negative in four of the six, and
+its largest positive value is $+0.032$, on Drot\'ar--Dobe\v{s}.
+
+When the bare trace is admitted to the inner selection as one more candidate, the share of the
+twenty-five outer folds in which a minimap is nevertheless chosen falls under the stronger
+descriptor in five of the six corpora: from $1.00$ to $0.44$ on Character Trajectories, from $0.88$
+to $0.56$ on Zhu, and from $1.00$ to $0.72$ on the clean ParkinsonHW sub-cohort. On
+Drot\'ar--Dobe\v{s} it is $0.96$ under both.
+
+Over the thirty slots the margin under this descriptor pools to $+0.001$ with a $90\,\%$ interval of
+$[-0.005, +0.007]$, $\hat\tau = 0.0109$ and $I^2 = 0\,\%$. None of the thirty is superior at the
+declared margin, six are equivalent, twenty-three are inconclusive, and one is inferior: the precise
+lower-loops slot of DiaGraMo, $-0.058$ with $[-0.080, -0.035]$. Dropping PaHaW leaves $+0.001$ over
+twenty-two slots; the fifteen figure-imposed slots pool to $-0.001$; and mean-pooled patch tokens in
+place of the CLS token give $+0.000$.
+
+\iffloor
+Read against the acquisition floor, the new arm raises the margin of the best real arm on four
+corpora --- from $0.259$ to $0.281$ on the clean ParkinsonHW sub-cohort, from $0.406$ to $0.486$ on
+Zhu, from $0.263$ to $0.289$ on DiaGraMo and from $-0.146$ to $-0.122$ on Drot\'ar--Dobe\v{s} --- and
+moves no corpus across it. On PaHaW and Character Trajectories the best real arm remains the
+kinematic baseline, at $0.008$ and $0.497$ over their floors.
+\fi
+
+\input{tables/backbone}
+
+\subsection{The exploratory training phase}
+\label{sec:results-training}
+
+\Cref{tab:training} reports the two layers that trained a network instead of freezing one. Both are
+declared exploratory, both ran on the screening partition, and the comparison to make is within the
+table: the arms there fit one network per outer fold over all of a participant's tasks at once,
+where every arm above fits one classifier per task on a partition these layers never opened.
+
+Fine-tuning end to end on the bare trace reaches between $0.545$ and $0.991$. Replacing the
+three-channel colour encoding by one ink plane per available signal moves that by less than the
+measured split noise in every corpus, upward in three of them and downward in three. Set beside the
+frozen descriptor of
+\cref{tab:backbone}, and across the two partitions, the better of the two fine-tuned arms is below
+the DINOv2 bare trace in five of the six corpora.
+
+Pooling the five corpora with an impairment endpoint and holding one out at a time, the pooled
+checkpoint applied without fine-tuning reaches between $0.322$ and $0.570$ participant macro F1,
+and in three corpora it assigns every participant to one class. Its companion AUC, declared beside
+it before the run, is between $0.585$ and $0.807$ in the five impairment targets and $0.456$ on
+Character Trajectories, whose label is character identity and which the pooling rule excluded as a
+source for that reason. Using that checkpoint as the initialisation instead of ImageNet changes
+participant macro F1 by between $-0.076$ and $+0.012$; the one corpus that moves beyond the measured
+split noise moves downward. Masking the signal to the ink support instead of multiplying it by ink
+density moves the channel stack by between $-0.017$ and $+0.046$.
+
+\iffloor
+No corpus crosses its acquisition floor under any arm of this phase. PaHaW's best arm here is
+$0.563$ against a floor of $0.642$, and Drot\'ar--Dobe\v{s}'s is $0.816$ against $0.929$.
+\fi
+
+\input{tables/training}
 
 \subsection{Reading and rendering verification}
 \label{sec:results-svc}

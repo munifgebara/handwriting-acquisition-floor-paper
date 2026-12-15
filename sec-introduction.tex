@@ -15,6 +15,10 @@
 %%                              two margins, and the values the prose now quotes
 %%   +0.011 / -0.004 .......... runs/addendum_m_table.csv, addendum M; the backbone margin on the
 %%                              same two corpora over the same twenty seeds
+%%   +0.001 ................... runs/task_level_backbone/pooled.csv, addendum J; the DINOv2 margin
+%%                              pooled over the same thirty slots
+%%   0.585 / 0.807 ............ runs/addendum_l_report.json, addendum L; the cross-corpus AUC range
+%%                              over the five impairment targets (exploratory, no claim rests on it)
 %%   27 / 19 / 8 / 7 / 6 / 30 . reference/LEVANTAMENTO_DATASETS.md and sec-corpora.tex
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -136,6 +140,15 @@ painted signal along each stroke and permuting it within each stroke destroy onl
 signal sits; painting a channel that carries nothing about the writer --- acquisition order, a
 smoothness-matched AR(1), white noise --- destroys only \emph{what} the channel says. The first
 returns the gain to its baseline; the second does not reproduce it (\cref{sec:results}).
+
+\item \textbf{The three obvious objections, answered by measurement rather than by prose.} That the
+limit is our descriptor and not the corpora: a frozen self-supervised DINOv2 reads the bare trace
+better than LPQ in all six corpora, and its own minimap margin pools to $+0.001$ over the thirty
+tasks. That nothing was trained: fine-tuning end to end, in a recipe fixed in advance, missed a
+pre-declared bar in all six. That the corpora were never used together: pooling the five with an
+impairment endpoint and holding one out at a time missed the same bar, while leaving a cross-corpus
+AUC between $0.585$ and $0.807$ that an uncalibrated decision rule hides. Each layer was registered
+with its threshold before it ran (\cref{sec:discussion-objections}).
 
 \iffloor
 \item \textbf{The acquisition floor, as an instrument rather than a headline.} We define it, give
