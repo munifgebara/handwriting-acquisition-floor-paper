@@ -9,33 +9,44 @@ Este repositorio e **privado** e esta sincronizado com o Overleaf, que e onde a 
 varias maos. O estudo que produz os numeros vive noutro lugar: `PDM2`, o repositorio de pesquisa
 (codigo, protocolos por base, rodadas). Aqui so entra o que o LaTeX precisa.
 
-## Dois documentos sobre as mesmas secoes
+## Um documento, e o recorte de 16/12/2026
 
-`main-transfer.tex` e o documento principal. No Overleaf, **defina-o como documento principal**; ele
-traz o bloco de autores dentro, de modo que o PDF que todos veem ja mostra os nomes.
+`main-transfer.tex` e o documento. No Overleaf, **defina-o como documento principal**; ele traz o
+bloco de autores dentro, de modo que o PDF que todos veem ja mostra os nomes.
 
-`main-restricted.tex` (desde 01/12/2026) e o mesmo estudo lido como replicacao simples, **sem o piso
-de aquisicao**. As secoes nao foram copiadas: o que difere esta marcado `\iffloor ... \else ... \fi`
-e existe uma vez so, porque duas copias seriam dois lugares para manter em dia com o `runs/`, que e
-justamente o que as regras deste projeto proibem. O `main-transfer.tex` faz `\floortrue`; o restrito
-faz `\floorfalse`, e a expressao "acquisition floor" nao aparece em nenhum lugar dele. **Qual dos
-dois vai para a revista ainda nao esta decidido.**
+Em 16/12/2026 o artigo foi estreitado a **uma pergunta**: se a codificacao dinamica melhora sobre a
+imagem estatica sob o mesmo descritor, e o quanto chega das features handcrafted. Sairam o piso de
+aquisicao, a camada de tarefas, os dois descritores congelados (ResNet18 e DINOv2) e as duas fases
+exploratorias. Com o piso fora, `main-restricted.tex` deixou de ter razao de existir e foi removido;
+o estado anterior esta na tag **`full-study-2026-12-16`**, nos dois repositorios, e
+`git checkout full-study-2026-12-16 -- .` traz tudo de volta.
+
+O interruptor `\iffloor` continua no preambulo, em `\floorfalse`, **so porque as tabelas geradas
+ainda o citam nas legendas**. Ele nao e mais opcao de build: ha um documento so. Remove-lo faz parte
+de regenerar as tabelas para o escopo atual.
 
 ```powershell
-pdflatex main-transfer; bibtex main-transfer; pdflatex main-transfer; pdflatex main-transfer
+latexmk -pdf main-transfer.tex
 ```
 
-Em 30/11/2026 saiu daqui tudo o que nao entra nesse build: `main.tex` e `main-authors.tex` (os dois
-builds do ICML, cego e identificado), `main-mdpi.tex` (o enquadramento anterior, que abria pelo piso
-de aquisicao) e os cinco arquivos da folha do ICML (`icml2026.sty`, `icml2026.bst`, `algorithm.sty`,
-`algorithmic.sty`, `fancyhdr.sty`). **Nada disso esta perdido**: o historico do git guarda tudo, e
-`git show 9fa292c:main-mdpi.tex` ou `git checkout 9fa292c -- main.tex` traz de volta o que se
-quiser. O que mudou e que a pasta deixou de oferecer quatro documentos a quem abre o Overleaf.
+### Os GAPs
 
-Tudo o que restou e usado pelo build: as dez secoes `sec-*.tex`, as vinte e uma tabelas de
-`tables/` (dezesseis do documento com piso e cinco variantes do restrito), `main.bib` e
-`figures/examples.png`. O
-documento nao depende de nenhum `.sty` local.
+O rascunho carrega marcadores **`\gap{...}`**, que aparecem no PDF em caixa vermelha. Cada um nomeia
+trabalho declarado e ainda nao feito, para o texto nunca sugerir um numero que nao tem. **Todo `\gap`
+tem de sumir antes da submissao**; `grep -c 'gap{' sec-*.tex` conta quantos faltam. Os principais:
+rodar os controles de mecanismo na sub-coorte limpa e em particoes de confirmacao; a releitura de
+equivalencia pelo bootstrap (adendo N); os desfechos de equivalencia por base para as duas
+estimandas; a coluna de tamanho amostral no gerador; o teste minimo da propriedade de tarefa; e a
+secao de explicabilidade.
+
+As tabelas em `tables/` ainda sao as do estudo completo: varias trazem coluna de backbone, linguagem
+de piso nas legendas ou linhas no nivel de tarefa. Nenhum numero nelas esta errado, mas elas relatam
+mais do que o artigo. `scripts/x3_paper_tables.py` precisa ser estreitado e as tabelas regeradas.
+
+Em 30/11/2026 saiu daqui tudo o que nao entra no build: `main.tex` e `main-authors.tex` (os dois
+builds do ICML, cego e identificado), `main-mdpi.tex` (o enquadramento anterior, que abria pelo piso
+de aquisicao) e os cinco arquivos da folha do ICML. **Nada disso esta perdido**: o historico do git
+guarda tudo.
 
 ## O eixo do artigo
 

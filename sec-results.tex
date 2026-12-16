@@ -28,11 +28,17 @@ statement of the form ``therefore'' belongs to \cref{sec:statistics}, which also
 analysis plan as it was registered before these numbers existed. The separation is deliberate, and
 it is how the reader can see which quantities were produced by the runs and which by the analysis.
 
+\gap{Every table in this section is still the one the full study generated: several carry a
+frozen-backbone column, floor language in their captions, or rows at task level, none of which
+belongs to the question this paper asks. \texttt{scripts/x3\_paper\_tables.py} is to be narrowed to
+this paper's scope and the tables regenerated from \texttt{runs/} before submission. No number in
+them is wrong; they report more than this paper does.}
+
 \subsection{The competitive comparison, corpus by corpus}
 \label{sec:results-headline}
 
 \Cref{tab:headline} gives the four pipelines on the confirmation splits with the participant as the
-unit\iffloor, together with each corpus's acquisition floor\fi. Read as a margin of the best minimap arm over
+unit. Read as a margin of the best minimap arm over
 the bare trace, the corpora fall into a wide range: $+0.334$ on the full ParkinsonHW release,
 $+0.252$ on Zhu, $+0.168$ on the clean ParkinsonHW sub-cohort, $+0.050$ on DiaGraMo, $+0.015$ on
 Character Trajectories, $+0.010$ on Drot\'ar--Dobe\v{s} and $+0.002$ on PaHaW.
@@ -59,36 +65,12 @@ nevertheless above their own seed mean, and Zhu's $+0.109$ is above its own 95th
 interval is the quantity we report from here on and the central values are $+0.072$ and $+0.070$.
 Drot\'ar--Dobe\v{s}, which the single draw placed among the nulls at $+0.010$, has a seed mean of
 $+0.032$; by the rule fixed before those seeds were read, this weakens every per-corpus margin in
-this subsection rather than establishing a gain on that corpus\iffloor, whose every arm is in any case
-below its acquisition floor of $0.929$\fi.
+this subsection rather than establishing a gain on that corpus.
 
-Under the backbone the margin stays inside $\pm 0.03$ on the two corpora the decomposition is
-about, $+0.011$ on the clean ParkinsonHW sub-cohort and $-0.004$ on Zhu, so the claim that the
-headline margin is mostly a change of descriptor holds across twenty partitions on the corpora where
-it was made. It does not hold everywhere. On PaHaW the backbone margin is $+0.035$
-$[+0.002, +0.081]$, positive under all twenty partitions where the single draw read $+0.011$, and on
-Drot\'ar--Dobe\v{s} it is $-0.042$ $[-0.071, -0.020]$, negative under all twenty. The within-backbone
-margin is therefore not a constant zero but a per-corpus quantity that happens to be zero on the two
-corpora carrying the headline gains; on both corpora where it leaves the band, every arm reported
-\iffloor sits at or below that corpus's acquisition floor\else falls below the explicit
-kinematic baseline of \cref{tab:headline}\fi, so neither excursion is a statement about
-impairment.
 
-\iffloor\input{tables/headline}\else\input{tables/headline-restricted}\fi
+\input{tables/headline-restricted}
 \input{tables/within}
 \input{tables/withinseeds}
-
-\iffloor
-\subsection{The acquisition floor}
-\label{sec:results-floor}
-
-The two-feature probe reaches $0.97$ within the \texttt{hw\_dataset} block of the ParkinsonHW
-release and $0.93$ on Drot\'ar--Dobe\v{s}, where it is above every real arm in \cref{tab:headline}.
-On PaHaW it reaches $0.642$. On the clean ParkinsonHW sub-cohort it is $0.666$; on Zhu $0.473$, on
-DiaGraMo $0.453$ and on Character Trajectories $0.501$. In the last three both probe features are
-constant in the release, so the probe is at chance by construction. On Drot\'ar--Dobe\v{s} the
-median sampling interval is constant and the score is the session clock alone.
-\fi
 
 \subsection{The mechanism controls}
 \label{sec:results-controls}
@@ -98,10 +80,6 @@ shifting the painted signal along each stroke costs between $0.06$ and $0.11$ ma
 carries none, the same operation moves the score by at most $0.03$. The within-stroke joint
 permutation behaves in the same direction on the same corpora.
 
-The null-channel probe was run on Zhu, on the confirmation splits. Under LPQ the bare trace reaches
-$0.6272$ and the real speed channel $0.7362$; acquisition order reaches $0.6561$, the
-smoothness-matched AR(1) $0.6125$ and white noise $0.6154$. Under the frozen backbone the same five
-arms reach $0.8926$, $0.8787$, $0.9137$, $0.8860$ and $0.8996$.
 
 \input{tables/controls}
 
@@ -110,9 +88,7 @@ arms reach $0.8926$, $0.8787$, $0.9137$, $0.8860$ and $0.8996$.
 
 DiaGraMo is the only corpus that elicits both kinds of task from the same children on the same
 display in the same session. Over its ten figure-imposed slots the minimap margin is $+0.030$, and
-over its four shape-informative slots $+0.069$ (\cref{tab:diagramo}). Against a bare trace
-described by the frozen backbone rather than by LPQ, no task set of this corpus shows a positive
-margin.
+over its four shape-informative slots $+0.069$ (\cref{tab:diagramo}).
 
 \input{tables/diagramo}
 
@@ -123,16 +99,14 @@ Twenty fresh master seeds per corpus give half-widths of the margin from $0.0021
 tracking the size of the smaller class rather than the corpus (\cref{tab:splitnoise}). Picking the
 arm on the split it is scored on is worth up to $+0.028$ on one corpus and nothing on five.
 
-\iffloor\input{tables/splitnoise}\else\input{tables/splitnoise-restricted}\fi
+\input{tables/splitnoise-restricted}
 
 \subsection{The corpus as the unit}
 \label{sec:results-corpus-layer}
 
 Treated as six estimates with their own variances (\cref{tab:across,tab:pooled}), the within-descriptor
 margins pool to $+0.017$ under LPQ with a $95\,\%$ interval of $[-0.029, +0.063]$,
-$\hat\tau = 0.031$, $I^2 = 65\,\%$ and a prediction interval of $[-0.078, +0.113]$. Under the frozen
-backbone they pool to $-0.008$ with $\hat\tau = 0.014$ and $I^2 = 48\,\%$\iffloor; restricted to the four
-corpora above their floor, the backbone pools to $+0.001$ with $\hat\tau = 0$ and $I^2 = 0\,\%$\fi.
+$\hat\tau = 0.031$, $I^2 = 65\,\%$ and a prediction interval of $[-0.078, +0.113]$.
 
 The binary corpus property, whether the task fixes the figure, carries a coefficient of $+0.098$ and
 leaves $0.009$ of the $0.031$ heterogeneity. Its observed assignment is the most extreme of the $15$
@@ -147,121 +121,13 @@ between corpora, $0.0179$ between master seeds within a corpus and $0.0369$ betw
 a seed.
 
 \input{tables/across}
-\iffloor\input{tables/pooled}\else\input{tables/pooled-restricted}\fi
-
-\subsection{The task as the unit}
-\label{sec:results-task-layer}
-
-\Cref{tab:tasklevel} gives all thirty slots. Two carry a margin whose $90\,\%$ interval clears
-$+0.03$: the static spiral of the clean ParkinsonHW sub-cohort, $+0.152$ with interval
-$[+0.070, +0.236]$, and the spiral of Zhu, $+0.119$ with $[+0.042, +0.200]$. The companion slot of
-each of those two corpora is smaller: the dynamic spiral of ParkinsonHW is $+0.007$ and the Zhu wave
-is $+0.060$, the latter with an interval of $[+0.004, +0.118]$.
-
-Six slots have a $90\,\%$ interval contained in $\pm 0.03$: three graphomotor and writing slots of
-DiaGraMo (small spiral fast $+0.001$, lower loops fast $+0.006$, copy $+0.001$) and the three
-character pairs, $+0.004$, $+0.001$ and $+0.020$. The remaining twenty-two slots have intervals that
-cross one of the two margins. Three slots have an interval entirely below zero without reaching
-$-0.03$: the big spiral, the saw and the rainbow slots of DiaGraMo, at $-0.033$, $-0.028$ and
-$-0.043$.
-
-Eight of PaHaW's slots lie between $-0.025$ and $+0.048$. Its spiral, the only slot of that corpus
-whose figure is imposed, is $+0.016$.
-
-Pooled over the thirty slots (\cref{tab:taskpooled}) the margin is $+0.000$ with a $95\,\%$ interval
-of $[-0.008, +0.009]$, $\hat\tau = 0.0118$ and $I^2 = 53\,\%$. Split by the task property, the
-fifteen figure-imposed slots pool to $-0.001$ with $\hat\tau = 0.0212$ and $I^2 = 65\,\%$, and the
-fifteen shape-informative slots to $+0.005$ with $\hat\tau = 0.0055$ and $I^2 = 17\,\%$. Under the
-frozen backbone the thirty slots pool to $+0.000$ with $\hat\tau = 0$ and $I^2 = 0\,\%$. Dropping
-PaHaW leaves $-0.000$ over twenty-two slots; dropping \iffloor the corpus whose floor exceeds its best real
-arm\else \textsc{Drot\'ar--Dobe\v{s}}\fi{} leaves $+0.000$ over twenty-nine.
-
-Estimated with corpus fixed effects, the task property carries a coefficient of $-0.0090$. Of the
-$8{,}008$ assignments the restricted enumeration admits, $3{,}128$ are at least as extreme as the
-observed one, exact $p = 0.391$, against an attainable minimum of $0.00012$. The unrestricted
-permutation over all thirty slots gives $-0.0103$ with $p = 0.158$ of $100{,}000$ draws.
-
-The heterogeneity of the thirty slots decomposes into $\hat\tau = 0.0098$ between slots within a
-corpus and $\hat\tau = 0.0067$ between corpora. The median sampling standard deviation of a single
-slot is $0.0164$.
-
-Minimum detectable effects at $80\,\%$ power range from $0.003$ (the \textit{o}/\textit{a} pair of
-Character Trajectories) to $0.142$ (the static spiral of ParkinsonHW). Twenty-six of the thirty
-slots have an MDE$_{80}$ above $0.03$.
-
-\input{tables/tasklevel}
-\input{tables/taskpooled}
-
-\subsection{A descriptor from 2024 in place of one from 2015}
-\label{sec:results-backbone}
-
-\Cref{tab:backbone} re-describes the same images on the same confirmation splits with a
-self-supervised DINOv2 ViT-B/14 \citep{oquab2024dinov2}, beside the two descriptors used above. The
-bare trace is read better by it than by LPQ in all six corpora and better than by the ImageNet
-ResNet18 in five; the exception is Drot\'ar--Dobe\v{s}, at $0.776$ against $0.825$. Given its own
-bare-trace baseline, the minimap margin under this descriptor is negative in four of the six, and
-its largest positive value is $+0.032$, on Drot\'ar--Dobe\v{s}.
-
-When the bare trace is admitted to the inner selection as one more candidate, the share of the
-twenty-five outer folds in which a minimap is nevertheless chosen falls under the stronger
-descriptor in five of the six corpora: from $1.00$ to $0.44$ on Character Trajectories, from $0.88$
-to $0.56$ on Zhu, and from $1.00$ to $0.72$ on the clean ParkinsonHW sub-cohort. On
-Drot\'ar--Dobe\v{s} it is $0.96$ under both.
-
-Over the thirty slots the margin under this descriptor pools to $+0.001$ with a $90\,\%$ interval of
-$[-0.005, +0.007]$, $\hat\tau = 0.0109$ and $I^2 = 0\,\%$. None of the thirty is superior at the
-declared margin, six are equivalent, twenty-three are inconclusive, and one is inferior: the precise
-lower-loops slot of DiaGraMo, $-0.058$ with $[-0.080, -0.035]$. Dropping PaHaW leaves $+0.001$ over
-twenty-two slots; the fifteen figure-imposed slots pool to $-0.001$; and mean-pooled patch tokens in
-place of the CLS token give $+0.000$.
-
-\iffloor
-Read against the acquisition floor, the new arm raises the margin of the best real arm on four
-corpora and moves no corpus across it: from $0.259$ to $0.281$ on the clean ParkinsonHW sub-cohort,
-from $0.406$ to $0.486$ on Zhu, from $0.263$ to $0.289$ on DiaGraMo and from $-0.146$ to $-0.122$ on
-Drot\'ar--Dobe\v{s}. On PaHaW and Character Trajectories the best real arm remains the
-kinematic baseline, at $0.008$ and $0.497$ over their floors.
-\fi
-
-\input{tables/backbone}
-
-\subsection{The exploratory training phase}
-\label{sec:results-training}
-
-\Cref{tab:training} reports the two layers that trained a network instead of freezing one. Both are
-declared exploratory, both ran on the screening partition, and the comparison to make is within the
-table: the arms there fit one network per outer fold over all of a participant's tasks at once,
-where every arm above fits one classifier per task on a partition these layers never opened.
-
-Fine-tuning end to end on the bare trace reaches between $0.545$ and $0.991$. Replacing the
-three-channel colour encoding by one ink plane per available signal moves that by less than the
-measured split noise in every corpus, upward in three of them and downward in three. Set beside the
-frozen descriptor of
-\cref{tab:backbone}, and across the two partitions, the better of the two fine-tuned arms is below
-the DINOv2 bare trace in five of the six corpora.
-
-Pooling the five corpora with an impairment endpoint and holding one out at a time, the pooled
-checkpoint applied without fine-tuning reaches between $0.322$ and $0.570$ participant macro F1,
-and in three corpora it assigns every participant to one class. Its companion AUC, declared beside
-it before the run, is between $0.585$ and $0.807$ in the five impairment targets and $0.456$ on
-Character Trajectories, whose label is character identity and which the pooling rule excluded as a
-source for that reason. Using that checkpoint as the initialisation instead of ImageNet changes
-participant macro F1 by between $-0.076$ and $+0.012$; the one corpus that moves beyond the measured
-split noise moves downward. Masking the signal to the ink support instead of multiplying it by ink
-density moves the channel stack by between $-0.017$ and $+0.046$.
-
-\iffloor
-No corpus crosses its acquisition floor under any arm of this phase. PaHaW's best arm here is
-$0.563$ against a floor of $0.642$, and Drot\'ar--Dobe\v{s}'s is $0.816$ against $0.929$.
-\fi
-
-\input{tables/training}
+\input{tables/pooled-restricted}
 
 \subsection{Reading and rendering verification}
 \label{sec:results-svc}
 
 All nine encodings render on SVC2004, whose seven-field specification is published and unambiguous
-(\cref{tab:signature}). That corpus has no participant endpoint\iffloor{} and no acquisition floor\fi{} and
+(\cref{tab:signature}). That corpus has no participant endpoint and
 contributes to no estimate in this paper.
 
 \input{tables/signature}

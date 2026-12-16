@@ -1,8 +1,12 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% The experiments, as declared. Written 28 November 2026.
-%% Every row of the table below is a directory in runs/ and a numbered script in scripts/; the
-%% labels are the ones the protocol documents use, so a reader can go from a sentence here to the
-%% addendum that fixed it and the run that produced it.
+%% The experiments, as declared. Written 28 November 2026, narrowed 16 December 2026.
+%% Every row below is a directory in runs/ and a numbered script in scripts/; the labels are the
+%% ones the protocol documents use, so a reader can go from a sentence here to the addendum that
+%% fixed it and the run that produced it.
+%% Out of scope for this paper and reported separately: the frozen-backbone and DINOv2 descriptors
+%% (addenda F, J), the exploratory fine-tuning and pooled-corpus phases (addenda K, L), the
+%% task-level layer (addendum I), the acquisition floor (addendum D) and the null-channel probe
+%% (addendum E, H6). The protocol records why each is absent.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{The experiments}
@@ -11,11 +15,8 @@
 The experiments run in the order below, each fixed in a protocol document before it ran. Four are
 the per-corpus chain the prior study defined; the rest were added as the study's own results forced
 questions it could not answer, and each of those carries a dated addendum that declares its
-hypotheses with their direction before the run. Two of the aggregating layers, M1 and M2, fit
-nothing: they re-analyse prediction files the earlier experiments archived. The last two, K and L,
-are different in kind and are marked as such: they are declared \emph{exploratory}, they ran on the
-screening partition alone, and no number from them enters any estimate, test or ledger in this
-paper.
+hypotheses with their direction before the run. One of them, M1, fits nothing: it re-analyses
+prediction files the earlier experiments archived.
 
 \paragraph{E1, the encoding sweep.} Every encoding the corpus admits, under both geometries, on the
 screening splits. Its purpose is to establish that the renderers read the corpus correctly and to
@@ -26,37 +27,33 @@ it.
 inner-fold score, never on test scores and never on the corpus as a whole. What reaches the later
 steps is therefore one arm per outer fold, which is what a practitioner would have.
 
-\paragraph{E3, the competitive comparison.} Four pipelines on the same splits: the bare trace with
-LPQ, the selected minimap with LPQ, a kinematic and pressure feature vector, and a frozen ImageNet
-ResNet18. This is the comparison the prior paper reported on one corpus.
+\paragraph{E3, the competitive comparison.} Three pipelines on the same splits: the bare trace with
+LPQ, the selected minimap with LPQ, and a kinematic and pressure feature vector of $83$ features. A
+fourth arm, a frozen ImageNet ResNet18 over the identical images, ran in the same step; it is a
+second descriptor rather than a second encoding, it is out of scope for the question this paper
+asks, and it is reported in separate work.
 
 \paragraph{E4, confirmation.} The whole of E2 and E3 repeated on a disjoint master seed
 (20261219) that no screening step ever touched. Every number this paper reports as a result comes
 from this stage; E1--E3 exist to choose arms, not to support claims.
 
-\iffloor
-% A rodada D1 nao existe na versao restrita.
-\paragraph{D1, the acquisition floor.} The two-feature probe of \cref{sec:floor}, run under the
-identical protocol in every corpus with a participant endpoint, including the corpora where our own
-arms are positive.
-\fi
-
-
 \paragraph{C1 and C2, the mechanism controls.} The circular shift along each stroke and the joint
-permutation within each stroke, rendered and described identically to the real arm, under both
-descriptors. They ask whether a gain depends on \emph{where} the painted value sits.
+permutation within each stroke, rendered and described identically to the real arm. They ask whether
+a gain depends on \emph{where} the painted value sits. Both preserve the ink, the colour histogram
+and every per-stroke marginal exactly, so a shifted channel is a varying channel with the same
+statistics as the real one, and the only thing destroyed is the correspondence between position
+along the stroke and the value painted there.
 
-\paragraph{N1, the null-channel probe.} Three channels that carry nothing about the writer, painted
-by the identical renderer: acquisition order as a ramp, an AR(1) series whose lag-one
-autocorrelation is matched to the recording's own, and white noise. The controls above keep the real
-values and move them; this one keeps the geometry and replaces the values, so it asks whether a gain
-is the channel's \emph{content} or merely the presence of a varying channel. We are not aware of
-this control being reported for this family of encodings.
+\gap{The controls ran on the screening partition, and on ParkinsonHW they ran on the full release
+rather than on the clean sub-cohort this paper reports everywhere else. Since they are the only
+mechanism evidence here, they are to be re-run on the clean sub-cohort and on the confirmation
+splits before submission. Protocol entry to be written before the run.}
 
-\paragraph{F1, a baseline for each descriptor.} The same confirmation splits with each descriptor
-scored against \emph{its own} bare trace, which separates a change of encoding from a change of
-descriptor. This experiment was added after C2 showed that the headline margin of the prior study
-spanned two descriptors at once.
+\paragraph{F1, the baseline this paper measures against.} The same confirmation splits with the
+selected minimap scored against \emph{the static image under the same descriptor}, which is what
+isolates a change of encoding from a change of descriptor. This experiment was added after the
+competitive comparison showed that the headline margin of the prior study spanned two descriptors at
+once, and in this paper it defines the first estimand rather than supplementing it.
 
 \paragraph{G1, the split noise, measured.} Twenty fresh master seeds per corpus, to replace the
 inherited $\pm 0.03$ band with a measurement, and to price what picking an arm on the split it is
@@ -67,33 +64,18 @@ six estimates with their own variances: pooled effect, heterogeneity, the binary
 a moderator, the six contrasts as one multiplicity family, and the minimum detectable effect of each
 corpus.
 
-\paragraph{M2, the task-level layer.} The same quantities with the task slot as the unit: thirty
-slots, the equivalence outcome of each against the fixed margin, the task property estimated
-\emph{within} corpora, and the variance of the margin between slots of one corpus against its
-variance between corpora. This is the experiment the present framing turns on, and
-\cref{sec:statistics} gives its registered plan in full.
+\paragraph{N1, the handcrafted contrast read as equivalence.} The stored contrast between the
+selected minimap and the $83$-feature vector, on the confirmation splits, read against the measured
+margin with the four declared outcomes instead of against a null hypothesis. The contrast itself
+belongs to the declared family of E4; what addendum~N adds is the equivalence procedure applied to
+it, declared on 16 December 2026 under the stated limitation that the point estimates had already
+been seen.
 
-\paragraph{M3, a 2024 descriptor in place of a 2015 one.} The same images and the same confirmation
-splits re-described by a self-supervised DINOv2 ViT-B/14 \citep{oquab2024dinov2}, with its own
-bare-trace baseline as in F1. The backbone, the token, the resampler and the head were named in the
-addendum before any image was embedded, and no layer, resolution or model search is permitted
-afterwards. This experiment asks whether the limits the layers above report are limits of the
-descriptor.
-
-\paragraph{K, the fine-tuning phase (exploratory).} An ImageNet ResNet18 fine-tuned end to end on
-the rendered images in one fixed recipe, and a variant that replaces the three-channel colour
-encoding by one ink plane plus one plane per available signal. Declared exploratory, run on the
-screening splits, with the improvement that would have earned a confirmation run fixed in advance
-at $+0.05$ participant macro F1 in at least two corpora.
-
-\paragraph{L, the pooled-corpus phase (exploratory).} The five corpora with an impairment endpoint
-pooled into one pretraining set, held out one at a time: applied to the held-out corpus with no
-fine-tuning, used as the initialisation for the K recipe, and a variant of the channel stack with
-the signal masked to the ink support rather than multiplied by its density. Same partition rule and
-same bar as K.
+\gap{The intervals this reading needs are $90\,\%$ bootstrap percentile intervals on the same
+resampler and seed as the stored $95\,\%$ ones. The re-analysis is declared in addendum~N and has
+not been run; no number from it appears in this paper yet.}
 
 \paragraph{What was deliberately not run.} No per-slot selection of the encoding, because selecting
-inside a slot would widen the family and change the estimand;\iffloor{} no per-slot acquisition floor, which
-is possible and is left to future work (\cref{sec:future});\fi no re-tuning of any hyperparameter grid
+inside a slot would widen the family and change the estimand; no re-tuning of any hyperparameter grid
 per corpus; and no segmentation of the one corpus whose recordings carry no task boundaries, since
 a segmentation tuned after seeing a score would compromise every other number here.

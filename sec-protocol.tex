@@ -27,43 +27,6 @@ a \emph{circular shift} of the signal values along each stroke, and a \emph{join
 the signal values within each stroke. Both leave the ink and the colour histogram identical; only
 the correspondence between position and value is destroyed.
 
-\iffloor
-% Toda a definicao do piso: ausente de main-restricted.tex.
-\subsection{The acquisition floor}
-\label{sec:floor}
-
-
-\begin{definition}[Acquisition floor]
-For a cohort $\mathcal{D}$ and an evaluation protocol $\Pi$, the acquisition floor
-$\phi(\mathcal{D}, \Pi)$ is the score that $\Pi$ assigns to a classifier whose only inputs are
-properties of the recording process that no behaviour of the subject can produce.
-\end{definition}
-
-We instantiate it with two features per recording: the median sampling interval between consecutive
-contact samples, and $\log_{10}$ of the first timestamp, that is, the origin of the session clock.
-Neither is a symptom: no disease makes a digitiser sample at $9$~ms instead of $7$~ms, and none sets
-the clock. The second is independent of the writer by construction, the first only approximately so,
-since a digitiser can drop samples under fast motion. That is one reason to keep the probe to
-features whose dependence on behaviour is this weak, and to report wider probes separately.
-
-Either input can be a constant in a given release, and saying which is part of reading the floor:
-the median interval varies in one of the six corpora here and the clock origin in three. Where both
-are constant the floor is at chance by construction, and the cohort is clean of these two artefacts
-by inspection of two columns, which is a stronger statement than a classifier at chance. Where one
-varies the floor is effectively a one-feature probe: the $0.929$ reported below on
-\textsc{Drot\'ar--Dobe\v{s}} is the session clock alone.
-
-The floor is not chance: chance is a property of the label distribution, while the floor is a
-property of the dataset as assembled and is the level below which a score is uninformative about the
-phenomenon. We therefore report the margin $\Delta_\phi = \text{score} - \phi$ for every arm and
-cohort, and treat it rather than the score as the quantity that carries evidence.
-
-Measuring it costs nothing: it reuses the protocol already in place, and the features are two
-reductions over a timestamp column. We report it for all six cohorts with a participant endpoint,
-including those where our own results are positive.
-\fi
-
-
 \subsection{Use of generative AI}
 \label{sec:genai}
 
