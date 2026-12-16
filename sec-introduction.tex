@@ -107,17 +107,20 @@ corpus, with every per-corpus decision (inclusion rule, task definition, contact
 conversion, split design) registered in a protocol document before any classifier was fitted on
 that corpus (\cref{sec:protocol}).
 
-\item \textbf{Equivalence tested, not inferred from a null result.} Each task receives one of three
-outcomes declared in advance (superior, equivalent, or inconclusive) against a margin of
-$0.03$ macro F1 that is measured rather than chosen, being this study's own split-to-split
-variation. Inconclusive is reported as inconclusive, and the minimum detectable effect is stated
-for every unit (\cref{sec:protocol}).
+\item \textbf{Equivalence tested, not inferred from a null result.} Each corpus receives one of
+four outcomes declared in advance (superior, equivalent, inferior or inconclusive) against a margin
+of $0.03$ macro F1 that is measured rather than chosen, being this study's own split-to-split
+variation. Eight of the twelve verdicts are inconclusive and are reported as inconclusive, with the
+minimum detectable effect and the participants needed to resolve the margin stated beside each
+(\cref{sec:protocol}).
 
-\item \textbf{A mechanism control that locates the effect.} Shifting the painted signal along each
-stroke, and permuting it within each stroke, destroy only \emph{where} the signal sits: the ink, the
-colour histogram and every per-stroke marginal survive untouched, so a shifted channel is a varying
-channel with the same statistics as the real one. Both operations return the gain to the level of
-the static image, and they move nothing on the corpora that carry no gain (\cref{sec:results}).
+\item \textbf{A mechanism control, registered, that does not locate the effect.} Shifting the
+painted signal along each stroke, and permuting it within each stroke, destroy only \emph{where} the
+signal sits: the ink, the colour histogram and every per-stroke marginal survive untouched, so a
+shifted channel is a varying channel with the same statistics as the real one. On the screening
+partition both operations return the gain to the level of the static image. Re-run under
+registration on the cohort and the partition this paper reports, neither does. We report the margin
+and state that we cannot explain it (\cref{sec:results-controls}).
 
 \item \textbf{Failures reported as failures.} A within-corpus test of the hypothesis, registered
 with its direction before its splits were drawn, was not confirmed; it is reported as such, and

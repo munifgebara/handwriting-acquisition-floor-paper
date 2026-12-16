@@ -28,11 +28,12 @@ statement of the form ``therefore'' belongs to \cref{sec:statistics}, which also
 analysis plan as it was registered before these numbers existed. The separation is deliberate, and
 it is how the reader can see which quantities were produced by the runs and which by the analysis.
 
-\gap{Every table in this section is still the one the full study generated: several carry a
-frozen-backbone column, floor language in their captions, or rows at task level, none of which
-belongs to the question this paper asks. \texttt{scripts/x3\_paper\_tables.py} is to be narrowed to
-this paper's scope and the tables regenerated from \texttt{runs/} before submission. No number in
-them is wrong; they report more than this paper does.}
+\gap{Seven tables in this section still carry a frozen-backbone column or acquisition-floor
+language in their captions, both of which \cref{sec:experiments} places outside this paper's scope,
+so the tables presently show more than the text claims. \texttt{scripts/x3\_paper\_tables.py} is to
+be narrowed and the tables regenerated from \texttt{runs/}; the preamble's floor switch exists only
+for those captions and goes with them. No number in them is wrong. This is a decision about what
+the paper displays and is left for the co-authors.}
 
 \subsection{The competitive comparison, corpus by corpus}
 \label{sec:results-headline}
@@ -75,10 +76,28 @@ this subsection rather than establishing a gain on that corpus.
 \subsection{The mechanism controls}
 \label{sec:results-controls}
 
-\Cref{tab:controls} gives the two destructive controls. Where the minimap arm carries a margin,
-shifting the painted signal along each stroke costs between $0.06$ and $0.11$ macro F1; where it
-carries none, the same operation moves the score by at most $0.03$. The within-stroke joint
+\Cref{tab:controls} gives the two destructive controls, and it gives them twice. On the screening
+partition the pattern is the one the encoding predicts: where the minimap arm carries a margin,
+shifting the painted signal along each stroke costs between $0.06$ and $0.11$ macro F1, and where it
+carries none the same operation moves the score by at most $0.03$. The within-stroke joint
 permutation behaves in the same direction on the same corpora.
+
+That run is not the cohort this paper reports. It uses the screening splits, and on
+\textsc{ParkinsonHW} the full release, whose sampling period separates the classes
+(\cref{sec:parkinsonhw}); every \textsc{ParkinsonHW} number elsewhere in this paper comes
+from the clean sub-cohort on the confirmation splits. Registered as addendum~O and run once, the
+same four arms on that sub-cohort and that partition give a different answer. The circular shift
+keeps about half the margin, $+0.042$ over the static image where the registration required it to
+fall inside a band of $0.03$, and the joint permutation reaches $0.869$ against the authentic
+minimap's $0.843$: the controlled image is the better image. H26 fails.
+
+Two things differ between the blocks, the cohort and the partition, so this does not isolate which
+of them the earlier pattern depended on, and the stop rule registered with H26 forbids the third run
+that would. What can be said is narrower and worse for the explanation: on the cohort and the
+partition where this paper reports a margin of $+0.086$, that margin survives the destruction of the
+very correspondence the encoding is built to record. The margin itself is unaffected by this --- it
+is measured in the authentic arm, and \cref{tab:headline} reports it --- but the account of why it
+exists does not survive, and \cref{sec:discussion} does not offer a replacement.
 
 
 \input{tables/controls}
@@ -86,9 +105,20 @@ permutation behaves in the same direction on the same corpora.
 \subsection{The within-corpus task contrast on DiaGraMo}
 \label{sec:results-diagramo}
 
-DiaGraMo is the only corpus that elicits both kinds of task from the same children on the same
-display in the same session. Over its ten figure-imposed slots the minimap margin is $+0.030$, and
-over its four shape-informative slots $+0.069$ (\cref{tab:diagramo}).
+DiaGraMo elicits both kinds of task from the same children on the same display in the same session,
+which makes it the cleanest within-corpus contrast of the registered property. Over its ten
+figure-imposed slots the minimap margin is $+0.030$, and over its four shape-informative slots
+$+0.069$ (\cref{tab:diagramo}) --- the opposite order to the one the property predicts.
+
+PaHaW admits the same contrast less cleanly, one figure-imposed slot against seven, and those two
+corpora are the only ones that admit it at all: the other four are of a single kind throughout. The
+registered test enters the property with corpus fixed effects and re-labels only inside corpora. Its
+units are the task slots of those two corpora rather than the corpora themselves, which is the one
+place in this paper where a quantity is estimated below the corpus, and it is reported because the
+property is a property of tasks. Over those two corpora that is $\binom{8}{1}\binom{14}{10} = 8{,}008$ assignments, enumerated
+exactly. The coefficient is $-0.009$, with $3{,}128$ assignments at least as extreme: $p = 0.391$,
+against an attainable minimum of $0.00012$. The property does not account for where the margin
+appears, and the failure is not one of power.
 
 \input{tables/diagramo}
 

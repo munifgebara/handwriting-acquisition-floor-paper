@@ -44,10 +44,13 @@ and every per-stroke marginal exactly, so a shifted channel is a varying channel
 statistics as the real one, and the only thing destroyed is the correspondence between position
 along the stroke and the value painted there.
 
-\gap{The controls ran on the screening partition, and on ParkinsonHW they ran on the full release
-rather than on the clean sub-cohort this paper reports everywhere else. Since they are the only
-mechanism evidence here, they are to be re-run on the clean sub-cohort and on the confirmation
-splits before submission. Protocol entry to be written before the run.}
+\paragraph{O1, the controls where the result is reported.} C1 and C2 first ran on the screening
+partition and, on \textsc{ParkinsonHW}, on the full release rather than the clean sub-cohort every
+other number here comes from. Since they are this paper's only mechanism evidence, the same four
+arms were re-run once on that sub-cohort and on the confirmation splits, with the rendering, the
+features, the selection rule and the tuning folds untouched. H26 and the three ways it could fail
+were registered as addendum~O before the run. It failed in the third of them
+(\cref{sec:results-controls}), and the stop rule registered with it forbids a further run.
 
 \paragraph{F1, the baseline this paper measures against.} The same confirmation splits with the
 selected minimap scored against \emph{the static image under the same descriptor}, which is what
@@ -71,9 +74,13 @@ belongs to the declared family of E4; what addendum~N adds is the equivalence pr
 it, declared on 16 December 2026 under the stated limitation that the point estimates had already
 been seen.
 
-\gap{The intervals this reading needs are $90\,\%$ bootstrap percentile intervals on the same
-resampler and seed as the stored $95\,\%$ ones. The re-analysis is declared in addendum~N and has
-not been run; no number from it appears in this paper yet.}
+\paragraph{P1, the same reading for the within-descriptor margin.} Addendum~N covers the
+handcrafted contrast only, and the full study's equivalence verdicts were assigned per task slot,
+over a family this paper no longer carries; a verdict computed on a slot does not transfer to a
+corpus. Addendum~P1 declares the same procedure for the first estimand at corpus level, with the
+expected outcome stated so that it could be wrong. Both readings re-slice archived predictions ---
+nothing is re-fitted, and the $90\,\%$ percentile pair is the only quantity that is new, taken on
+the same resampler and the same seed as the stored $95\,\%$ intervals.
 
 \paragraph{What was deliberately not run.} No per-slot selection of the encoding, because selecting
 inside a slot would widen the family and change the estimand; no re-tuning of any hyperparameter grid

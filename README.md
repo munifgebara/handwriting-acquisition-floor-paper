@@ -33,15 +33,23 @@ latexmk -pdf main-transfer.tex
 
 O rascunho carrega marcadores **`\gap{...}`**, que aparecem no PDF em caixa vermelha. Cada um nomeia
 trabalho declarado e ainda nao feito, para o texto nunca sugerir um numero que nao tem. **Todo `\gap`
-tem de sumir antes da submissao**; `grep -c 'gap{' sec-*.tex` conta quantos faltam. Os principais:
-rodar os controles de mecanismo na sub-coorte limpa e em particoes de confirmacao; a releitura de
-equivalencia pelo bootstrap (adendo N); os desfechos de equivalencia por base para as duas
-estimandas; a coluna de tamanho amostral no gerador; o teste minimo da propriedade de tarefa; e a
-secao de explicabilidade.
+tem de sumir antes da submissao**; `grep -c 'gap{' sec-*.tex` conta quantos faltam.
 
-As tabelas em `tables/` ainda sao as do estudo completo: varias trazem coluna de backbone, linguagem
-de piso nas legendas ou linhas no nivel de tarefa. Nenhum numero nelas esta errado, mas elas relatam
-mais do que o artigo. `scripts/x3_paper_tables.py` precisa ser estreitado e as tabelas regeradas.
+Em 16/12/2026 sobraram **dois**. Fecharam-se: os controles de mecanismo na sub-coorte limpa e em
+particoes de confirmacao (adendo O --- **H26 falhou**, e com ela a explicacao do efeito); a
+releitura de equivalencia pelo bootstrap para as duas estimandas (adendos N e P1, tabela
+`tables/equivalence.tex`); a coluna de tamanho amostral, agora emitida pelo gerador; e o teste da
+propriedade de tarefa dentro das bases (adendo P2 --- nao era preciso rodar nada, a permutacao
+restrita ja registrada e exatamente esse teste, e ela falhou com p = 0,391).
+
+Os dois que restam sao decisoes de coautor, nao rodadas: estreitar o gerador de tabelas, que e uma
+escolha sobre o que o artigo mostra, e a secao de explicabilidade, cuja afirmacao ainda nao foi
+combinada.
+
+Sete tabelas em `tables/` ainda trazem coluna de backbone ou linguagem de piso nas legendas, que o
+texto coloca fora do escopo: elas relatam mais do que o artigo afirma. Nenhum numero nelas esta
+errado. `scripts/x3_paper_tables.py` precisa ser estreitado e as tabelas regeradas, e o
+`\newif\iffloor` do preambulo sai junto, porque so existe para essas legendas.
 
 Em 30/11/2026 saiu daqui tudo o que nao entra no build: `main.tex` e `main-authors.tex` (os dois
 builds do ICML, cego e identificado), `main-mdpi.tex` (o enquadramento anterior, que abria pelo piso

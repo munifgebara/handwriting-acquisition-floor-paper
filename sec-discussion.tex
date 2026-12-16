@@ -15,11 +15,19 @@
 Narrowly, and to two corpora. The published single-corpus result does reappear outside the corpus it
 came from: on the clean ParkinsonHW sub-cohort and on Zhu the minimap arm beats the static image
 under the same descriptor by $+0.072$ and $+0.070$, means over twenty fresh partitions rather than
-the single draws of $+0.086$ and $+0.109$. The mechanism controls put that gain where the encoding
-puts it. Displacing the painted values along each stroke removes it and returns the score to the
-level of the static image, and the displacement preserves the ink, the colour histogram and every
-per-stroke marginal, so what it destroys is only the correspondence between position along the
-stroke and the value painted there. On the other four corpora the encoding does not improve on the
+the single draws of $+0.086$ and $+0.109$. On the registered partition that margin reaches
+\emph{superior} on Zhu and stays \emph{inconclusive} on \textsc{ParkinsonHW}, whose interval of
+$[+0.012, +0.160]$ is too wide to clear the band in either direction.
+
+Where that gain comes from, this paper does not establish. The controls were built to answer exactly
+that: displacing the painted values along each stroke preserves the ink, the colour histogram and
+every per-stroke marginal, so what it destroys is only the correspondence between position along the
+stroke and the value painted there. On the screening partition the displacement removes the gain. On
+the cohort and the partition this paper reports, it does not --- the shift keeps about half the
+margin and the joint permutation scores above the authentic minimap --- and H26 fails with it
+(\cref{sec:results-controls}). We therefore report a margin whose mechanism we cannot demonstrate,
+and we prefer that to reporting the screening run as though it were the one the result rests on. On
+the other four corpora the encoding does not improve on the
 static image, and over the six the margin pools to $+0.017$ with a $95\,\%$ interval of
 $[-0.029, +0.063]$, $\hat\tau = 0.031$ and $I^2 = 65\,\%$.
 
@@ -31,12 +39,15 @@ available and its exact $p$ of $0.067$ is the smallest value that enumeration ca
 test is suggestive and arithmetically incapable of being more. Worse for the candidate, the one
 corpus that elicits both kinds of task from the same children in the same session separates them in
 the opposite direction: on DiaGraMo the figure-imposed slots carry $+0.030$ and the
-shape-informative slots $+0.069$. The effect is real on two corpora, and what delimits it is open.
+shape-informative slots $+0.069$.
 
-\gap{A minimal within-corpus test of the task property, on the corpora that admit one, is the
-analysis that would turn the paragraph above from an observation into a tested claim. It is not
-registered yet and is not run. Until it is, no sentence here may read as though the scope were
-known.}
+The within-corpus test is not limited in the way the corpus-level one is. Only two corpora contain
+both kinds of task, PaHaW and DiaGraMo, and the registered contrast re-labels inside them over
+$8{,}008$ assignments enumerated exactly, so it could have reached $p = 0.00012$. It returns
+$p = 0.391$ with the coefficient pointing the wrong way. That is a test the property could have
+passed and did not, which is a stronger statement than the corpus-level extremity and points the
+other way. The effect is real on two corpora; what delimits it is open, and the one candidate we
+registered has been tested twice and failed twice.
 
 \subsection{Equivalence was not available to be claimed}
 \label{sec:discussion-equivalence}
@@ -44,10 +55,11 @@ known.}
 We set out to test whether the encoded image is \emph{as good as} the features a specialist would
 hand-build for the problem, and the answer is that these corpora mostly cannot say. The point
 estimates of the handcrafted contrast are small and never favour the encoding. Its minimum
-detectable effect, per corpus, lies between $0.052$ and $0.127$ on the clinical corpora, against a
+detectable effect, per corpus, lies between $0.108$ and $0.144$ on the clinical corpora, against a
 margin of $0.03$: four to five times the quantity the test is asked to resolve. A corpus in that
 position cannot return \emph{equivalent} whatever the representations do, and it cannot return
-\emph{inferior} either.
+\emph{inferior} either, and that is precisely what happened: all four come back
+\emph{inconclusive}.
 
 We report this as a limit of the instruments and not as a null finding, because the distinction is
 the point. ``No difference was found'' and ``the difference was shown to be smaller than $0.03$'' are
@@ -56,15 +68,19 @@ kind of statement and read it as the second; this paper does not, and nothing in
 as saying that the encoding matches handcrafted features, is comparable to them, or is on a par with
 them.
 
-It is worth stating the other side with the same care. An inconclusive outcome is not evidence
-against the encoding either. Two corpora show a gain over the static image that survives twenty fresh
-partitions and that a destructive control removes, and on the clinical corpora the handcrafted
-contrast is small in a direction no corpus here can resolve. What follows from that is a design
-requirement for the next study, not a verdict on the representation.
+Two corpora do return something. DiaGraMo is \emph{inferior}, $-0.079$ with a $90\,\%$ interval of
+$[-0.124, -0.034]$, and Character Trajectories is \emph{equivalent}, $-0.009$ with
+$[-0.014, -0.004]$. The two are not in tension: Character Trajectories is $853$ recordings of a
+single writer with the shape as the label, which is the only corpus here with the precision to
+settle the question and the only one whose question is not clinical. Where the instrument is sharp
+enough to answer, the answer is that the representations are interchangeable at this margin; where
+the question is the clinical one, no instrument here is sharp enough.
 
-\gap{The per-corpus equivalence outcomes belong in the paragraphs above and are not yet computed;
-see \cref{sec:stats-equivalence}. The counts of corpora in each outcome are to be written only once
-the generator emits them.}
+It is worth stating the other side with the same care. An inconclusive outcome is not evidence
+against the encoding either. Two corpora show a gain over the static image that survives twenty
+fresh partitions, one of which reaches \emph{superior} on the registered partition, and on the
+clinical corpora the handcrafted contrast is small in a direction no corpus here can resolve. What
+follows from that is a design requirement for the next study, not a verdict on the representation.
 
 \subsection{What to take to the next cohort}
 \label{sec:discussion-practice}
@@ -118,8 +134,10 @@ exist, work in this area can report effects and should not report equivalence, a
 wants to compare two representations on one clinical task needs to say in advance what effect it
 could see.
 
-\gap{The required-participant figures belong here as a generated column, not as prose; see
-\cref{sec:stats-power}.}
+The figures are in the last column of \cref{tab:equivalence}, and they are the reason this
+recommendation is not rhetorical: resolving the margin would take $908$ participants on
+\textsc{ParkinsonHW}, $765$ on Zhu, $447$ on DiaGraMo and $365$ on Drot\'ar--Dobe\v{s}. No corpus
+in this literature is within reach of that by recruitment into an existing protocol.
 
 \paragraph{A corpus built for the contrast.} The scarce resource in this design is a corpus that
 elicits both kinds of task from the same participants on the same device in the same session. There

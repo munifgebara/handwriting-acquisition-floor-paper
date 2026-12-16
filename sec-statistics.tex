@@ -78,12 +78,34 @@ The first asks whether the encoding improves on the image it is built from; the 
 it comes to features designed for the problem. Only the second is a question equivalence was invented
 for, and it is the reason this paper reports an equivalence procedure at all.
 
-\gap{The four outcomes are not yet assigned for either estimand at corpus level. The full study
-assigned them at task level, over a family this paper no longer has, and those verdicts do not carry
-over to a corpus. The $90\,\%$ bootstrap intervals for both estimands, per corpus, are what this
-subsection's \textsc{applied} paragraph needs; for the second estimand they are declared in
-addendum~N, and for the first they still need a protocol entry. Neither run has happened, and this
-draft therefore assigns no outcome.}
+\paragraph{Applied.} \Cref{tab:equivalence} assigns the four outcomes once, for both estimands,
+over the six corpora. Against the static image the encoding is \emph{superior} on Zhu, $+0.109$ with
+a $90\,\%$ interval of $[+0.047, +0.175]$; \emph{equivalent} on Character Trajectories, $+0.008$
+with $[+0.005, +0.011]$; and \emph{inconclusive} on the remaining four, \textsc{ParkinsonHW}
+included, whose $+0.086$ carries an interval of $[+0.012, +0.160]$ that spans the margin. Against the
+handcrafted vector it is \emph{inferior} on DiaGraMo, $-0.079$ with $[-0.124, -0.034]$;
+\emph{equivalent} on Character Trajectories, $-0.009$ with $[-0.014, -0.004]$; and
+\emph{inconclusive} on the other four, Zhu the nearest miss, its upper bound of $-0.027$ clearing
+$-\delta$ by $0.003$.
+
+Two readings follow, and only the second is about the representations. Where the verdict is
+\emph{equivalent} the two descriptors are interchangeable at this margin, and on Character
+Trajectories --- the one corpus with enough participants to say so --- the encoding neither improves
+on the static image nor falls behind features built for the problem. Where it is
+\emph{inconclusive}, which is eight of the twelve cells, the verdict is about this study's
+precision and about nothing else. Those rows are not evidence that the representations are alike,
+and they are not evidence that they differ; they are a record that four clinical corpora at the
+sizes they are released in cannot answer the question.
+
+A reader comparing \cref{tab:equivalence} with \cref{tab:withinseeds} will find two different
+numbers for the same quantity, and the difference is not an error. The verdicts are read on the
+confirmation partition, where the registration placed the test and where the declared interval
+exists; the headline margins are means over twenty fresh partitions, which is the more stable point
+estimate and has no registered interval. On Zhu the two are $+0.109$ and $+0.070$. Each number is
+reported with the partition it comes from, and no verdict is attached to an estimate it was not
+computed from.
+
+\input{tables/equivalence}
 
 \subsection{Pooling six corpora}
 \label{sec:stats-pooling}
@@ -131,13 +153,21 @@ than as significance.
 the same children, on the same display, in the same session, so its two task sets differ in the
 property and in nothing else that a corpus-level contrast confounds. H1 and H2 required the
 figure-imposed side to carry the larger margin. It does not: the figure-imposed slots carry $+0.030$
-and the shape-informative slots $+0.069$. Both registrations fail with the sign reversed, and they
-are the only within-corpus evidence this paper has about the property.
+and the shape-informative slots $+0.069$. Both registrations fail with the sign reversed.
 
-\gap{A within-corpus test of the property across every corpus that admits one, rather than on
-DiaGraMo alone, is the analysis that would settle whether the scope of the effect is the task
-regime. It is not registered and not run. The two results above are what this paper has, and
-\cref{sec:discussion} treats the question as open rather than as answered.}
+\paragraph{Every corpus that admits the contrast, which is two.} Checked before the test was read:
+only PaHaW, one figure-imposed slot against seven, and DiaGraMo, ten against four, contain both kinds
+of task; the other four corpora are of a single kind throughout, so no re-labelling inside them is
+possible. The registered test is therefore a within-corpus contrast estimated from two corpora, with
+corpus fixed effects and re-labelling confined inside each. Its units are the task slots of those two
+corpora, not the corpora themselves: it is the one analysis in this paper that reaches below the
+corpus, and it is reported here because the property it tests is a property of tasks and has no
+within-corpus test at any coarser grain. That admits
+$\binom{8}{1}\binom{14}{10} = 8{,}008$ assignments, enumerated exactly rather than sampled. The
+coefficient is $-0.009$ and $3{,}128$ assignments are at least as extreme, giving $p = 0.391$ against
+an attainable minimum of $0.00012$. The enumeration could have detected the property and did not, so
+unlike the corpus-level test above this one is not limited by its own arithmetic. H14 fails and H15,
+its null, holds.
 
 \subsection{Multiplicity}
 \label{sec:stats-multiplicity}
@@ -153,10 +183,13 @@ by construction, and this paper says so wherever it reports one.
 clean ParkinsonHW sub-cohort and Zhu, at $+0.086$ and $+0.109$ on the confirmation draw and $+0.072$
 and $+0.070$ as means over twenty partitions.
 
-\gap{The Holm-adjusted $p$ values of the six-corpus family under this narrowed scope are to come
-from the generator; the adjusted values the full study reported were computed over the thirty-slot
-family, which this paper no longer has, and are not transferable to a family of six. Until the
-re-run, no adjusted $p$ is quoted here.}
+\paragraph{Applied.} The adjusted values are generated into \cref{tab:equivalence}, Holm inside
+each estimand over the six corpora, and the figures the full study reported over its thirty-slot
+family are not reused: an adjustment is a property of the family it was computed in. Two corpora
+survive in each estimand. For the within-descriptor margin, Character Trajectories at $0.0006$ and
+Zhu at $0.031$; for the handcrafted contrast, DiaGraMo and Character Trajectories, both at $0.023$.
+Every other corpus returns $1.000$ or near it. The equivalence outcomes are read from intervals and
+are left uncorrected, which is what the protocol declared and what is printed.
 
 \subsection{Power, reported with every null}
 \label{sec:stats-power}
@@ -179,11 +212,13 @@ the unit count, resolving $\delta = 0.03$ at $80\,\%$ power would require each c
 $n\,(\mathrm{MDE}_{80}/\delta)^2$ participants. This is the quantity we would most like the next
 study in this line to design against.
 
-\gap{The required-participant column is arithmetic over \texttt{runs/across\_cohorts/power.csv} and
-is not yet emitted by \texttt{scripts/x3\_paper\_tables.py}. It belongs in the power table, computed
-by the generator rather than in prose, and no figure for it is quoted in this draft. The ``median of
-$480$ participants'' the earlier framing reported is a median over twenty-seven clinical task slots
-and must not be reused: this paper's unit is the corpus.}
+The last column of \cref{tab:equivalence} is that quantity, emitted by the generator rather than
+computed in prose: $908$ participants for \textsc{ParkinsonHW}, $765$ for Zhu, $447$ for DiaGraMo,
+$365$ for Drot\'ar--Dobe\v{s}, $368$ for PaHaW and $30$ for Character Trajectories. Four clinical
+corpora would each have to become larger than every corpus in this study put together. The column is
+an extrapolation from a single estimated standard error and not a simulation, so it should be read
+as an order of magnitude; at that resolution its message does not depend on the assumption, which is
+that no corpus of this literature is within reach of the margin by recruitment alone.
 
 \subsection{Screening and confirmation as a two-stage design}
 \label{sec:stats-twostage}
@@ -203,24 +238,37 @@ creating a third one.
 \subsection{What the registrations predicted, and what happened}
 \label{sec:stats-ledger}
 
-Six hypotheses bearing on what this document reports were registered with a direction and a
-threshold, across addenda~B, C, F, H and M. Three held. H10, heterogeneity between corpora under the
+Seven hypotheses bearing on what this document reports were registered with a direction and a
+threshold, across addenda~B, C, F, H, M and O. Three held. H10, heterogeneity between corpora under the
 texture descriptor. H12, the corpus-level moderator, at a $p$ equal to its attainable minimum, which
 is why it is reported as an extremity and not as significance. And H22, the within-descriptor margin
 under twenty fresh partitions, which is the one registration in this study whose holding is a
 positive claim about the encoding.
 
-Three failed. H1 and H2, the within-corpus task contrast on DiaGraMo, with the sign reversed. And
+Four failed. H1 and H2, the within-corpus task contrast on DiaGraMo, with the sign reversed. And
 H8, that at least half of a reported margin survives when the baseline is described by the same
 descriptor as the arm, refused on all three corpora that had a margin to decompose. H8's refusal is
 why the baseline of this paper is the static image under the same descriptor rather than the
 baseline the prior study used, so the design of everything reported here rests on a registration
 that failed.
 
-\gap{Addendum~N registers the equivalence reading of the handcrafted contrast and its two outcomes
-are not yet determined, because the bootstrap re-analysis it declares has not been run. The ledger
-above will gain those rows, and the counts in this subsection and in \cref{sec:conclusions} are to be
-rebuilt from the generator when it does.}
+A fourth failed after this draft was first assembled, and it is the expensive one. H26, registered
+as addendum~O, required both spatial controls to fall inside the band of the static baseline on the
+cohort and the partition this paper reports, while the authentic minimap stayed a margin above it.
+Neither did (\cref{sec:results-controls}). The registration named three ways it could fail and this
+is the third: the gain survives the control, so the control does not explain the gain. With the
+null-channel probe out of scope, that leaves this paper with a margin on two corpora and no
+mechanism for it.
+
+Two further registrations were closed by the equivalence reading and are reported as procedures
+rather than as directional predictions, because that is what addenda~N and~P1 declared: each fixed
+the rule, the margin and the four outcomes in advance, and each declared the outcome it expected so
+that the expectation could be wrong. One was. Addendum~P1 expected the handcrafted contrast on Zhu
+to come back \emph{inferior}, from a normal approximation used while planning; the bootstrap the
+addendum had declared as the arbiter returned \emph{inconclusive}, and the approximation was
+discarded as the addendum said it would be. That is recorded here because it is the only occasion in
+this study where the registered procedure and the authors' expectation parted, and the procedure
+won.
 
 Other registrations of this study are deliberately out of its scope and are not counted above: the
 acquisition floor, the task-level layer, the two frozen descriptors, the two exploratory training
