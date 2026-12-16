@@ -28,37 +28,19 @@ statement of the form ``therefore'' belongs to \cref{sec:statistics}, which also
 analysis plan as it was registered before these numbers existed. The separation is deliberate, and
 it is how the reader can see which quantities were produced by the runs and which by the analysis.
 
-\gap{Seven tables in this section still carry a frozen-backbone column or acquisition-floor
-language in their captions, both of which \cref{sec:experiments} places outside this paper's scope,
-so the tables presently show more than the text claims. \texttt{scripts/x3\_paper\_tables.py} is to
-be narrowed and the tables regenerated from \texttt{runs/}; the preamble's floor switch exists only
-for those captions and goes with them. No number in them is wrong. This is a decision about what
-the paper displays and is left for the co-authors.}
-
-\subsection{The competitive comparison, corpus by corpus}
+\subsection{The margin, corpus by corpus}
 \label{sec:results-headline}
 
-\Cref{tab:headline} gives the four pipelines on the confirmation splits with the participant as the
-unit. Read as a margin of the best minimap arm over
-the bare trace, the corpora fall into a wide range: $+0.334$ on the full ParkinsonHW release,
-$+0.252$ on Zhu, $+0.168$ on the clean ParkinsonHW sub-cohort, $+0.050$ on DiaGraMo, $+0.015$ on
-Character Trajectories, $+0.010$ on Drot\'ar--Dobe\v{s} and $+0.002$ on PaHaW.
+\Cref{tab:headline} gives the comparison this paper is built on, on the confirmation splits with
+the participant as the unit: the selected minimap against the static image, both read by the same
+descriptor on the same folds, so the difference between them is the painted channel and nothing
+else. The margins are $+0.109$ on Zhu, $+0.086$ on the clean ParkinsonHW sub-cohort, $+0.010$ on
+Drot\'ar--Dobe\v{s}, $+0.008$ on Character Trajectories, $+0.002$ on PaHaW and $-0.021$ on DiaGraMo.
+Two corpora carry a margin above the declared band and four do not.
 
-Four of those seven best arms are the frozen-backbone arm rather than the texture-descriptor arm, so
-four of those margins change the descriptor at the same time as the encoding.
-\Cref{tab:within} therefore gives each descriptor its own bare-trace baseline on the same splits.
-Under LPQ the margins are $+0.086$ (ParkinsonHW, clean), $+0.109$ (Zhu), $+0.010$
-(Drot\'ar--Dobe\v{s}), $+0.008$ (Character Trajectories), $+0.002$ (PaHaW) and $-0.021$ (DiaGraMo).
-Under the frozen backbone they are $+0.014$, $-0.014$, $-0.063$, $+0.001$, $+0.011$ and $-0.011$.
-On this single draw of the partition, the largest positive margin under the backbone in any corpus
-of this study is $+0.014$.
-
-The descriptor swap on the identical bare trace is worth $+0.154$ on the clean ParkinsonHW
-sub-cohort and $+0.265$ on Zhu, and $-0.015$ on PaHaW.
-
-Each of those margins is one draw of the confirmation partition, and the split noise of
-\cref{tab:splitnoise} is of the same order as several of them, so both quantities were re-read
-across the twenty fresh master seeds of \cref{tab:withinseeds}. Under LPQ the two transferring
+Each of those is one draw of the confirmation partition, and the split-to-split noise is of the same
+order as several of them, so the same quantity was re-read across the twenty fresh master seeds of
+\cref{tab:withinseeds}, whose half-widths run from $0.002$ to $0.046$. The two transferring
 corpora keep a margin above the declared $0.03$, $+0.072$ $[+0.028, +0.119]$ on the clean
 ParkinsonHW sub-cohort and $+0.070$ $[+0.052, +0.092]$ on Zhu, so the encoding effect under the
 texture descriptor is a property of those corpora and not of one partition. Both single draws are
@@ -69,8 +51,7 @@ $+0.032$; by the rule fixed before those seeds were read, this weakens every per
 this subsection rather than establishing a gain on that corpus.
 
 
-\input{tables/headline-restricted}
-\input{tables/within}
+\input{tables/headline}
 \input{tables/withinseeds}
 
 \subsection{The mechanism controls}
@@ -107,8 +88,10 @@ exists does not survive, and \cref{sec:discussion} does not offer a replacement.
 
 DiaGraMo elicits both kinds of task from the same children on the same display in the same session,
 which makes it the cleanest within-corpus contrast of the registered property. Over its ten
-figure-imposed slots the minimap margin is $+0.030$, and over its four shape-informative slots
-$+0.069$ (\cref{tab:diagramo}) --- the opposite order to the one the property predicts.
+figure-imposed slots the minimap margin is $-0.018$, and over its four shape-informative slots
+$-0.012$ (\cref{tab:diagramo}) --- the opposite order to the one the property predicts. Both are
+negative and they differ by $0.006$, well inside the band, so this contrast refuses the registered
+direction without supporting the reverse one.
 
 PaHaW admits the same contrast less cleanly, one figure-imposed slot against seven, and those two
 corpora are the only ones that admit it at all: the other four are of a single kind throughout. The
@@ -125,11 +108,15 @@ appears, and the failure is not one of power.
 \subsection{Split-to-split variation, measured}
 \label{sec:results-splitnoise}
 
-Twenty fresh master seeds per corpus give half-widths of the margin from $0.0021$ to $0.0556$,
-tracking the size of the smaller class rather than the corpus (\cref{tab:splitnoise}). Picking the
-arm on the split it is scored on is worth up to $+0.028$ on one corpus and nothing on five.
+Twenty fresh master seeds per corpus, over the arm each corpus's confirmation published, give
+half-widths of the margin from $0.0021$ to $0.0556$, tracking the size of the smaller class rather
+than the corpus. That is the measurement the declared margin of $0.03$ was fixed from, before any
+of the comparisons in this paper were read. Restricted to the within-descriptor margin this paper
+reports, the same twenty partitions give half-widths from $0.002$ to $0.046$
+(\cref{tab:withinseeds}); the margin is not re-derived from the narrower range, because a threshold
+re-fitted to the data it judges is no longer a threshold. Picking the arm on the split it is scored
+on is worth up to $+0.028$ on one corpus and nothing on five.
 
-\input{tables/splitnoise-restricted}
 
 \subsection{The corpus as the unit}
 \label{sec:results-corpus-layer}
@@ -151,7 +138,7 @@ between corpora, $0.0179$ between master seeds within a corpus and $0.0369$ betw
 a seed.
 
 \input{tables/across}
-\input{tables/pooled-restricted}
+\input{tables/pooled}
 
 \subsection{Reading and rendering verification}
 \label{sec:results-svc}

@@ -50,12 +50,6 @@
 \usepackage{hyperref}
 \usepackage[capitalize,noabbrev]{cleveref}
 
-% The generated tables in tables/ still carry \iffloor in their captions, because they are emitted
-% by scripts/x3_paper_tables.py for the full study. The switch is kept here, false, so those
-% captions compile and resolve to their no-floor branch. It is not a build option any more: there
-% is one document. Removing this pair is part of regenerating the tables for this paper's scope.
-\newif\iffloor
-\floorfalse
 
 % GAP markers. Each one names work that is declared and not yet done, so the draft never implies a
 % number it does not have. Every \gap must be gone before submission; grep for it.

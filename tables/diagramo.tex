@@ -2,22 +2,23 @@
 %% Every number below comes from the run that produced it. An edit here is silently overwritten
 %% the next time the generator runs, and breaks the guarantee that no number in the paper can
 %% differ from its run. To change a number, change the run or the generator.
-\begin{table*}[t]
-\caption{The contrast inside DiaGraMo: the same children, the same tablet, the same session. Ten tasks impose the target figure, four do not, and the direction was registered before the splits were drawn. It came out backwards, and the \emph{nuisance} column --- six acquisition descriptors, no handwriting in them --- shows why that outcome cannot be read as evidence about pen dynamics.}
+\begin{table}[t]
+\caption{The contrast inside DiaGraMo: the same children, the same tablet, the same session. Ten tasks impose the target figure and four do not, and the direction was registered before the splits were drawn. It came out backwards --- the tasks that impose the figure carry the smaller margin --- which is one of the two within-cohort results that refuse the registered task property. Columns are LPQ throughout, as everywhere in this paper, so each row is a margin attributable to the painted channel.}
 \label{tab:diagramo}
 \vskip 0.1in
 \begin{center}
-\begin{small}
-\begin{tabular}{lrrrrrr}
+\setlength{\tabcolsep}{2.5pt}
+\begin{footnotesize}
+\begin{tabular}{lrrr}
 \toprule
-task set & static & LPQ & ResNet18 & $\Delta$ best & floor & nuisance \\
+task set & static & minimap & $\Delta_{\mathrm{dyn}}$ \\
 \midrule
-all 14 tasks & 0.658 & 0.637 & 0.708 & $+0.050$ & 0.453 & 0.784 \\
-graphomotor (10) & 0.616 & 0.599 & 0.647 & $+0.030$ & 0.432 & 0.593 \\
-writing (4) & 0.635 & 0.623 & 0.703 & $+0.069$ & 0.424 & 0.846 \\
+all 14 tasks & 0.658 & 0.637 & $-0.021$ \\
+graphomotor (10) & 0.616 & 0.599 & $-0.018$ \\
+writing (4) & 0.635 & 0.623 & $-0.012$ \\
 \bottomrule
 \end{tabular}
-\end{small}
+\end{footnotesize}
 \end{center}
 \vskip -0.1in
-\end{table*}
+\end{table}
