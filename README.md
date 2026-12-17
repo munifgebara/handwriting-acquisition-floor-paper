@@ -157,7 +157,7 @@ correspondencia). Essa copia e um retrato: commits novos no `PDM2` nao chegam la
 
 Falta:
 
-1. **Os papeis CRediT**, rascunhados, para os coautores confirmarem.
+1. ~~Os papeis CRediT~~: definidos pelo Munif em 17/12.
 2. **A carta de apresentacao**, que precisa dizer ao editor o que mudou desde o resumo provisorio e
    citar o convite ao Angel.
 
