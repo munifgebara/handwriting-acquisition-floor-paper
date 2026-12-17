@@ -50,6 +50,35 @@ passed and did not, which is a stronger statement than the corpus-level extremit
 other way. The effect is real on two corpora; what delimits it is open, and the one candidate we
 registered has been tested twice and failed twice.
 
+\subsection{What the classifier draws from the colour}
+\label{sec:discussion-xai}
+
+Explainability for this pipeline cannot take the usual form of a saliency map. The descriptor is a
+histogram of local phase codes pooled over the whole image and the classifier is a support vector
+machine over that histogram, so there is no gradient back to a pixel and no spatial attention to
+display, and no per-image attribution is reported here. What can be explained is which property of
+the image the decision depends on, and the controls of \cref{sec:results-controls} are that kind of
+explanation: model-agnostic and perturbation-based, each removes one property of the minimap, keeps
+every other, and reads the change in the score. The circular shift keeps the ink, the colour
+histogram and every per-stroke marginal and destroys only the correspondence between position and
+painted value; the joint permutation within each stroke destroys the order of the values as well.
+
+Read that way, \cref{tab:controls} gives two explanations that disagree. On the screening partition
+of the full \textsc{ParkinsonHW} release the shift takes the minimap from $0.738$ to $0.637$, against
+$0.640$ for the static image: what the classifier used there was where along the stroke each value
+was painted. Zhu, the other corpus with a margin, shows the same pattern on its screening partition,
+$0.750$ down to $0.688$ against $0.683$. On the clean sub-cohort and the confirmation partition the
+shift keeps $0.799$ of the authentic $0.843$, against $0.757$ for the static image, and the joint
+permutation scores $0.869$: what the classifier used there survives the loss of position, so it lies
+in how much of each colour each stroke carries rather than in where the colour sits.
+
+We read neither pattern as the mechanism. The explanation of a margin is itself an estimate, carrying
+the split noise of the margin it explains, and on corpora of this size it changes with the cohort and
+the partition. That is the explainability result of this study: a perturbation explanation of an
+image encoding needs the same discipline as the effect it explains, a registered control run on the
+partition the effect is reported on, and on the one corpus where both were available it did not
+hold.
+
 \subsection{Equivalence was not available to be claimed}
 \label{sec:discussion-equivalence}
 
@@ -158,8 +187,3 @@ DINOv2, an end-to-end fine-tuning recipe and a pooled-corpus pretraining phase w
 and run under the same discipline as the experiments reported here. They ask whether the descriptor,
 rather than the corpora, is the binding constraint, which is a different question from this paper's.
 They are reported separately, and the protocol carries their registrations and their outcomes.
-
-\gap{The explainability section this paper's keyword list promises is not written. It is to state
-what the model attends to under this encoding and, given everything above, it must not be read as
-evidence that the encoding works; its claim is to be settled with the co-authors before it is
-drafted.}

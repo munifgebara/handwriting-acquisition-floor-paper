@@ -32,13 +32,13 @@
 The method consumes a trajectory, not a dataset, so the corpora admitted to this study are defined
 by what their files contain and not by what they are about.
 
-\begin{definition}[Format contract]
+\begin{Definition}[Format contract]
 \label{def:contract}
 A corpus is admissible if it releases, for every recording and every sample $i$ of that recording,
 the pen position $(x_i, y_i)$ and a timestamp $t_i$; and if it can be obtained by download, without
 a request to an author. Pressure, azimuth, altitude and a pen-up/pen-down status are optional. Each
 optional channel that is present adds encodings to the menu; each one that is absent removes them.
-\end{definition}
+\end{Definition}
 
 Everything the pipeline needs follows from \cref{def:contract}. Speed is a finite difference of $(x,
 y, t)$ and so is available wherever the contract holds. The nine encodings of the original
@@ -101,6 +101,12 @@ absent, and every other slot has one recording per participant. All nine encodin
 This is the corpus on which the encoding was reported \citep{prior2027minimaps}, so in this study it
 is not evidence but the regression control, included unchanged; a change to the pipeline that moves
 its numbers is a defect rather than an improvement.
+
+PaHaW is also the one corpus admitted outside the access clause of \cref{def:contract}: its
+providers release it under a licence agreement for research use rather than by open download
+\citep{drotar2016pahaw}. It enters for the reason just given, as the corpus the prior result comes
+from, and it is counted among the admissible corpora of \cref{tab:funnel} for that reason alone;
+every corpus that tests transfer was obtained by download.
 
 \subsubsection{ParkinsonHW: the nearest replication, inside a contaminated release}
 \label{sec:parkinsonhw}

@@ -27,21 +27,17 @@ repositorios, e `git checkout full-study-2026-12-16 -- .` traz tudo de volta.
 latexmk -pdf main-transfer.tex
 ```
 
-Em 17/12/2026 o build fecha em **25 paginas**, sem erro, sem referencia indefinida e sem caixa de
-margem estourada.
+Desde 17/12/2026 o documento usa a **classe oficial da MDPI** (`Definitions/`, template ACS
+baixado de mdpi.com), com `applsci` e `submit`: numeracao de linhas, bloco de autores e back matter
+nos comandos da revista. O build fecha em **27 paginas**, sem erro, sem referencia indefinida e sem
+caixa de margem estourada. No Overleaf, a pasta `Definitions/` precisa estar no projeto.
 
 ### Os GAPs
 
-O rascunho carrega marcadores **`\gap{...}`**, que aparecem no PDF em caixa vermelha. Cada um nomeia
-trabalho declarado e ainda nao feito, para o texto nunca sugerir um numero que nao tem. **Todo `\gap`
-tem de sumir antes da submissao**; `grep -c 'gap{' sec-*.tex` conta quantos faltam.
-
-Resta **um**, no fim de `sec-discussion.tex`: a **secao de explicabilidade**. A palavra-chave
-*explainable machine learning* esta fixada com os coautores, entao a secao se escreve; o que falta
-combinar e a afirmacao dela. A restricao e que ela nao pode contradizer o resumo, que termina em
-*"is not explained here"* porque a H26 falhou: a secao pode dizer onde na imagem a decisao se apoia,
-nao por que a codificacao funciona. Se a afirmacao pedir uma rodada nova (por exemplo, oclusao sobre
-LPQ + SVM nas duas bases com margem), ela e registrada como adendo antes de rodar, como as outras.
+O rascunho pode carregar marcadores **`\gap{...}`**, que aparecem no PDF em caixa vermelha e nomeiam
+trabalho declarado e ainda nao feito. **Desde 17/12/2026 nao resta nenhum**; `grep -c 'gap{' sec-*.tex`
+confere. O ultimo era a secao de explicabilidade, escrita em 17/12 (`sec:discussion-xai`) a partir
+dos controles de perturbacao que ja tinham rodado, sem rodada nova.
 
 Fecharam-se em 16/12: os controles de mecanismo na sub-coorte limpa e em particoes de confirmacao
 (adendo O --- **H26 falhou**, e com ela a explicacao do efeito); a releitura de equivalencia pelo
@@ -148,33 +144,23 @@ reconciliacao e na mao -- na pratica, convem regenerar e dar push **antes** de u
 no Overleaf, nao durante. Se o conflito cair num arquivo de `tables/`, a versao certa e sempre a
 que veio do gerador.
 
-## O que falta decidir antes da submissao (30/12/2026)
+## O que falta antes da submissao (30/12/2026)
 
-Alem do `\gap` da explicabilidade, ha decisoes que so os autores podem tomar:
+Resolvido em 17/12/2026: autoria e ordem (Munif, Jamily, Igor, Andre, Yandre, Angel; os alunos a
+frente, o orientador principal por ultimo); financiamento com a redacao do VISAPP 2027; etica para
+analise secundaria; rota de acesso de cada base na *Data Availability Statement*; o PaHaW declarado
+como a unica base admitida fora da clausula de acesso, e a diferenca entre o +0,031 publicado e o
++0,002 daqui explicada nos Resultados; resumo em 195 palavras; e o codigo e os protocolos publicados
+em **https://github.com/munifgebara/pen-dynamics-transfer**, uma copia filtrada do `PDM2` (sem
+`docs/`, sem correspondencia, sem material de editora, e-mail dos commits trocado para o de
+correspondencia). Essa copia e um retrato: commits novos no `PDM2` nao chegam la sozinhos.
 
-1. **Autoria e ordem.** Vieram do camera-ready do VISAPP 2027 e estao marcadas no
-   `main-transfer.tex` com `[AUTHOR VERIFICATION REQUIRED]`.
-2. **Back matter.** No `sec-backmatter.tex` restam tres marcadores: os papeis CRediT, a redacao de
-   etica para analise secundaria de bases publicas e a rota de acesso de cada coorte. Junto ao
-   financiamento ha uma nota: agencias espanholas costumam exigir formula propria de agradecimento,
-   que pode incluir o identificador `MICIU/AEI/10.13039/501100011033` --- vale conferir com a AEI.
-   Os dois numeros de financiamento ja estao preenchidos (PDSE `88881.266133/2026-01`, projeto
-   `PID2025-169751OB-I00`).
-3. **Onde ficam o codigo e o pre-registro.** A *Data Availability Statement* aponta para **este**
-   repositorio, que e privado e so tem o LaTeX. O codigo e os protocolos estao no `PDM2`, que nao
-   tem remoto. O argumento de pre-registro e a ordem dos commits, e a MDPI pede o link do plano
-   pre-registrado no manuscrito: e preciso publicar o `PDM2` (sem `data/` nem `runs/`) ou um
-   snapshot dele, e trocar a URL.
-4. **O PaHaW e o criterio de inclusao.** A definicao exige base baixavel *"without a request to an
-   author"*, e o texto diz que essa rota e incompativel com o estudo; o PaHaW e obtido por pedido.
-   Ou o texto o declara admitido como controle de regressao, fora do criterio, ou a definicao muda.
-5. **O escopo diante do editor**, descrita acima: a carta precisa dizer o que mudou desde o resumo
-   provisorio.
+Falta:
 
-E dois pontos de leitura, sem rodada nova: o resumo tem **213 palavras** e a MDPI pede cerca de 200
-(a frase de explicabilidade vai aumenta-lo); e a introducao cita o resultado publicado no PaHaW
-(0,645 contra 0,614), enquanto as tabelas daqui dao +0,002 nessa base numa particao e -0,006 em vinte
-sementes, sem uma frase que concilie os dois.
+1. **Os papeis CRediT**, rascunhados, para os coautores confirmarem.
+2. **A carta de apresentacao**, que precisa dizer ao editor o que mudou desde o resumo provisorio e
+   citar o convite ao Angel.
+
 
 ## Antes de tornar publico
 
@@ -186,5 +172,5 @@ E nao basta apaga-la num commit novo: ela entrou em `a25682b` e esta no historic
 modo que num repositorio publico o blob continuaria acessivel pelo SHA. Abrir *este* repositorio
 exigiria reescrever o historico e dar force-push --- e aqui o historico e o registro datado que
 sustenta o pre-registro dos adendos. O caminho sem perda e um espelho publico separado, sem a
-figura, deixando este privado e sincronizado com o Overleaf. E por isso que a URL da *Data
-Availability Statement* nao pode continuar apontando para ca (item 3 acima).
+figura, deixando este privado e sincronizado com o Overleaf. E por isso que a *Data Availability
+Statement* aponta para `pen-dynamics-transfer`, e nao para ca.

@@ -48,6 +48,6 @@ occurred, which is what the controls of \cref{sec:results-controls} test directl
 Quantisation (LPQ) \citep{ojansivu2008lpq} on each channel ($64 \times 64$, $5\times 5$ window,
 $256$ bins per channel, $768$ dimensions, square-root transformed) and classified by a support
 vector machine. A frozen ImageNet ResNet18 \citep{he2016resnet} with an $\ell_2$-regularised
-logistic head is the second descriptor over the identical images, which separates the encoding's
-contribution from the descriptor's.
+logistic head was run as a second descriptor over the identical images; it answers a different
+question from this paper's and is reported separately.
 

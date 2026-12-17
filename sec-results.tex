@@ -50,6 +50,18 @@ Drot\'ar--Dobe\v{s}, which the single draw placed among the nulls at $+0.010$, h
 $+0.032$; by the rule fixed before those seeds were read, this weakens every per-corpus margin in
 this subsection rather than establishing a gain on that corpus.
 
+%% PaHaW over T2-T4: runs/pahaw/v2_control_t234{,_confirm}/summary.csv and contrasts.csv.
+PaHaW needs a word, because it is the corpus the prior result comes from and its margin here is
+$+0.002$. The prior study reported its endpoint over a three-task subset fixed in earlier work, the
+cursive letter, the bigram and the trigram (T2--T4) \citep{prior2027minimaps}; this study uses every
+slot of every corpus, PaHaW's eight included, because a subset chosen on one corpus is not blind
+(\cref{sec:statistics}). Restricted to T2--T4, the same pipeline gives a margin of $+0.018$ on the
+screening splits and $+0.039$ on the confirmation splits, $0.641$ against $0.603$, on either side of
+the published $+0.031$ ($0.645$ against $0.614$). Over the full battery, which adds the spiral, the
+three words and the sentence, the margin is $+0.002$, and $-0.006$ over twenty fresh partitions. The
+published result is reproduced where it was measured, and it does not extend to the rest of its own
+battery.
+
 
 \input{tables/headline}
 \input{tables/withinseeds}
@@ -78,7 +90,8 @@ that would. What can be said is narrower and worse for the explanation: on the c
 partition where this paper reports a margin of $+0.086$, that margin survives the destruction of the
 very correspondence the encoding is built to record. The margin itself is unaffected by this --- it
 is measured in the authentic arm, and \cref{tab:headline} reports it --- but the account of why it
-exists does not survive, and \cref{sec:discussion} does not offer a replacement.
+exists does not survive. \Cref{sec:discussion-xai} reads the same controls as an explanation of
+what the classifier uses, and it does not offer a replacement mechanism either.
 
 
 \input{tables/controls}
