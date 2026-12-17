@@ -112,10 +112,10 @@ ax.text(5,137.6,u"and a variance decomposition over corpus, master seed and repe
 # ---------------- 8. gaps ----------------
 ax.add_patch(FancyBboxPatch((2.5,139.3),W-5,8.4,boxstyle="round,pad=0,rounding_size=0.9",
                             fc=RED,ec=REDE,lw=0.8,zorder=2))
-ax.text(4.5,141.5,"Open before submission",fontsize=5.8,color=REDT,weight="bold",va="center",zorder=3)
-ax.text(4.5,143.8,u"Re-run the controls on the clean ParkinsonHW sub-cohort and on confirmation splits  \u00b7  bootstrap equivalence re-analysis (addendum N)",
+ax.text(4.5,141.5,"Open before submission (17 Dec 2026)",fontsize=5.8,color=REDT,weight="bold",va="center",zorder=3)
+ax.text(4.5,143.8,u"Explainability section: the one \\gap left; its claim is to be agreed with the co-authors, and it cannot contradict \u201cnot explained here\u201d",
         fontsize=5.2,color=REDT,va="center",zorder=3)
-ax.text(4.5,146.0,u"Per-corpus equivalence outcomes  \u00b7  sample-size column in the generator  \u00b7  within-corpus task test  \u00b7  explainability section",
+ax.text(4.5,146.0,u"Authors only: authorship and order  \u00b7  CRediT  \u00b7  ethics wording  \u00b7  access route of each corpus  \u00b7  public home for the code and the protocol",
         fontsize=5.2,color=REDT,va="center",zorder=3)
 
 out="C:/Users/munif/doutorado/handwriting-acquisition-floor-paper/figures/method-flow"
