@@ -87,19 +87,20 @@ Campo Mour\~ao 87301-899, PR, Brazil; igor@utfpr.edu.br}
 \corres{Correspondence: munif@munif.com.br}
 
 %=================================================================
-\abstract{A recurring recipe turns a sampled pen trajectory into an image: the path is drawn as ink
-and a per-sample signal, such as speed or pressure, is painted along it as colour. A single-corpus
-study reported a gain for this encoding in Parkinsonian handwriting. On six corpora of the same
-data format we ask whether the encoding improves on the static image under the same descriptor, and
-how near it comes to handcrafted kinematic and pressure features. Seven of twenty-seven screened corpora qualify, and one frozen pipeline runs them, with
-every decision registered before any metric. Over twenty fresh partitions the encoding adds $+0.072$
-and $+0.070$ participant macro F1 on two corpora and at most $+0.032$ on the other four; pooled,
-$+0.017$ ($95\,\%$ interval $[-0.029, +0.063]$, $I^2 = 65\,\%$). Against a registered equivalence
-margin of $0.03$ it is superior on one corpus, equivalent on one and inconclusive on four, and never
-better than handcrafted features. A perturbation-based explanation, displacing the
-painted values along each stroke, removes the gain on a screening partition but not on the
-sub-cohort reported here, so what the classifier uses is not stable across
-partitions. The encoding transfers narrowly, and its gain remains unexplained.}
+\abstract{A widely used procedure transforms a sampled pen trajectory into an image: the pen
+trajectory is drawn as a stroke, with colour encoding a dynamic feature, such as speed or pressure,
+along its length. A single-corpus study reported a gain for this encoding in Parkinsonian
+handwriting. On six corpora of the same format (PaHaW, ParkinsonHW, Zhu et al., DiaGraMo,
+Drot\'ar--Dobe\v{s} and Character Trajectories) we ask whether the encoding improves on the static
+image under the same descriptor, and how near it comes to handcrafted kinematic and pressure
+features. One frozen pipeline runs all, with every per-corpus decision registered before any
+metric. Over twenty fresh partitions the encoding adds $+0.072$ participant macro F1 on ParkinsonHW,
+$+0.070$ on Zhu et al.\ and at most $+0.032$ elsewhere; pooled, $+0.017$ ($95\,\%$ interval
+$[-0.029, +0.063]$, $I^2 = 65\,\%$). Against an equivalence margin of $0.03$ it is superior on one
+corpus, equivalent on one and inconclusive on four, and never better than handcrafted features. A
+perturbation-based explanation, displacing the painted values along each stroke, removes the gain on
+a screening partition but not on the clean sub-cohort, so what the classifier uses is not
+stable across partitions. The encoding transfers narrowly, and its gain remains unexplained.}
 
 \keyword{Parkinson's disease; heterogeneous handwriting corpora; equivalence and significance
 statistical testing; nested cross-validation; explainable machine learning}

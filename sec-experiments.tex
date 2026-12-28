@@ -12,39 +12,43 @@
 \subsection{The experiments}
 \label{sec:experiments}
 
-The experiments run in the order below, each fixed in a protocol document before it ran. Four are
-the per-corpus chain the prior study defined; the rest were added as the study's own results forced
-questions it could not answer, and each of those carries a dated addendum that declares its
-hypotheses with their direction before the run. One of them, M1, fits nothing: it re-analyses
-prediction files the earlier experiments archived.
+The experiments run in the order below, each fixed in a protocol document before it ran. The first
+four are the per-corpus chain the prior study defined; the rest were added as the study's own results
+forced questions it could not answer, and each of those carries a dated addendum that declares its
+hypotheses with their direction before the run.
 
-\paragraph{E1, the encoding sweep.} Every encoding the corpus admits, under both geometries, on the
+The chain opens with a sweep of every encoding the corpus admits, under both geometries, on the
 screening splits. Its purpose is to establish that the renderers read the corpus correctly and to
 produce the per-task and per-participant predictions the later steps reuse. No claim is made from
 it.
 
-\paragraph{E2, selection inside training.} The encoding is chosen inside each outer training set by
+The encoding is then selected inside training: it is chosen inside each outer training set by
 inner-fold score, never on test scores and never on the corpus as a whole. What reaches the later
 steps is therefore one arm per outer fold, which is what a practitioner would have.
 
-\paragraph{E3, the competitive comparison.} Three pipelines on the same splits: the bare trace with
+The competitive comparison follows, with three pipelines on the same splits: the bare trace with
 LPQ, the selected minimap with LPQ, and a kinematic and pressure feature vector of $83$ features. A
 fourth arm, a frozen ImageNet ResNet18 over the identical images, ran in the same step; it is a
 second descriptor rather than a second encoding, it is out of scope for the question this paper
 asks, and it is reported in separate work.
 
-\paragraph{E4, confirmation.} The whole of E2 and E3 repeated on a disjoint master seed
-(20261219) that no screening step ever touched. Every number this paper reports as a result comes
-from this stage; E1--E3 exist to choose arms, not to support claims.
+The chain closes with a confirmation stage, in which the selection and the comparison are repeated
+whole on a disjoint master seed (20261219) that no screening step ever touched. The verdicts of this
+paper are read from this stage; the earlier steps exist to choose arms, not to support claims.
+Although the confirmation stage uses an independent random seed, within each corpus it is run on the
+same participants. Its results should therefore be interpreted as an internal validation within each
+corpus rather than as evidence of generalization to an independent dataset; what bears on changes of
+acquisition device, sampling conditions, writing task and population is the comparison across the six
+corpora.
 
-\paragraph{C1 and C2, the mechanism controls.} The circular shift along each stroke and the joint
-permutation within each stroke, rendered and described identically to the real arm. They ask whether
-a gain depends on \emph{where} the painted value sits. Both preserve the ink, the colour histogram
-and every per-stroke marginal exactly, so a shifted channel is a varying channel with the same
-statistics as the real one, and the only thing destroyed is the correspondence between position
-along the stroke and the value painted there.
+Two mechanism controls ask whether a gain depends on \emph{where} the painted value sits: a circular
+shift along each stroke and a joint permutation within each stroke, rendered and described
+identically to the real arm. Both preserve the ink, the colour histogram and every per-stroke
+marginal exactly, so a shifted channel is a varying channel with the same statistics as the real
+one, and the only thing destroyed is the correspondence between position along the stroke and the
+value painted there.
 
-\paragraph{O1, the controls where the result is reported.} C1 and C2 first ran on the screening
+Those controls were then repeated where the result is reported. They first ran on the screening
 partition and, on \textsc{ParkinsonHW}, on the full release rather than the clean sub-cohort every
 other number here comes from. Since they are this paper's only mechanism evidence, the same four
 arms were re-run once on that sub-cohort and on the confirmation splits, with the rendering, the
@@ -52,37 +56,37 @@ features, the selection rule and the tuning folds untouched. H26 and the three w
 were registered as addendum~O before the run. It failed in the third of them
 (\cref{sec:results-controls}), and the stop rule registered with it forbids a further run.
 
-\paragraph{F1, the baseline this paper measures against.} The same confirmation splits with the
-selected minimap scored against \emph{the static image under the same descriptor}, which is what
-isolates a change of encoding from a change of descriptor. This experiment was added after the
-competitive comparison showed that the headline margin of the prior study spanned two descriptors at
-once, and in this paper it defines the first estimand rather than supplementing it.
+The baseline this paper measures against is \emph{the static image under the same descriptor},
+scored on the same confirmation splits as the selected minimap, which is what isolates a change of
+encoding from a change of descriptor. This experiment was added after the competitive comparison
+showed that the headline margin of the prior study spanned two descriptors at once, and in this paper
+it defines the first estimand rather than supplementing it.
 
-\paragraph{G1, the split noise, measured.} Twenty fresh master seeds per corpus, to replace the
-inherited $\pm 0.03$ band with a measurement, and to price what picking an arm on the split it is
+The split noise is measured rather than assumed, on twenty fresh master seeds per corpus, to replace
+the inherited $\pm 0.03$ band with a measurement and to price what picking an arm on the split it is
 scored on is worth.
 
-\paragraph{M1, the corpus-level layer.} The six within-descriptor margins treated as one dataset of
-six estimates with their own variances: pooled effect, heterogeneity, the binary corpus property as
-a moderator, the six contrasts as one multiplicity family, and the minimum detectable effect of each
-corpus.
+A corpus-level layer, which fits nothing and re-analyses the archived predictions, treats the six
+within-descriptor margins as one dataset of six estimates with their own variances: pooled effect,
+heterogeneity, the binary corpus property as a moderator, the six contrasts as one multiplicity
+family, and the minimum detectable effect of each corpus.
 
-\paragraph{N1, the handcrafted contrast read as equivalence.} The stored contrast between the
-selected minimap and the $83$-feature vector, on the confirmation splits, read against the measured
-margin with the four declared outcomes instead of against a null hypothesis. The contrast itself
-belongs to the declared family of E4; what addendum~N adds is the equivalence procedure applied to
-it, declared on 16 December 2026 under the stated limitation that the point estimates had already
+The handcrafted contrast is read as equivalence. The stored contrast between the selected minimap and
+the $83$-feature vector, on the confirmation splits, is read against the measured margin with the
+four declared outcomes instead of against a null hypothesis. The contrast itself belongs to the
+declared family of the confirmation stage; what addendum~N adds is the equivalence procedure applied
+to it, declared on 16 December 2026 under the stated limitation that the point estimates had already
 been seen.
 
-\paragraph{P1, the same reading for the within-descriptor margin.} Addendum~N covers the
-handcrafted contrast only, and the full study's equivalence verdicts were assigned per task slot,
-over a family this paper no longer carries; a verdict computed on a slot does not transfer to a
-corpus. Addendum~P1 declares the same procedure for the first estimand at corpus level, with the
-expected outcome stated so that it could be wrong. Both readings re-slice archived predictions ---
-nothing is re-fitted, and the $90\,\%$ percentile pair is the only quantity that is new, taken on
-the same resampler and the same seed as the stored $95\,\%$ intervals.
+The within-descriptor margin receives the same reading. Addendum~N covers the handcrafted contrast
+only, and the full study's equivalence verdicts were assigned per task slot, over a family this paper
+no longer carries; a verdict computed on a slot does not transfer to a corpus. Addendum~P1 declares
+the same procedure for the first estimand at corpus level, with the expected outcome stated so that
+it could be wrong. Both readings re-slice archived predictions: nothing is re-fitted, and the
+$90\,\%$ percentile pair is the only quantity that is new, taken on the same resampler and the same
+seed as the stored $95\,\%$ intervals.
 
-\paragraph{What was deliberately not run.} No per-slot selection of the encoding, because selecting
+Some analyses were deliberately not run: no per-slot selection of the encoding, because selecting
 inside a slot would widen the family and change the estimand; no re-tuning of any hyperparameter grid
 per corpus; and no segmentation of the one corpus whose recordings carry no task boundaries, since
 a segmentation tuned after seeing a score would compromise every other number here.

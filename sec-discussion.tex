@@ -1,9 +1,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Discussion, limitations and future work. Written 28 November 2026.
-%%
-%% The sample-size figures of sec:future come from runs/task_level/per_slot.csv:
-%% n_required = n_units * (mde80 / 0.03)^2, the usual inverse-square scaling of a standard error.
-%% Median over the twenty-seven clinical slots is 480, range 256 to 1,187.
+%% Discussion and limitations. Written 28 November 2026; future work moved to the Conclusions on
+%% 28 December 2026.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Discussion}
@@ -35,8 +32,8 @@ What the two corpora carrying the gain have in common is not established, and th
 claim it. The obvious candidate is that both prescribe the figure, and we registered exactly that
 property before measuring it. At corpus level it carries a coefficient of $+0.098$ and leaves
 $0.009$ of the $0.031$ heterogeneity, but its observed assignment is the most extreme of the fifteen
-available and its exact $p$ of $0.067$ is the smallest value that enumeration can return, so the
-test is suggestive and arithmetically incapable of being more. Worse for the candidate, the one
+available and its exact $p$ of $0.067$ is the smallest value that enumeration can return, so the test does not allow the property to be confirmed at the usual level of $0.05$, and it does not
+show it to be false either. Worse for the candidate, the one
 corpus that elicits both kinds of task from the same children in the same session separates them in
 the opposite direction: on DiaGraMo the figure-imposed slots carry $-0.018$ and the
 shape-informative slots $-0.012$, a difference of $0.006$ that refuses the registered direction
@@ -47,8 +44,8 @@ both kinds of task, PaHaW and DiaGraMo, and the registered contrast re-labels in
 $8{,}008$ assignments enumerated exactly, so it could have reached $p = 0.00012$. It returns
 $p = 0.391$ with the coefficient pointing the wrong way. That is a test the property could have
 passed and did not, which is a stronger statement than the corpus-level extremity and points the
-other way. The effect is real on two corpora; what delimits it is open, and the one candidate we
-registered has been tested twice and failed twice.
+other way. The effect is real on two corpora; what delimits it is open, and the one candidate we registered has been
+tested twice and confirmed neither time.
 
 \subsection{What the classifier draws from the colour}
 \label{sec:discussion-xai}
@@ -85,10 +82,10 @@ hold.
 We set out to test whether the encoded image is \emph{as good as} the features a specialist would
 hand-build for the problem, and the answer is that these corpora mostly cannot say. The point
 estimates of the handcrafted contrast are small and never favour the encoding. Its minimum
-detectable effect, per corpus, lies between $0.108$ and $0.144$ on the clinical corpora, against a
+detectable effect lies between $0.108$ and $0.144$ on four of the five clinical corpora, against a
 margin of $0.03$: four to five times the quantity the test is asked to resolve. A corpus in that
-position cannot return \emph{equivalent} whatever the representations do, and it cannot return
-\emph{inferior} either, and that is precisely what happened: all four come back
+position cannot return \emph{equivalent} whatever the representations do, and it can return \emph{inferior} only
+for a deficit several times the margin. That is what happened: all four come back
 \emph{inconclusive}.
 
 We report this as a limit of the instruments and not as a null finding, because the distinction is
@@ -134,7 +131,8 @@ kinds of task from the same participants in the same session, so the within-corp
 property is a single corpus's.
 
 The Drot\'ar--Dobe\v{s} recordings carry no task boundaries, so the second dysgraphia cohort admits
-no within-corpus task contrast at all. Character Trajectories has a single writer, so its units are
+no within-corpus task contrast at all; locating those boundaries needs a study of its own, with the
+segmentation fixed before any score is computed. Character Trajectories has a single writer, so its units are
 recordings and it supports no participant-level claim; it is the only corpus here precise enough to
 resolve the margin, and it is the least clinical. PaHaW's task subset was chosen in earlier work, so
 it is not blind; the primary and the PaHaW-free analyses agree, which is why the verdicts stand. And
@@ -151,39 +149,3 @@ separate work; the protocol records both the registrations and the decision to s
 Finally, the screening of \cref{sec:screening} is a limitation as much as a method. Nineteen of
 twenty-seven candidate corpora could not be obtained by download, and the eight that could are not a
 random sample of handwriting research; they are the corpora whose authors chose open deposition.
-
-\subsection{Future work}
-\label{sec:future}
-
-\paragraph{Corpora sized for the question.} The most useful number in this paper is a design number.
-Each corpus here could have detected, at $80\,\%$ power, a margin between $0.006$ and $0.127$, and
-five of the six are above the $0.03$ the question turns on. Scaling the standard error by the usual
-inverse square root, resolving $0.03$ would require each clinical corpus to grow several times over,
-against the $273$ participants of the largest one available to us. Until collections of that size
-exist, work in this area can report effects and should not report equivalence, and a study that
-wants to compare two representations on one clinical task needs to say in advance what effect it
-could see.
-
-The figures are in the last column of \cref{tab:equivalence}, and they are the reason this
-recommendation is not rhetorical: resolving the margin would take $908$ participants on
-\textsc{ParkinsonHW}, $765$ on Zhu, $447$ on DiaGraMo and $365$ on Drot\'ar--Dobe\v{s}. No corpus
-in this literature is within reach of that by recruitment into an existing protocol.
-
-\paragraph{A corpus built for the contrast.} The scarce resource in this design is a corpus that
-elicits both kinds of task from the same participants on the same device in the same session. There
-is one here. A prospective collection that administers a balanced battery, with the same
-participants and half imposed figures against half free content, would test the task property with
-the confound held fixed by construction rather than by a fixed effect, and it is the one experiment
-that could settle the question \cref{sec:stats-moderator} leaves open.
-
-\paragraph{Task boundaries in the unsegmented corpus.} Locating the elicited tasks inside the
-Drot\'ar--Dobe\v{s} recordings would give a second corpus able to contrast the two task regimes
-inside itself. It must be done as its own study, with the segmentation fixed before any score is
-computed, because a segmentation tuned against a metric would compromise every number that depends
-on it.
-
-\paragraph{Where the descriptor question goes.} A frozen ImageNet backbone, a self-supervised
-DINOv2, an end-to-end fine-tuning recipe and a pooled-corpus pretraining phase were all registered
-and run under the same discipline as the experiments reported here. They ask whether the descriptor,
-rather than the corpora, is the binding constraint, which is a different question from this paper's.
-They are reported separately, and the protocol carries their registrations and their outcomes.

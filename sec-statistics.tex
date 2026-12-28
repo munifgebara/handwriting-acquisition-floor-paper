@@ -13,8 +13,8 @@
 \label{sec:statistics}
 
 The numbers of \cref{sec:results} are judged here, against thresholds that were written down before
-those numbers existed. We give the plan first in each subsection and then apply it, because for
-this study the order matters: the plan is version-controlled and dated, and the only reason its
+those numbers existed. Each subsection states what was registered and then what it returned, because
+for this study the order matters: the plan is version-controlled and dated, and the only reason its
 verdicts can be taken at face value is that it could not have been written after the fact.
 
 \subsection{How the plan was registered}
@@ -57,7 +57,7 @@ prediction files reproduces the archived value in all twelve corpus-by-descripto
 \subsection{Equivalence, instead of a null result}
 \label{sec:stats-equivalence}
 
-\paragraph{The plan.} A margin that lands inside an interval containing zero is not evidence of
+The registered procedure starts from what a null result cannot say. A margin that lands inside an interval containing zero is not evidence of
 equivalence; it is also what too few participants look like. We therefore declared a margin
 $\delta = 0.03$ macro F1 and two one-sided tests at $\alpha = 0.05$, which read the $90\,\%$
 interval of the quantity under test \citep{schuirmann1987,lakens2018equivalence}. Each corpus
@@ -71,21 +71,21 @@ mean ``within split noise'', and \cref{sec:results-splitnoise} measures the half
 it. One value is used for every corpus, because a margin taken from each corpus's own noise would
 make the threshold depend on the data it judges.
 
-\paragraph{The two estimands it is applied to.} The first is the within-descriptor margin, the
+The procedure is applied to two estimands. The first is the within-descriptor margin, the
 selected minimap minus the static image under the same descriptor on the same folds. The second is
 the handcrafted contrast, the selected minimap minus the $83$-feature kinematic and pressure vector.
 The first asks whether the encoding improves on the image it is built from; the second asks how near
 it comes to features designed for the problem. Only the second is a question equivalence was invented
 for, and it is the reason this paper reports an equivalence procedure at all.
 
-\paragraph{Applied.} \Cref{tab:equivalence} assigns the four outcomes once, for both estimands,
-over the six corpora. Against the static image the encoding is \emph{superior} on Zhu, $+0.109$ with
+Applied to the six corpora, the procedure gives \cref{tab:equivalence}, which assigns the four
+outcomes once, for both estimands. Against the static image the encoding is \emph{superior} on Zhu, $+0.109$ with
 a $90\,\%$ interval of $[+0.047, +0.175]$; \emph{equivalent} on Character Trajectories, $+0.008$
-with $[+0.005, +0.011]$; and \emph{inconclusive} on the remaining four, \textsc{ParkinsonHW}
+with $[+0.004, +0.011]$; and \emph{inconclusive} on the remaining four, \textsc{ParkinsonHW}
 included, whose $+0.086$ carries an interval of $[+0.012, +0.160]$ that spans the margin. Against the
 handcrafted vector it is \emph{inferior} on DiaGraMo, $-0.079$ with $[-0.124, -0.034]$;
 \emph{equivalent} on Character Trajectories, $-0.009$ with $[-0.014, -0.004]$; and
-\emph{inconclusive} on the other four, Zhu the nearest miss, its upper bound of $-0.027$ clearing
+\emph{inconclusive} on the other four, Zhu the nearest miss, its upper bound of $-0.027$ missing
 $-\delta$ by $0.003$.
 
 Two readings follow, and only the second is about the representations. Where the verdict is
@@ -110,7 +110,7 @@ computed from.
 \subsection{Pooling six corpora}
 \label{sec:stats-pooling}
 
-\paragraph{The plan.} The six within-descriptor margins are treated as one dataset of six estimates
+For pooling, the six within-descriptor margins are treated as one dataset of six estimates
 with their own standard errors, under a random-effects model fitted by restricted maximum
 likelihood. Reported with the pooled estimate: its $95\,\%$ interval, the between-corpus standard
 deviation $\hat\tau$, the share of variance $I^2$ that is between corpora rather than within them,
@@ -119,7 +119,7 @@ produce. The pooled estimate is read against the same margin of $0.03$ as every 
 H10 required $I^2$ to exceed $50\,\%$, that is, the corpora to disagree by more than their own
 standard errors explain.
 
-\paragraph{Applied.} The margins pool to $+0.017$, interval $[-0.029, +0.063]$, $\hat\tau = 0.031$,
+Under that model the margins pool to $+0.017$, interval $[-0.029, +0.063]$, $\hat\tau = 0.031$,
 $I^2 = 65\,\%$, prediction interval $[-0.078, +0.113]$. H10 holds. The pooled estimate is inside the
 margin and its interval spans it in both directions, so the pooled reading is inconclusive by the
 same rule the per-corpus readings use, and the prediction interval says a seventh corpus could
@@ -137,19 +137,20 @@ reason this study reports twenty seeds instead of one.
 %% o alias mantem um gerador so.
 \label{sec:when}
 
-\paragraph{The plan.} Whether the task fixes the figure was registered as the candidate explanation
+Whether the task fixes the figure was registered as the candidate explanation
 of which corpora transfer, before any margin was read. The corpus-level test of it is bounded by
 arithmetic: with six corpora and two on one side, the exact permutation cannot return a $p$ below
 $1/15 = 0.067$, which addendum~H stated in advance and never called significance. H12 required the
 observed assignment to be the most extreme of the fifteen, which is the strongest statement the
 enumeration permits.
 
-\paragraph{Applied.} The property carries a coefficient of $+0.098$ and leaves $0.009$ of the
+On the six corpora, the property carries a coefficient of $+0.098$ and leaves $0.009$ of the
 $0.031$ between-corpus heterogeneity. Its observed assignment is the most extreme available, exact
 $p = 0.067$. H12 holds in the only sense it could, and the result is reported as an extremity rather
-than as significance.
+than as significance: it does not allow the property to be confirmed at the usual level of $0.05$,
+and it does not show it to be false.
 
-\paragraph{The one corpus that can test it inside itself.} DiaGraMo elicits both kinds of task from
+One corpus can test the property cleanly inside itself. DiaGraMo elicits both kinds of task from
 the same children, on the same display, in the same session, so its two task sets differ in the
 property and in nothing else that a corpus-level contrast confounds. H1 and H2 required the
 figure-imposed side to carry the larger margin. It does not: under the descriptor this paper
@@ -157,8 +158,7 @@ reports, the figure-imposed slots carry $-0.018$ and the shape-informative slots
 registrations fail with the sign reversed, on a difference of $0.006$ that is far inside the band,
 so what they refuse is the declared direction and not the magnitude.
 
-\paragraph{Every corpus that admits the contrast, which is two.} Checked before the test was read:
-only PaHaW, one figure-imposed slot against seven, and DiaGraMo, ten against four, contain both kinds
+Two corpora admit the contrast at all, which was checked before the test was read: only PaHaW, one figure-imposed slot against seven, and DiaGraMo, ten against four, contain both kinds
 of task; the other four corpora are of a single kind throughout, so no re-labelling inside them is
 possible. The registered test is therefore a within-corpus contrast estimated from two corpora, with
 corpus fixed effects and re-labelling confined inside each. Its units are the task slots of those two
@@ -174,34 +174,35 @@ its null, holds.
 \subsection{Multiplicity}
 \label{sec:stats-multiplicity}
 
-\paragraph{The plan.} Holm correction \citep{holm1979} within families declared in the protocol. The
+Multiplicity is controlled by Holm correction \citep{holm1979} within families declared in the
+protocol. The
 six per-corpus contrasts of one estimand are one such family and are corrected as one: the family
 this study actually ran, rather than one family per corpus. The two estimands are separate families,
 because they answer separate questions and were declared separately. Equivalence outcomes are read
 from intervals rather than from corrected $p$ values, so they are reported per corpus and uncorrected
 by construction, and this paper says so wherever it reports one.
 
-\paragraph{Applied.} Of the six within-descriptor contrasts, the two that carry the margin are the
+Of the six within-descriptor contrasts, the two that carry the margin are the
 clean ParkinsonHW sub-cohort and Zhu, at $+0.086$ and $+0.109$ on the confirmation draw and $+0.072$
 and $+0.070$ as means over twenty partitions.
 
-\paragraph{Applied.} The adjusted values are generated into \cref{tab:equivalence}, Holm inside
+The adjusted values are generated into \cref{tab:equivalence}, Holm inside
 each estimand over the six corpora, and the figures the full study reported over its thirty-slot
 family are not reused: an adjustment is a property of the family it was computed in. Two corpora
 survive in each estimand. For the within-descriptor margin, Character Trajectories at $0.0006$ and
-Zhu at $0.031$; for the handcrafted contrast, DiaGraMo and Character Trajectories, both at $0.023$.
+Zhu at $0.030$; for the handcrafted contrast, DiaGraMo and Character Trajectories, both at $0.023$.
 Every other corpus returns $1.000$ or near it. The equivalence outcomes are read from intervals and
 are left uncorrected, which is what the protocol declared and what is printed.
 
 \subsection{Power, reported with every null}
 \label{sec:stats-power}
 
-\paragraph{The plan.} For every unit we report MDE$_{80}$, the margin it could have detected at
+For every unit we report MDE$_{80}$, the margin it could have detected at
 $80\,\%$ power and two-sided $5\,\%$ given its own standard error. A null above a unit's MDE$_{80}$
 is an absence of evidence; a null below it is evidence of absence. Without that column the two
 cannot be told apart, and this study has published both kinds.
 
-\paragraph{Applied.} Each corpus could have detected, at $80\,\%$ power, a margin of $0.127$
+Measured this way, each corpus could have detected, at $80\,\%$ power, a margin of $0.127$
 (ParkinsonHW, clean), $0.109$ (Zhu), $0.066$ (PaHaW), $0.052$ (Drot\'ar--Dobe\v{s}), $0.038$
 (DiaGraMo) and $0.006$ (Character Trajectories). Five of the six are above the equivalence margin of
 $0.03$, and five of the six are above the pooled estimate of $+0.017$; only Character Trajectories,
@@ -209,15 +210,14 @@ with $853$ recordings of one writer, is below either. The clinical corpora in th
 sizes they are released in, are not instruments that can resolve effects of the size this recipe
 produces, and that is a property of the corpora rather than of the encoding.
 
-\paragraph{What it would take.} Under the usual scaling of the standard error with the square root of
+The same quantity says what resolving the margin would take. Under the usual scaling of the standard error with the square root of
 the unit count, resolving $\delta = 0.03$ at $80\,\%$ power would require each corpus to grow to
 $n\,(\mathrm{MDE}_{80}/\delta)^2$ participants. This is the quantity we would most like the next
 study in this line to design against.
 
-The last column of \cref{tab:equivalence} is that quantity, emitted by the generator rather than
-computed in prose: $908$ participants for \textsc{ParkinsonHW}, $765$ for Zhu, $447$ for DiaGraMo,
-$365$ for Drot\'ar--Dobe\v{s}, $368$ for PaHaW and $30$ for Character Trajectories. Four clinical
-corpora would each have to become larger than every corpus in this study put together. The column is
+For the comparison with the static image, the last column of \cref{tab:equivalence} gives $908$ participants for \textsc{ParkinsonHW}, $765$ for Zhu, $447$ for DiaGraMo,
+$365$ for Drot\'ar--Dobe\v{s}, $368$ for PaHaW and $30$ for Character Trajectories. Every clinical corpus would have to grow
+beyond the $273$ participants of the largest one available here. The column is
 an extrapolation from a single estimated standard error and not a simulation, so it should be read
 as an order of magnitude; at that resolution its message does not depend on the assumption, which is
 that no corpus of this literature is within reach of the margin by recruitment alone.
@@ -225,13 +225,13 @@ that no corpus of this literature is within reach of the margin by recruitment a
 \subsection{Screening and confirmation as a two-stage design}
 \label{sec:stats-twostage}
 
-\paragraph{The plan.} The two master seeds form a two-stage design whose interim rule was fixed
+The two master seeds form a two-stage design whose interim rule was fixed
 before either stage ran: a representation reaches confirmation only if it leads at screening, and no
 margin is reported as a gain unless it reappears on the confirmation seed inside the declared band.
 We claim \emph{no} propagation of $\alpha$ between the stages: they are separate families, and the
 confirmation intervals are not widened for having passed a screen.
 
-\paragraph{Applied.} What the screen can buy is measured instead of argued: picking the arm on the
+What the screen can buy is measured instead of argued: picking the arm on the
 split it is scored on is worth up to $+0.028$ on one corpus and nothing on five. Every number in
 \cref{sec:results} is from the confirmation stage, and the task-level layer draws no new split at
 all: it re-slices the confirmation predictions, so it inherits that stage's separation rather than

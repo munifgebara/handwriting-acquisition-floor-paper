@@ -44,7 +44,7 @@ participants, and not a single contrast surviving correction for multiplicity. I
 for independent cohorts; its own future-work section promised them. This paper is that test, and it
 is a test of the representation rather than a new one.
 
-\paragraph{The gap.} Results for encodings of this family are, with few exceptions, single-corpus
+The gap this paper addresses is one of scope. Results for encodings of this family are, with few exceptions, single-corpus
 results: one acquisition device, one recruitment route, and a baseline chosen by the same authors
 who chose the encoding. What makes an external test possible here, and unusually cheap, is that
 the input to the method is a \emph{format} and not a dataset. Any corpus that stores per-sample pen
@@ -57,49 +57,44 @@ makes the second corpus evidence about the first is holding the renderer paramet
 descriptor, the model grid, the split design and the statistics fixed, and writing every
 per-corpus decision down before any metric on that corpus is computed.
 
-\paragraph{The question, and the hypothesis.} The useful question is not whether the encoding works
+From that gap follow one question and one hypothesis. The useful question is not whether the encoding works
 but \emph{where}, and the answer has two halves that need different statistics. The first half is
-ordinary: does the margin over the bare trace reproduce outside PaHaW, and how large is it. The
-second is the one this literature usually answers with a null result instead. On which tasks is the
+ordinary: does the performance gain over the static trace also hold on other datasets,
+and how large is it? The second is the one this literature usually answers with a null result instead. On which tasks is the
 encoded image \emph{as good as} the plain trace? An interval that contains zero is not evidence of
 equivalence, and neither is a $p$ above $0.05$: both are also what too few participants look like.
 Equivalence is a claim with a threshold, and the threshold has to be fixed before the data are seen
 for the claim to mean anything \citep{schuirmann1987,lakens2018equivalence}.
 
-We fix it. Our hypothesis, with its direction declared, is that the encoding pays where the
-\emph{task fixes the figure}, as in a traced spiral or a copied wave, where patient and control
-produce the same shape and only the execution differs, and is equivalent to the bare trace where the
-\emph{produced shape itself carries the label}, because there the geometry already contains what the
-painted channel would add. That direction is not a blind prediction, and we do not present it as
-one: it is the ordering our own corpus-level analysis reported, restated as a model so that it can
-fail. What is untested, and what this paper tests, is whether it survives when the unit of analysis
-stops being the corpus.
+We fix it. Our hypothesis, with its direction declared, is that the encoding is beneficial when the
+task constrains the shape, such as in spiral tracing or wave copying, making execution differences
+more informative than geometry. Conversely, when the shape itself is discriminative, the encoding
+provides little advantage over the bare trace. That direction is not a blind prediction, and we do
+not present it as one: it is the ordering our own corpus-level analysis reported, restated as a
+model so that it can fail. What is untested, and what this paper tests, is whether it survives
+inside a corpus, where the task changes and the participants and the device do not.
 
-\paragraph{Why the task is the unit.} Three reasons. First, a corpus changes the instrument, the
-population and the task all at once, so a contrast between corpora cannot attribute anything to the
-task property the hypothesis is about; within a corpus the device and the participants are held
-fixed by construction, and the task contrast is the only one that isolates it. Second, a participant
-contributes exactly one recording to each task, so a per-task endpoint needs no fusion rule: the
-majority vote over a participant's recordings, which the original protocol required and which mixes
-tasks of unequal difficulty, simply disappears. Third, and this is what forced the change of unit:
-six corpora are six units. The exact permutation test of a binary task property over six units, two
-of them on one side, has a smallest attainable $p$ of $1/15 \approx 0.067$, a ceiling we declared
-before running that analysis and one that no amount of signal can pass. The thirty task-level units
-of \cref{sec:corpora}, fifteen on each side of the property, two corpora of which contain both kinds
-internally, are not bounded that way. They are also not independent, since thirty tasks are measured
-on six groups of people, which is what the hierarchical model of \cref{sec:protocol} is for.
+The corpus is the unit of every margin and every verdict in this paper, but this hypothesis is about
+tasks, so it is also tested on the tasks within a corpus. Three reasons motivate this choice. First,
+comparisons across corpora confound differences in devices, populations, and tasks, making it
+difficult to isolate task-related effects. Within-corpus comparisons hold the device and
+participants constant, allowing these effects to be examined more directly. Second, each participant
+contributes one recording per task, so a per-task margin needs no majority voting across tasks of
+varying difficulty, which the participant-level endpoint of the original protocol requires. Third,
+and most importantly, the six available corpora provide too few units for a meaningful corpus-level
+test of a task property: with six corpora, two of them on one side, the exact permutation test
+cannot return a $p$ below $1/15 \approx 0.067$, whatever the data.
 
-
-
-\paragraph{Contributions.}
+This paper makes five contributions.
 \begin{itemize}
 \itemsep0em
 
-\item \textbf{A transfer study defined by the data format, with an auditable screening funnel.}
+\item \textbf{A transfer study guided by data format requirements and a transparent dataset selection
+process.}
 Twenty-seven candidate corpora were screened against one criterion: per-sample pen coordinates
 with a clock, publicly obtainable without writing to an author. Nineteen fail it, and we give the
-reason for each; eight were obtained, seven meet the format contract, six carry a participant
-endpoint, and together they contribute thirty task-level units (\cref{sec:corpora}).
+reason for each; eight were obtained, seven meet the format contract and six
+carry a participant endpoint (\cref{sec:corpora}).
 
 \item \textbf{One pipeline, frozen across all of them.} Identical rendering parameters, texture
 descriptor, backbone, model grid, nested cross-validation, fusion rule and statistics in every
@@ -131,19 +126,21 @@ what it can and cannot mean is
 \subsection{Related work}
 \label{sec:related}
 
-\paragraph{Time series as images.} Encoding a sequence as a picture for an image model spans
+Turning time series into images has a history of its own. Encoding a sequence as a picture for an
+image model spans
 recurrence plots \citep{eckmann1987recurrence}, Gramian angular fields and Markov transition fields
 \citep{wang2015gaf}, and more recently direct rasterisations of trajectories. The handwriting case
 differs in that the series already has a faithful two-dimensional embedding, so the encoding does
 not have to invent a geometry: the only question is what to do with the remaining channels.
 
-\paragraph{Handwriting as a clinical signal.} Digitised handwriting has been used as a marker for
+Handwriting is also an established clinical signal. Digitised handwriting has been used as a marker for
 Parkinson's disease, for developmental dysgraphia and for cognitive decline
 \citep{werner2006handwriting}. The dominant representation is a vector of kinematic and pressure
 statistics \citep{drotar2016pahaw,drotar2020dysgraphia}; image-based alternatives are more recent,
 and our baselines include both.
 
-\paragraph{Replication, equivalence and multiplicity.} Treating a published effect as a hypothesis
+The design of this study comes from the literature on replication, equivalence and multiplicity.
+Treating a published effect as a hypothesis
 to be tested on fresh data, rather than as a result to be extended, is standard practice in fields
 that have examined their own reproducibility \citep{osc2015}, and it dictates the shape of this
 study: the prior result is the hypothesis, the five new corpora are the test, and the analysis plan
@@ -153,7 +150,7 @@ units requires a model that admits they are heterogeneous
 \citep{higgins2002,hartung2001,viechtbauer2005}. We use all three, and state the limits each of them
 has at this sample size.
 
-\paragraph{Shortcut learning and benchmark validity.} That models latch onto acquisition artefacts
+A last line of work concerns shortcut learning and the validity of benchmarks. That models latch onto acquisition artefacts
 rather than the phenomenon is well documented \citep{geirhos2020shortcut}, and in medical imaging
 in particular, where scanner and site identity leak into diagnostic labels
 \citep{degrave2021shortcut}.

@@ -2,10 +2,9 @@
 %% Every number below comes from the run that produced it. An edit here is silently overwritten
 %% the next time the generator runs, and breaks the guarantee that no number in the paper can
 %% differ from its run. To change a number, change the run or the generator.
-\begin{table*}[t]
-\caption{The within-descriptor margin of \cref{tab:headline} re-measured on twenty fresh master seeds (Addenda G and M). The partitions differ in nothing but the fold assignment: the features are reused and the encoding is held at the one that cohort's confirmation selected, so no seed can re-pick it. \emph{half-width} is half the 5th--95th interval, and it is the quantity the $\pm 0.03$ margin of \cref{sec:protocol} is measured from rather than assumed. Here it runs from $0.002$ to $0.046$, too narrow on two cohorts and conservative on the rest, which is why one declared value is used everywhere instead of each cohort's own; the declared $0.03$ was fixed in advance from addendum G's measurement over the arm each cohort's confirmation published, which spanned $0.0021$ to $0.0556$, and it has not been re-derived from the narrower range above. The margin stays above $+0.03$ on both cohorts that carry it, so the effect is not an artefact of one partition --- but both published draws sit above their seed mean, and \textsc{Zhu}'s $+0.109$ lies above its own 95th percentile, so the seed interval and not the draw is the quantity to read. The pairing behind these columns was checked rather than assumed: across 140 cohort--seed pairs the runs agree on \texttt{lpq\_static} to zero. Hypotheses, thresholds and the order of execution were fixed before the run.}
+\begin{table}[t]
+\caption{The within-descriptor margin of \cref{tab:headline} re-measured on twenty fresh master seeds (Addenda G and M).}
 \label{tab:withinseeds}
-\vskip 0.1in
 \begin{center}
 \begin{small}
 \begin{tabular}{lrrrcr}
@@ -22,5 +21,6 @@ Char.\ Trajectories & $+0.008$ & $+0.006$ & 0.001 & [$+0.004$, $+0.009$] & 0.002
 \end{tabular}
 \end{small}
 \end{center}
-\vskip -0.1in
-\end{table*}
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\footnotesize The partitions differ in nothing but the fold assignment: the features are reused and the encoding is held at the one that cohort's confirmation selected, so no seed can re-pick it. \emph{half-width} is half the 5th--95th interval, and it is the quantity the $\pm 0.03$ margin of \cref{sec:protocol} is measured from rather than assumed. Here it runs from $0.002$ to $0.046$, too narrow on two cohorts and conservative on the rest, which is why one declared value is used everywhere instead of each cohort's own; the declared $0.03$ was fixed in advance from addendum G's measurement over the arm each cohort's confirmation published, which spanned $0.0021$ to $0.0556$, and it has not been re-derived from the narrower range above. The margin stays above $+0.03$ on both cohorts that carry it, so the effect is not an artefact of one partition --- but both published draws sit above their seed mean, and \textsc{Zhu}'s $+0.109$ lies above its own 95th percentile, so the seed interval and not the draw is the quantity to read. The pairing behind these columns was checked rather than assumed: across 140 cohort--seed pairs the runs agree on \texttt{lpq\_static} to zero. Hypotheses, thresholds and the order of execution were fixed before the run.\end{minipage}
+\end{table}

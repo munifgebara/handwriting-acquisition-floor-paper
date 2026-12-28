@@ -2,10 +2,9 @@
 %% Every number below comes from the run that produced it. An edit here is silently overwritten
 %% the next time the generator runs, and breaks the guarantee that no number in the paper can
 %% differ from its run. To change a number, change the run or the generator.
-\begin{table*}[t]
-\caption{Participant macro F1 on the confirmation splits, which no model or encoding choice ever saw. \emph{static} is the bare trace and \emph{minimap} the encoding selected inside each training set, both read by the same LPQ descriptor on the same folds, so $\Delta_{\mathrm{dyn}}$ is attributable to the painted channel and to nothing else. \emph{kinem.}\ is the 83 kinematic and pressure attributes computed from the same signals, a fixed tuple with no per-cohort conditionals; it is the second estimand's comparator and not a baseline for the first. These are single-partition draws: \cref{tab:withinseeds} gives the same margins over twenty fresh partitions and \cref{tab:equivalence} reads them against the equivalence margin. $^{\dagger}$\textsc{ParkinsonHW} is its clean sub-cohort, 36 patients from the second release plus the 15 controls, of 76.}
+\begin{table}[t]
+\caption{Participant macro F1 on the confirmation splits.}
 \label{tab:headline}
-\vskip 0.1in
 \begin{center}
 \begin{small}
 \begin{tabular}{lrrrr}
@@ -22,5 +21,6 @@ Char.\ Trajectories & 0.982 & 0.989 & $+0.008$ & 0.998 \\
 \end{tabular}
 \end{small}
 \end{center}
-\vskip -0.1in
-\end{table*}
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\footnotesize No model or encoding choice ever saw these splits. \emph{static} is the bare trace and \emph{minimap} the encoding selected inside each training set, both read by the same LPQ descriptor on the same folds, so $\Delta_{\mathrm{dyn}}$ is attributable to the painted channel and to nothing else. \emph{kinem.}\ is the 83 kinematic and pressure attributes computed from the same signals, a fixed tuple with no per-cohort conditionals; it is the second estimand's comparator and not a baseline for the first. These are single-partition draws: \cref{tab:withinseeds} gives the same margins over twenty fresh partitions and \cref{tab:equivalence} reads them against the equivalence margin. $^{\dagger}$\textsc{ParkinsonHW} is its clean sub-cohort, 36 patients from the second release plus the 15 controls, of 76.\end{minipage}
+\end{table}
