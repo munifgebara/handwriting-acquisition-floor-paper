@@ -60,8 +60,8 @@ per-corpus decision down before any metric on that corpus is computed.
 
 From that gap follow one question and one hypothesis. The useful question is not whether the encoding works
 but \emph{where}, and the answer has two halves that need different statistics. The first half is
-ordinary: does the performance gain over the static trace also hold on other datasets,
-and how large is it? The second is the one this literature usually answers with a null result instead. On which corpora is the
+ordinary: does the performance gain over the raw trajectory, drawn as a static trace, also hold on
+other datasets, and how large is it? The second is the one this literature usually answers with a null result instead. On which corpora is the
 encoded image \emph{as good as} the bare trace? An interval that contains zero is not evidence of
 equivalence, and neither is a $p$ above $0.05$: both are also what too few participants look like.
 Equivalence is a claim with a threshold, and the threshold has to be fixed before the data are seen
@@ -80,10 +80,10 @@ tasks, so it is also tested on the tasks within a corpus. Three reasons motivate
 comparisons across corpora confound differences in devices, populations, and tasks, making it
 difficult to isolate task-related effects. Within-corpus comparisons hold the device and
 participants constant, allowing these effects to be examined more directly. Second, each participant
-contributes one recording per task, so a per-task margin needs no majority voting across tasks of
-varying difficulty, which the participant-level endpoint of the original protocol requires. Third,
-and most importantly, the six available corpora provide too few units for a meaningful corpus-level
-test of a task property: with six corpora, two of them on one side, the exact permutation test
+contributes one recording per task, eliminating, for a per-task margin, the need for majority voting
+across tasks of varying difficulty, as required by the original protocol. Third,
+and most importantly, the six available corpora provide too few units for meaningful
+corpus-level statistical analysis of a task property: with six corpora, two of them on one side, the exact permutation test
 cannot return a $p$ below $1/15 \approx 0.067$, whatever the data.
 
 This paper makes five contributions.
