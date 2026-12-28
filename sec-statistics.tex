@@ -14,27 +14,29 @@
 
 The numbers of \cref{sec:results} are judged here, against thresholds that were written down before
 those numbers existed. Each subsection states what was registered and then what it returned, because
-for this study the order matters: the plan is version-controlled and dated, and the only reason its
-verdicts can be taken at face value is that it could not have been written after the fact.
+for this study the order matters: the plan is version-controlled and dated, and \cref{sec:registration}
+states what that record shows and what it does not.
 
 \subsection{How the plan was registered}
 \label{sec:registration}
 
 Each corpus has a protocol document fixing its inclusion rule, task definition, contact rule, unit
-conversion and split design, committed before any classifier was fitted on that corpus. Where the
+conversion and split design, written and dated before any classifier was fitted on that corpus. For
+those documents the order rests on their own date and not on the version history, where each enters
+together with its corpus's first results; the within-corpus task contrast of
+\cref{sec:results-diagramo} was declared in one of them, DiaGraMo's. Where the
 study's own results forced a question the protocol had not anticipated, the answer is a dated
-addendum committed \emph{before} the run it governs, never a rewrite: addendum~B declared the
-within-corpus task contrast of \cref{sec:results-diagramo}; C the control arms; F the
+addendum committed \emph{before} the run it governs, never a rewrite: addendum~F declared the
 descriptor-matched baseline that this paper's first estimand is defined on; G the split-noise
 measurement; H the corpus-level layer; M the re-reading of the two margins this paper leans on
-across twenty partitions instead of one; and N the equivalence reading of the handcrafted contrast.
+across twenty partitions instead of one; N the equivalence reading of the handcrafted contrast; O the
+controls on the clean sub-cohort; and P1 the equivalence reading of the within-descriptor margin.
 
-Addendum~N is the one registration here that is not blind, and it says so in its own first lines.
-The contrast it governs already existed, with a stored interval, inside the declared family of the
-confirmation step; what the addendum adds is the equivalence procedure applied to it, and the point
-estimates had been read before the addendum was written. What it guarantees is the commit order and
-that its inputs are frozen run artefacts no later step can alter. It is recorded as a pre-registered
-\emph{procedure} and must not be described as a blind analysis.
+Addenda~N and~P1 are the two registrations here that are not blind, and both say so. The contrasts
+they govern already existed, with stored intervals; what the addenda add is the equivalence procedure
+applied to them, and the point estimates had been read before either was written. What they guarantee
+is the commit order and that their inputs are frozen run artefacts no later step can alter. They are
+recorded as pre-registered \emph{procedures} and must not be described as blind analyses.
 
 Two disclosures are part of the registration rather than of the discussion, because they bound what
 the verdicts below can mean. First, the direction of the task property is \emph{not} a blind
@@ -116,12 +118,12 @@ likelihood. Reported with the pooled estimate: its $95\,\%$ interval, the betwee
 deviation $\hat\tau$, the share of variance $I^2$ that is between corpora rather than within them,
 and a prediction interval, which is what a seventh corpus of the same format should be expected to
 produce. The pooled estimate is read against the same margin of $0.03$ as every other quantity here.
-H10 required $I^2$ to exceed $50\,\%$, that is, the corpora to disagree by more than their own
+H10 required $\hat\tau \geq 0.03$ and $I^2 \geq 50\,\%$, that is, the corpora to disagree by more than their own
 standard errors explain.
 
 Under that model the margins pool to $+0.017$, interval $[-0.029, +0.063]$, $\hat\tau = 0.031$,
 $I^2 = 65\,\%$, prediction interval $[-0.078, +0.113]$. H10 holds. The pooled estimate is inside the
-margin and its interval spans it in both directions, so the pooled reading is inconclusive by the
+margin and its interval reaches beyond $+0.03$, so the pooled reading is inconclusive by the
 same rule the per-corpus readings use, and the prediction interval says a seventh corpus could
 plausibly fall anywhere from clearly worse to clearly better than the static image.
 
@@ -152,11 +154,14 @@ and it does not show it to be false.
 
 One corpus can test the property cleanly inside itself. DiaGraMo elicits both kinds of task from
 the same children, on the same display, in the same session, so its two task sets differ in the
-property and in nothing else that a corpus-level contrast confounds. H1 and H2 required the
-figure-imposed side to carry the larger margin. It does not: under the descriptor this paper
-reports, the figure-imposed slots carry $-0.018$ and the shape-informative slots $-0.012$. Both
-registrations fail with the sign reversed, on a difference of $0.006$ that is far inside the band,
-so what they refuse is the declared direction and not the magnitude.
+property and in nothing else that a corpus-level contrast confounds. H1 required the figure-imposed
+slots to carry the larger margin, and H2 required the margin on the shape-informative slots to stay
+within $\pm 0.03$ of zero. Both were registered on the best minimap arm, which on this corpus is the
+ResNet18 arm reported in separate work, and both failed on it, with $+0.030$ on the figure-imposed
+slots against $+0.069$ on the shape-informative ones. Under the descriptor this paper reports the two
+sets carry $-0.018$ and $-0.012$. The order is again the reverse of the one H1 declared, on a
+difference of $0.006$ that is far inside the band, so what is refused is the direction and not the
+magnitude; the second value would satisfy H2, and the registered verdict is the one we keep.
 
 Two corpora admit the contrast at all, which was checked before the test was read: only PaHaW, one figure-imposed slot against seven, and DiaGraMo, ten against four, contain both kinds
 of task; the other four corpora are of a single kind throughout, so no re-labelling inside them is
@@ -191,16 +196,16 @@ each estimand over the six corpora, and the figures the full study reported over
 family are not reused: an adjustment is a property of the family it was computed in. Two corpora
 survive in each estimand. For the within-descriptor margin, Character Trajectories at $0.0006$ and
 Zhu at $0.030$; for the handcrafted contrast, DiaGraMo and Character Trajectories, both at $0.023$.
-Every other corpus returns $1.000$ or near it. The equivalence outcomes are read from intervals and
+Every other adjusted value is $0.183$ or larger. The equivalence outcomes are read from intervals and
 are left uncorrected, which is what the protocol declared and what is printed.
 
 \subsection{Power, reported with every null}
 \label{sec:stats-power}
 
 For every unit we report MDE$_{80}$, the margin it could have detected at
-$80\,\%$ power and two-sided $5\,\%$ given its own standard error. A null above a unit's MDE$_{80}$
-is an absence of evidence; a null below it is evidence of absence. Without that column the two
-cannot be told apart, and this study has published both kinds.
+$80\,\%$ power and two-sided $5\,\%$ given its own standard error. Where a unit's
+MDE$_{80}$ exceeds the margin of interest, a null is an absence of evidence and not evidence of
+absence, and without that column a reader cannot tell.
 
 Measured this way, each corpus could have detected, at $80\,\%$ power, a margin of $0.127$
 (ParkinsonHW, clean), $0.109$ (Zhu), $0.066$ (PaHaW), $0.052$ (Drot\'ar--Dobe\v{s}), $0.038$
@@ -241,13 +246,16 @@ creating a third one.
 \label{sec:stats-ledger}
 
 Seven hypotheses bearing on what this document reports were registered with a direction and a
-threshold, across addenda~B, C, F, H, M and O. Three held. H10, heterogeneity between corpora under the
+threshold, in DiaGraMo's protocol and in addenda~F, H, M and O. Three held. H10, heterogeneity between corpora under the
 texture descriptor. H12, the corpus-level moderator, at a $p$ equal to its attainable minimum, which
-is why it is reported as an extremity and not as significance. And H22, the within-descriptor margin
-under twenty fresh partitions, which is the one registration in this study whose holding is a
-positive claim about the encoding.
+is why it is reported as an extremity and not as significance. And H22, that the within-descriptor margin stays above
+$+0.03$ on the clean \textsc{ParkinsonHW} sub-cohort and on Zhu under twenty fresh partitions, which is
+the one registration in this study whose holding is a positive claim about the encoding. Its second
+clause, that the other four corpora stay inside $\pm 0.03$, is missed by $0.002$ on
+Drot\'ar--Dobe\v{s}, an outcome the addendum had named in advance as weakening every per-corpus margin.
 
-Four failed. H1 and H2, the within-corpus task contrast on DiaGraMo, with the sign reversed. And
+Four failed. H1 and H2, the within-corpus task contrast on DiaGraMo, on the arm they were
+registered for (\cref{sec:stats-moderator}). And
 H8, that at least half of a reported margin survives when the baseline is described by the same
 descriptor as the arm, refused on all three corpora that had a margin to decompose. H8's refusal is
 why the baseline of this paper is the static image under the same descriptor rather than the

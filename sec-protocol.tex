@@ -10,7 +10,9 @@ protocol carries a dated addendum, not a rewrite.
 The partitions are five repeats of five stratified outer folds, with three inner folds for
 selection, nested so that representation and hyperparameters are chosen on training participants
 only. The participant is the unit: all recordings of a participant are in the same fold, and
-participant decisions are the majority vote over the available tasks. Screening and confirmation use
+participant decisions are the majority vote over the available tasks, with ties going to the positive
+class; on the two corpora with two task slots, \textsc{ParkinsonHW} and Zhu, one positive recording is
+therefore enough. Screening and confirmation use
 disjoint master seeds; we treat split-to-split variation of $\pm 0.03$ macro F1 as noise, and report
 no gain that does not reappear on the confirmation seed. That band was inherited rather than
 measured; \cref{sec:results-splitnoise} measures it on twenty fresh seeds per corpus and reports

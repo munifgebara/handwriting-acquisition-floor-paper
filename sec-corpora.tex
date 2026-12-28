@@ -79,9 +79,8 @@ no corresponding download exists that we could find.
 \input{tables/funnel}
 
 This list is not a judgement of those studies, and the request-to-author route is legitimate; it is
-simply incompatible with a study whose point is that the test set was not negotiated. Each obtained
-corpus came as a published archive whose SHA-256 we recorded on download, and the checksums are in
-the reproducibility package. One of them does not satisfy \cref{def:contract}, and we say so in
+simply incompatible with a study whose point is that the test set was not negotiated. The corpora obtained by download came as published
+archives, whose SHA-256 checksums are in the reproducibility package. One of them does not satisfy \cref{def:contract}, and we say so in
 \cref{sec:newhandpd} rather than quietly dropping it. One more satisfies it without carrying a
 participant-level endpoint: it is a signature corpus whose label lives inside the writer, and it is
 used, as \cref{sec:svc} explains, to verify that seven channels are read and nine encodings are
@@ -236,8 +235,9 @@ distinction \cref{def:contract} is drawing.
 
 Every corpus analysed here can be obtained by other researchers, PaHaW under its licence agreement
 and the others by download, and none of it is ours. We redistribute no recording.
-The reproducibility package releases the code, the per-corpus protocol documents, the configuration
-of every run, the aggregate result tables and the SHA-256 of each archive as downloaded, which is
+The reproducibility package releases the code, the per-corpus protocol documents, the scripts
+that fix the configuration of every run, the aggregate result tables and the SHA-256 of the archives
+obtained by download, which is
 what allows the pipeline to be re-run by a reader who obtains the archives themselves. Per-participant
 predictions are not published. SVC2004 is distributed for research use with commercial use
 excluded; the remaining archives carry their own repository or journal terms, which we follow.
