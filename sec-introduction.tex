@@ -37,7 +37,8 @@ spatial arrangement to a texture descriptor or a convolutional network.
 
 We reported one such encoding, a \emph{pseudodynamic minimap}, on the PaHaW corpus of Parkinsonian
 handwriting, where choosing the painted channel inside each outer training fold reached $0.645$
-participant-level macro F1 against $0.614$ for the bare trace under the same descriptor and the same
+participant-level macro F1 against $0.614$ for the bare trace (the static image of the pen path, with no painted signal) under
+the same descriptor and the same
 classifier \citep{prior2027minimaps}. That result is peer reviewed and published, and it is also
 precisely as narrow as its design allows: one corpus, one tablet, one disease, seventy-five
 participants, and not a single contrast surviving correction for multiplicity. Its reviewers asked
@@ -60,8 +61,8 @@ per-corpus decision down before any metric on that corpus is computed.
 From that gap follow one question and one hypothesis. The useful question is not whether the encoding works
 but \emph{where}, and the answer has two halves that need different statistics. The first half is
 ordinary: does the performance gain over the static trace also hold on other datasets,
-and how large is it? The second is the one this literature usually answers with a null result instead. On which tasks is the
-encoded image \emph{as good as} the plain trace? An interval that contains zero is not evidence of
+and how large is it? The second is the one this literature usually answers with a null result instead. On which corpora is the
+encoded image \emph{as good as} the bare trace? An interval that contains zero is not evidence of
 equivalence, and neither is a $p$ above $0.05$: both are also what too few participants look like.
 Equivalence is a claim with a threshold, and the threshold has to be fixed before the data are seen
 for the claim to mean anything \citep{schuirmann1987,lakens2018equivalence}.
@@ -74,7 +75,7 @@ not present it as one: it is the ordering our own corpus-level analysis reported
 model so that it can fail. What is untested, and what this paper tests, is whether it survives
 inside a corpus, where the task changes and the participants and the device do not.
 
-The corpus is the unit of every margin and every verdict in this paper, but this hypothesis is about
+The margins and the verdicts of this paper are given per corpus, but this hypothesis is about
 tasks, so it is also tested on the tasks within a corpus. Three reasons motivate this choice. First,
 comparisons across corpora confound differences in devices, populations, and tasks, making it
 difficult to isolate task-related effects. Within-corpus comparisons hold the device and
